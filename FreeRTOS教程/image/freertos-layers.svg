@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="18 0 603 370" width="603" height="370" role="img" aria-labelledby="t d">
+  <title id="t">FreeRTOS 工程分层</title>
+  <desc id="d">从下到上依次是 STM32 硬件、HAL 与 BSP 驱动、系统初始化、FreeRTOS 内核、应用任务与业务逻辑；上层调用下层，下层向上提供抽象。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="18" y="0" width="603" height="370" fill="#ffffff"/>
+
+  <text x="320" y="34" text-anchor="middle" font-size="16" fill="#183047">FreeRTOS 工程分层：改一层，不牵动其他层</text>
+
+  <g stroke-width="1.5">
+    <rect x="80" y="60" width="480" height="48" rx="6" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="80" y="120" width="480" height="48" rx="6" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="80" y="180" width="480" height="48" rx="6" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="80" y="240" width="480" height="48" rx="6" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="80" y="300" width="480" height="48" rx="6" fill="#eef1f4" stroke="#64748b"/>
+  </g>
+
+  <g fill="#183047" text-anchor="middle" font-size="12">
+    <text fill="#183047" x="320" y="89">应用任务与业务逻辑：采样、判断、显示、控制</text>
+    <text fill="#183047" x="320" y="149">FreeRTOS 内核：调度器、队列、信号量、互斥锁、堆</text>
+    <text fill="#183047" x="320" y="209">系统初始化：HAL_Init、时钟、GPIO、内核对象创建</text>
+    <text fill="#183047" x="320" y="269">HAL 与 BSP 驱动：GPIO、ADC、I2C、UART</text>
+    <text fill="#183047" x="320" y="329">STM32F103C8T6 硬件</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="1.5" fill="none">
+    <line x1="40" y1="72" x2="40" y2="330" marker-end="url(#arrow)"/>
+    <line x1="56" y1="330" x2="56" y2="72" marker-end="url(#arrow)"/>
+  </g>
+
+  <g fill="#64748b" font-size="9" text-anchor="start">
+    <text fill="#183047" x="572" y="89">任务层</text>
+    <text fill="#183047" x="572" y="149">内核</text>
+    <text fill="#183047" x="572" y="209">初始化</text>
+    <text fill="#183047" x="572" y="269">驱动</text>
+    <text fill="#183047" x="572" y="329">硬件</text>
+  </g>
+</svg>

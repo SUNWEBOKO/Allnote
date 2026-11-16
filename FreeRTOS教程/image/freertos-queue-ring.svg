@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="48 -4 624 355" width="624" height="355" role="img" aria-labelledby="t d">
+  <title id="t">FreeRTOS 队列的环形缓冲与复制语义</title>
+  <desc id="d">队列用环形单元保存定长数据，读指针取队头、写指针放队尾；入队复制数据本身，生产者之后修改原变量不影响队列里的副本。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="48" y="-4" width="624" height="355" fill="#ffffff"/>
+
+  <text x="360" y="30" text-anchor="middle" font-size="16" fill="#183047">队列：环形缓冲 + 复制语义</text>
+
+  <text x="80" y="62" font-size="11" fill="#183047">lightQ（10 × uint16_t）</text>
+  <g stroke-width="1.5" font-size="10" text-anchor="middle">
+    <rect x="80" y="76" width="32" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="96" y="101">11</text>
+    <rect x="112" y="76" width="32" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="128" y="101">22</text>
+    <rect x="144" y="76" width="32" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="160" y="101">33</text>
+    <rect x="176" y="76" width="32" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="192" y="101">44</text>
+    <rect x="208" y="76" width="32" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <rect x="240" y="76" width="32" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <rect x="272" y="76" width="32" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <rect x="304" y="76" width="32" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <rect x="336" y="76" width="32" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <rect x="368" y="76" width="32" height="40" fill="#f8fafc" stroke="#64748b"/>
+  </g>
+  <text x="96" y="136" text-anchor="middle" font-size="9" fill="#176b9c">读指针</text>
+  <text x="224" y="136" text-anchor="middle" font-size="9" fill="#d17518">写指针</text>
+  <text x="80" y="164" font-size="9" fill="#64748b">消费者从队头取，生产者把新数据放到队尾；队列满时不会覆盖旧数据。</text>
+
+  <g stroke-width="1.5">
+    <rect x="70" y="220" width="160" height="50" rx="6" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="280" y="220" width="160" height="50" rx="6" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="490" y="220" width="160" height="50" rx="6" fill="#e6f2f2" stroke="#167c80"/>
+  </g>
+  <g fill="#183047" text-anchor="middle" font-size="10">
+    <text fill="#183047" x="150" y="242">生产者变量 msg</text>
+    <text x="150" y="258" font-size="9" fill="#64748b">发送后仍可修改</text>
+    <text fill="#183047" x="360" y="242">队列里的副本</text>
+    <text x="360" y="258" font-size="9" fill="#64748b">入队那一刻的值</text>
+    <text fill="#183047" x="570" y="242">消费者变量 msg</text>
+    <text x="570" y="258" font-size="9" fill="#64748b">复制出来的一份</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="235" y1="245" x2="275" y2="245"/>
+    <line x1="445" y1="245" x2="485" y2="245"/>
+  </g>
+  <text x="255" y="236" text-anchor="middle" font-size="9" fill="#64748b">复制</text>
+  <text x="465" y="236" text-anchor="middle" font-size="9" fill="#64748b">复制</text>
+
+  <text x="360" y="326" text-anchor="middle" font-size="9" fill="#d62728">入队后修改原变量，不会改到队列里的副本</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="0 0 760 331" width="760" height="331" role="img" aria-labelledby="t d">
+  <title id="t">FreeRTOS 教程学习路线</title>
+  <desc id="d">教程分为基础、任务、通信、进阶四段：先跑通工程，再学任务与状态，然后学队列和信号量，最后补消息缓冲区、互斥锁和内存管理。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="331" fill="#ffffff"/>
+
+  <text x="380" y="36" text-anchor="middle" font-size="16" fill="#183047">FreeRTOS 学习路线：先跑通，再深挖</text>
+
+  <g stroke-width="1.5">
+    <rect x="24" y="100" width="160" height="170" rx="8" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="208" y="100" width="160" height="170" rx="8" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="392" y="100" width="160" height="170" rx="8" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="576" y="100" width="160" height="170" rx="8" fill="#eef1f4" stroke="#64748b"/>
+  </g>
+
+  <g fill="#183047" text-anchor="middle">
+    <text fill="#183047" x="104" y="128" font-size="13">基础</text>
+    <text fill="#183047" x="288" y="128" font-size="13">任务</text>
+    <text fill="#183047" x="472" y="128" font-size="13">通信</text>
+    <text fill="#183047" x="656" y="128" font-size="13">进阶</text>
+  </g>
+  <g fill="#183047" font-size="10" text-anchor="start">
+    <text fill="#183047" x="40" y="158">01 裸机 → FreeRTOS</text>
+    <text fill="#183047" x="40" y="180">02 第一个工程</text>
+    <text fill="#64748b" x="40" y="252" font-size="9">目标：跑通工程</text>
+
+    <text fill="#183047" x="224" y="158">03 任务与调度器</text>
+    <text fill="#183047" x="224" y="180">04 任务状态与控制</text>
+    <text fill="#64748b" x="224" y="252" font-size="9">目标：看懂调度</text>
+
+    <text fill="#183047" x="408" y="158">05 任务通信总览</text>
+    <text fill="#183047" x="408" y="180">06 队列</text>
+    <text fill="#183047" x="408" y="202">07 队列案例</text>
+    <text fill="#183047" x="408" y="224">08 信号量</text>
+    <text fill="#183047" x="408" y="246">09 信号量案例</text>
+    <text fill="#64748b" x="408" y="264" font-size="9">目标：会选机制</text>
+
+    <text fill="#183047" x="592" y="158">10 消息缓冲区</text>
+    <text fill="#183047" x="592" y="180">11 表情图片案例</text>
+    <text fill="#183047" x="592" y="202">12 互斥锁与反转</text>
+    <text fill="#183047" x="592" y="224">13 内存管理</text>
+    <text fill="#64748b" x="592" y="252" font-size="9">目标：控住内存</text>
+  </g>
+
+  <line x1="184" y1="185" x2="203" y2="185" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="368" y1="185" x2="387" y2="185" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="552" y1="185" x2="571" y2="185" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="380" y="306" text-anchor="middle" font-size="10" fill="#64748b">每章按“本章问题 → 原理 → CubeMX/代码 → 现象与排查”推进；案例章先看任务划分再看代码</text>
+</svg>

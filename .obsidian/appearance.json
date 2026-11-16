@@ -1,7 +1,8 @@
 {
   "accentColor": "#007AFF",
-  "theme": "moonstone",
-  "enabledCssSnippets": [
-    "home-dashboard"
-  ]
+  "theme": "obsidian",
+  "enabledCssSnippets": [],
+  "interfaceFontFamily": "Times New Roman",
+  "textFontFamily": "Times New Roman",
+  "nativeMenus": true
 }

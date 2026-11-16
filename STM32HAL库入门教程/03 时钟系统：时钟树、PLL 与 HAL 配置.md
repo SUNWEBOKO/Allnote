@@ -2,7 +2,7 @@
 
 ## 本章问题
 
-前两章的延时、I2C 速度都默认芯片跑在 72 MHz，这个数字从第 0 章就填在 CubeMX 里，却一直没解释。本章沿着时钟树看节拍从哪里来，把 8 MHz 算成 72 MHz，再配置到工程里，最后用 LED 闪烁速度验证。
+本章沿着时钟树看节拍从哪里来，把 8 MHz 算成 72 MHz，再配置到工程里，最后用 LED 闪烁速度验证。
 
 ## 学习目标
 
@@ -44,8 +44,6 @@ __HAL_RCC_GPIOC_CLK_ENABLE();  /* GPIOC 在 APB2 */
 __HAL_RCC_TIM2_CLK_ENABLE();   /* TIM2 在 APB1 */
 __HAL_RCC_DMA1_CLK_ENABLE();   /* DMA1 在 AHB */
 ```
-
-门控没开，写外设寄存器不会有任何反应。它只决定时钟是否送到外设，不改变总线频率。
 
 ## 2. PLL 与主频计算
 
@@ -134,19 +132,6 @@ $$
 5. `AHB = /1`、`APB1 = /2`、`APB2 = /1`，确认没有红色错误提示。
 6. 生成代码。
 
-8 MHz 与 72 MHz 各存一份 `.ioc`，切换时在 CubeMX 的 `Clock Configuration` 页按下面几项核对，不要手改 `.ioc`：
-
-| 设置 | 8 MHz 对照组 | 72 MHz 实验组 |
-| --- | --- | --- |
-| `HSE` | 关闭 | `Crystal/Ceramic Resonator` |
-| `PLL` | 关闭 | 源 `HSE`，倍频 `x9` |
-| `System Clock Mux` | `HSI` | `PLLCLK` |
-| `AHB Prescaler` | `/1` | `/1` |
-| `APB1 Prescaler` | `/1` | `/2` |
-| `APB2 Prescaler` | `/1` | `/1` |
-
-`.ioc` 是 CubeMX 的私有文本格式，键名随版本变化。要在文件里核对 72 MHz 组，关键几项是 `PD0-OSC_IN.Mode=HSE-External-Oscillator`、`RCC.PLLSourceVirtual=RCC_PLLSOURCE_HSE`、`RCC.PLLMUL=RCC_PLL_MUL9`、`RCC.SYSCLKSource=RCC_SYSCLKSOURCE_PLLCLK`、`RCC.APB1CLKDivider=RCC_HCLK_DIV2`；8 MHz 对照组由另一份纯 HSI 的 `.ioc` 保存，不靠手改同一文件。
-
 ### 3.2 初始化顺序
 
 ```text
@@ -155,34 +140,6 @@ main() → HAL_Init() → SystemClock_Config() → MX_xxx_Init() → 主循环
 ```
 
 `SystemInit()` 只做最基础的系统初始化，此时芯片还跑在复位默认的 HSI 8 MHz 上。`HAL_Init()` 设置 NVIC 分组并把 SysTick 配成 1 ms。真正把主频推到 72 MHz 的是 `SystemClock_Config()`：
-
-```c
-void SystemClock_Config(void)
-{
-  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
-  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-
-  /* 打开 HSE，PLL 以 HSE 为输入，倍频 ×9 */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
-  RCC_OscInitStruct.HSEState       = RCC_HSE_ON;
-  RCC_OscInitStruct.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
-  RCC_OscInitStruct.PLL.PLLState   = RCC_PLL_ON;
-  RCC_OscInitStruct.PLL.PLLSource  = RCC_PLLSOURCE_HSE;
-  RCC_OscInitStruct.PLL.PLLMUL     = RCC_PLL_MUL9;
-  HAL_RCC_OscConfig(&RCC_OscInitStruct);
-
-  /* SYSCLK 走 PLLCLK，AHB /1、APB1 /2、APB2 /1 */
-  RCC_ClkInitStruct.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
-                                   | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
-  RCC_ClkInitStruct.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
-  RCC_ClkInitStruct.AHBCLKDivider  = RCC_SYSCLK_DIV1;
-  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
-  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
-  HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
-}
-```
-
-第一段 `HAL_RCC_OscConfig()` 打开晶振、把 PLL 挂到 HSE 上并设置倍频，等 PLL 锁定。第二段 `HAL_RCC_ClockConfig()` 切换系统时钟源、设置分频，同时按新的 HCLK 重配 SysTick 和 Flash 等待周期。CubeMX 生成的代码还会检查返回值，失败就进 `Error_Handler()`，所以配置错误的表现通常是停在启动阶段，而不是跑飞。
 
 时钟必须先于外设初始化。先初始化串口再改主频，波特率就会按错误的时钟算出来。
 
@@ -212,15 +169,5 @@ int main(void)
 ```
 
 `volatile` 防止编译器把空循环优化掉。循环时间还受优化等级和 Flash 等待周期影响，所以这个实验只做定性比较：同样一百万次计数，72 MHz 下 LED 闪烁应明显快于 8 MHz，理想比值约 9 倍，快一个量级就算对。
-
-LED 变快只能说明执行速度变了，不能证明 PLL 已锁定。要拿到硬证据，就把时钟输出到 `PA8` 的 MCO 引脚测量：
-
-```c
-HAL_RCC_MCOConfig(RCC_MCO1, RCC_MCO1SOURCE_PLLCLK, RCC_MCODIV_1);
-```
-
-F1 的 `RCC_MCO1SOURCE_PLLCLK` 输出的是 PLL/2，本章配置下预期约 36 MHz。测不到时，先确认 `PA8` 已配成 MCO、探头带宽足够，再切到 `RCC_MCO1SOURCE_HSE` 看 8 MHz 晶振是否起振。也可以用 `HAL_RCC_GetSysClockFreq()` 读配置推算值，但它不能替代实际测量。用完记得关闭 MCO，把 `PA8` 还给原来的功能。
-
-这套 72 MHz / 36 MHz / 12 MHz 的分配也是后面定时器、ADC 和串口计算的共同基准。倒立摆工程沿用同一棵时钟树（HSE 8 MHz ×9，APB1 二分频，ADC 六分频），其引脚与总线表见 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#1.4 本工程的引脚与外设总表]]。
 
 上一篇：[[02 OLED 调试：I2C 显示数据流]] ｜ 下一篇：[[04 中断系统：EXTI 与 NVIC 优先级]]

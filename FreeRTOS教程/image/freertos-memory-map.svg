@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="39 0 642 355" width="642" height="355" role="img" aria-labelledby="t d">
+  <title id="t">STM32F103C8T6 的 20 KB SRAM 预算</title>
+  <desc id="d">20 KB SRAM 中，FreeRTOS 堆约 10 KB，OLED 显存 1 KB，主栈 1 KB，HAL 与全局变量 2~3 KB，剩余几 KB；任务栈、队列和缓冲区都从 FreeRTOS 堆分配。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="39" y="0" width="642" height="355" fill="#ffffff"/>
+
+  <text x="360" y="32" text-anchor="middle" font-size="16" fill="#183047">C8T6 的 20 KB SRAM：堆、显存、主栈和全局变量</text>
+
+  <rect x="100" y="70" width="130" height="230" fill="#ffffff" stroke="#243746" stroke-width="1.5"/>
+  <rect x="100" y="70" width="130" height="110" fill="#e9f1f6" stroke="#176b9c" stroke-width="1"/>
+  <rect x="100" y="180" width="130" height="11" fill="#fbf1e6" stroke="#d17518" stroke-width="1"/>
+  <rect x="100" y="191" width="130" height="11" fill="#e6f2f2" stroke="#167c80" stroke-width="1"/>
+  <rect x="100" y="202" width="130" height="33" fill="#eef1f4" stroke="#64748b" stroke-width="1"/>
+  <rect x="100" y="235" width="130" height="65" fill="#f8fafc" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <g fill="#183047" text-anchor="middle">
+    <text fill="#183047" x="165" y="94" font-size="11">FreeRTOS 堆 10 KB</text>
+    <text x="165" y="112" font-size="9" fill="#64748b">任务栈 / 队列 / 信号量</text>
+    <text x="165" y="128" font-size="9" fill="#64748b">消息缓冲区 / 动态申请</text>
+  </g>
+  <g fill="#183047" text-anchor="middle" font-size="8">
+                  </g>
+
+  <g stroke="#64748b" stroke-width="1">
+    <line x1="230" y1="90" x2="260" y2="90"/>
+    <line x1="230" y1="185" x2="260" y2="185"/>
+    <line x1="230" y1="196" x2="260" y2="196"/>
+    <line x1="230" y1="218" x2="260" y2="218"/>
+    <line x1="230" y1="260" x2="260" y2="260"/>
+  </g>
+  <g fill="#183047" font-size="9">
+    <text fill="#183047" x="266" y="93">configTOTAL_HEAP_SIZE = 10240</text>
+    <text fill="#183047" x="266" y="188">OLED 显存，约 128×64/8 = 1 KB</text>
+    <text fill="#183047" x="266" y="199">主栈，启动文件里的 Stack_Size</text>
+    <text fill="#183047" x="266" y="221">HAL 句柄、全局变量、缓冲区</text>
+    <text fill="#183047" x="266" y="263">给后续任务和队列留的余量</text>
+  </g>
+
+  <text x="360" y="330" text-anchor="middle" font-size="10" fill="#64748b">任务栈、队列、信号量、消息缓冲区默认都从 FreeRTOS 堆里分配；堆不够时 osThreadNew 返回 NULL、xTaskCreate 返回 pdFAIL</text>
+</svg>

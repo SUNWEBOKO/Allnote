@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="40 30 510 395" width="510" height="395" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">拉普拉斯变换的收敛域与反演围道</title>
+  <desc id="dsc">复平面上 Re s=c 右侧是收敛域；反演路径取在 Re s=β（β&gt;c）的竖直线上，左半大圆弧把所有奇点包在内部。</desc>
+  <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }</style>
+  <rect x="40" y="30" width="510" height="395" fill="#ffffff"/>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 z" fill="#243746"/>
+    </marker>
+  </defs>
+  <path d="M300,50 L530,50 L530,350 L300,350 z" fill="#176b9c" fill-opacity="0.06" stroke="none"/>
+  <line x1="60" y1="220" x2="520" y2="220" stroke="#243746" stroke-width="1.2" marker-end="url(#ah)"/>
+  <line x1="290" y1="220" x2="290" y2="50" stroke="#243746" stroke-width="1.2" marker-end="url(#ah)"/>
+  <line x1="300" y1="70" x2="300" y2="350" stroke="#64748b" stroke-width="1.0" stroke-dasharray="5,4"/>
+  <text x="290" y="400" font-size="11" fill="#64748b" text-anchor="end" font-weight="normal">Re s=c</text>
+  <line x1="340" y1="70" x2="340" y2="370" stroke="#176b9c" stroke-width="2.0"/>
+  <text x="350" y="400" font-size="11" fill="#176b9c" text-anchor="start" font-weight="normal">Re s=β</text>
+  <path d="M 340,70 C 257.2,70 190,137.2 190,220 C 190,302.8 257.2,370 340,370" fill="none" stroke="#176b9c" stroke-width="1.8"/>
+  <text x="188" y="150" font-size="12" fill="#176b9c" text-anchor="start" font-weight="normal" font-style="italic">C_R</text>
+  <text x="346" y="80" font-size="12" fill="#176b9c" text-anchor="start" font-weight="normal" font-style="italic">L</text>
+  <line x1="245" y1="175" x2="255" y2="185" stroke="#243746" stroke-width="1.6"/>
+  <line x1="245" y1="185" x2="255" y2="175" stroke="#243746" stroke-width="1.6"/>
+  <text x="259" y="172" font-size="10" fill="#183047" text-anchor="start" font-weight="normal" font-style="italic">s_1</text>
+  <line x1="205" y1="255" x2="215" y2="265" stroke="#243746" stroke-width="1.6"/>
+  <line x1="205" y1="265" x2="215" y2="255" stroke="#243746" stroke-width="1.6"/>
+  <text x="219" y="252" font-size="10" fill="#183047" text-anchor="start" font-weight="normal" font-style="italic">s_2</text>
+  <line x1="285" y1="135" x2="295" y2="145" stroke="#243746" stroke-width="1.6"/>
+  <line x1="285" y1="145" x2="295" y2="135" stroke="#243746" stroke-width="1.6"/>
+  <text x="281" y="132" font-size="10" fill="#183047" text-anchor="end" font-weight="normal" font-style="italic">s_3</text>
+  <text x="505" y="236" font-size="12" fill="#183047" text-anchor="end" font-weight="normal" font-style="italic">σ</text>
+  <text x="298" y="60" font-size="12" fill="#183047" text-anchor="start" font-weight="normal" font-style="italic">jω</text>
+  <text x="430" y="100" font-size="11" fill="#64748b" text-anchor="middle" font-weight="normal">收敛域</text>
+  <text x="430" y="116" font-size="11" fill="#64748b" text-anchor="middle" font-weight="normal">Re s&gt;c</text>
+  <text x="80" y="345" font-size="10" fill="#64748b" text-anchor="start" font-weight="normal">奇点均在 β 左侧</text>
+</svg>

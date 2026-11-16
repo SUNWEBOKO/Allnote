@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="0 -4 748 364" width="748" height="364" role="img" aria-labelledby="t d">
+  <title id="t">队列、流缓冲区与消息缓冲区</title>
+  <desc id="d">队列保存定长数据项；流缓冲区是连续字节流，没有消息边界；消息缓冲区在每段数据前加长度头，保证变长消息的整包边界。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="-4" width="748" height="364" fill="#ffffff"/>
+
+  <text x="374" y="30" text-anchor="middle" font-size="16" fill="#183047">定长、字节流、变长整包：三种缓冲的边界</text>
+
+  <text x="134" y="64" text-anchor="middle" font-size="13" fill="#183047">队列</text>
+  <text x="374" y="64" text-anchor="middle" font-size="13" fill="#183047">流缓冲区</text>
+  <text x="614" y="64" text-anchor="middle" font-size="13" fill="#183047">消息缓冲区</text>
+
+  <g stroke-width="1.5" font-size="9" fill="#183047" text-anchor="middle">
+    <rect x="24" y="80" width="220" height="46" rx="5" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="134" y="108">第 1 项：定长数据</text>
+    <rect x="24" y="132" width="220" height="46" rx="5" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="134" y="160">第 2 项：定长数据</text>
+    <rect x="24" y="184" width="220" height="46" rx="5" fill="#e9f1f6" stroke="#176b9c"/>
+    <text fill="#183047" x="134" y="212">第 3 项：定长数据</text>
+    <rect x="24" y="236" width="220" height="46" rx="5" fill="#f8fafc" stroke="#64748b"/>
+    <text x="134" y="264" fill="#64748b">空位</text>
+  </g>
+
+  <rect x="264" y="80" width="220" height="70" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <g stroke="#d8dee3" stroke-width="1">
+    <line x1="286" y1="80" x2="286" y2="150"/>
+    <line x1="308" y1="80" x2="308" y2="150"/>
+    <line x1="330" y1="80" x2="330" y2="150"/>
+    <line x1="352" y1="80" x2="352" y2="150"/>
+    <line x1="374" y1="80" x2="374" y2="150"/>
+    <line x1="396" y1="80" x2="396" y2="150"/>
+    <line x1="418" y1="80" x2="418" y2="150"/>
+    <line x1="440" y1="80" x2="440" y2="150"/>
+    <line x1="462" y1="80" x2="462" y2="150"/>
+  </g>
+  <g fill="#183047" text-anchor="middle" font-size="9">
+    <text fill="#183047" x="286" y="118">h</text>
+    <text fill="#183047" x="308" y="118">e</text>
+    <text fill="#183047" x="330" y="118">l</text>
+    <text fill="#183047" x="352" y="118">l</text>
+    <text fill="#183047" x="374" y="118">o</text>
+    <text fill="#183047" x="396" y="118">w</text>
+    <text fill="#183047" x="418" y="118">o</text>
+    <text fill="#183047" x="440" y="118">r</text>
+    <text fill="#183047" x="462" y="118">l</text>
+    <text fill="#183047" x="473" y="118">d</text>
+  </g>
+  <text x="374" y="170" text-anchor="middle" font-size="9" fill="#64748b">连续字节流，读写指针自己维护</text>
+  <text x="374" y="188" text-anchor="middle" font-size="9" fill="#64748b">不维护消息边界，适合串口/DMA</text>
+
+  <g stroke-width="1.5">
+    <rect x="504" y="80" width="46" height="56" rx="4" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="550" y="80" width="174" height="56" rx="4" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="504" y="148" width="46" height="56" rx="4" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="550" y="148" width="174" height="56" rx="4" fill="#e9f1f6" stroke="#176b9c"/>
+  </g>
+  <g fill="#183047" text-anchor="middle" font-size="10">
+    <text fill="#183047" x="527" y="113">5</text>
+    <text fill="#183047" x="637" y="113">hello</text>
+    <text fill="#183047" x="527" y="181">5</text>
+    <text fill="#183047" x="637" y="181">world</text>
+  </g>
+  <text x="614" y="224" text-anchor="middle" font-size="9" fill="#64748b">长度头 + 数据，读出时按长度取整包</text>
+  <text x="614" y="242" text-anchor="middle" font-size="9" fill="#64748b">消息要么完整到达，要么失败</text>
+
+  <text x="374" y="308" text-anchor="middle" font-size="9" fill="#64748b">队列：定长数据项，有缓冲、多对多；消息缓冲区：变长整包，官方假定单写单读；流缓冲区：字节流，无边界。</text>
+  <text x="374" y="334" text-anchor="middle" font-size="9" fill="#64748b">选择顺序：先看数据形态，再看要不要整包原子性，最后看是否允许阻塞。</text>
+</svg>

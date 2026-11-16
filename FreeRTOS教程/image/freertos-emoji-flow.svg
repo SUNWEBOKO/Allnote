@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="0 -4 800 322" width="800" height="322" role="img" aria-labelledby="t d">
+  <title id="t">表情图片消息缓冲区流程</title>
+  <desc id="d">K1、K2 由 KeyTask 发送不同长度的位图到 emojiMb 消息缓冲区，DisplayTask 按接收长度区分笑脸 288 字节和哭脸 128 字节，再局部刷新 OLED。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="-4" width="800" height="322" fill="#ffffff"/>
+
+  <text x="400" y="30" text-anchor="middle" font-size="16" fill="#183047">两张不同长度的图片走同一条消息缓冲区</text>
+
+  <g stroke-width="1.5">
+    <rect x="24" y="80" width="160" height="90" rx="8" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="230" y="80" width="190" height="90" rx="8" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="460" y="80" width="160" height="90" rx="8" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="660" y="70" width="116" height="110" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  </g>
+
+  <g fill="#183047" text-anchor="middle">
+    <text fill="#183047" x="104" y="106" font-size="12">KeyTask</text>
+    <text x="104" y="124" font-size="9" fill="#64748b">K1 → 笑脸 288 B</text>
+    <text x="104" y="140" font-size="9" fill="#64748b">K2 → 哭脸 128 B</text>
+    <text x="104" y="156" font-size="9" fill="#64748b">按下才发送</text>
+
+    <text fill="#183047" x="325" y="106" font-size="12">emojiMb</text>
+    <text x="325" y="124" font-size="9" fill="#64748b">容量 512 B</text>
+    <text x="325" y="140" font-size="9" fill="#64748b">[4 B 长度][288 B]</text>
+    <text x="325" y="156" font-size="9" fill="#64748b">[4 B 长度][128 B]</text>
+
+    <text fill="#183047" x="540" y="106" font-size="12">DisplayTask</text>
+    <text x="540" y="124" font-size="9" fill="#64748b">n=288 → 笑脸</text>
+    <text x="540" y="140" font-size="9" fill="#64748b">n=128 → 哭脸</text>
+    <text x="540" y="156" font-size="9" fill="#64748b">先清 48×48</text>
+
+    <text fill="#183047" x="718" y="94" font-size="10">OLED</text>
+    <text x="718" y="112" font-size="9" fill="#64748b">48×48 / 32×32</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="188" y1="125" x2="225" y2="125"/>
+    <line x1="424" y1="125" x2="455" y2="125"/>
+    <line x1="624" y1="125" x2="655" y2="125"/>
+  </g>
+
+  <rect x="678" y="126" width="80" height="38" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <g stroke="#d8dee3" stroke-width="0.8">
+    <line x1="694" y1="126" x2="694" y2="164"/>
+    <line x1="710" y1="126" x2="710" y2="164"/>
+    <line x1="726" y1="126" x2="726" y2="164"/>
+    <line x1="742" y1="126" x2="742" y2="164"/>
+    <line x1="678" y1="136" x2="758" y2="136"/>
+    <line x1="678" y1="146" x2="758" y2="146"/>
+    <line x1="678" y1="156" x2="758" y2="156"/>
+  </g>
+
+  <text x="400" y="232" text-anchor="middle" font-size="10" fill="#64748b">接收缓冲区至少 292 B；发送返回 0 表示缓冲区满，按键任务可选择丢弃或有限等待</text>
+  <text x="400" y="256" text-anchor="middle" font-size="10" fill="#64748b">显示任务按长度判断图片类型，先清 48×48 再画 32×32，避免上一张笑脸的边框残留</text>
+  <text x="400" y="292" text-anchor="middle" font-size="9" fill="#64748b">消息缓冲区保证整包原子性，不会收到半张图；长度头由 API 维护，应用只传数据长度</text>
+</svg>

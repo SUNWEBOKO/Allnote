@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="28 -6 774 361" width="774" height="361" role="img" aria-labelledby="t d">
+  <title id="t">CAN 标准与扩展数据帧格式</title>
+  <desc id="d">按发送顺序排列标准数据帧与扩展数据帧的字段：SOF、ID、RTR、IDE、DLC、数据、CRC、ACK、EOF 与帧间隔。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="28" y="-6" width="774" height="361" fill="#ffffff"/>
+
+  <text x="415" y="28" text-anchor="middle" font-size="16" fill="#183047">CAN 数据帧：字段顺序与固定电平</text>
+  <text x="50" y="50" font-size="10" fill="#64748b">灰底 = 固定显性 0　白底 = 固定隐性 1　蓝底 = 随报文变化　橙底 = 接收方应答</text>
+
+  <!-- 标准帧 -->
+  <text x="50" y="76" font-size="12" fill="#183047">标准数据帧（11 位 ID）</text>
+
+  <g stroke-width="1.5" font-size="9" fill="#183047" text-anchor="middle">
+    <rect x="50" y="84" width="34" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="67" y="108">SOF</text>
+    <rect x="84" y="84" width="76" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="122" y="108">ID</text>
+    <rect x="160" y="84" width="34" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="177" y="108">RTR</text>
+    <rect x="194" y="84" width="34" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="211" y="108">IDE</text>
+    <rect x="228" y="84" width="26" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="241" y="108">r0</text>
+    <rect x="254" y="84" width="44" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="276" y="108">DLC</text>
+    <rect x="298" y="84" width="120" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="358" y="108">数据</text>
+    <rect x="418" y="84" width="90" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="463" y="108">CRC</text>
+    <rect x="508" y="84" width="34" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="525" y="108">界定</text>
+    <rect x="542" y="84" width="34" height="40" fill="#fbf1e6" stroke="#d17518"/>
+    <text x="559" y="108">ACK</text>
+    <rect x="576" y="84" width="34" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="593" y="108">界定</text>
+    <rect x="610" y="84" width="60" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="640" y="108">EOF</text>
+    <rect x="670" y="84" width="50" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <text x="695" y="108">IFS</text>
+  </g>
+  <g font-size="9" fill="#64748b" text-anchor="middle">
+    <text x="67" y="140">1</text>
+    <text x="122" y="140">11</text>
+    <text x="177" y="140">1</text>
+    <text x="211" y="140">1</text>
+    <text x="241" y="140">1</text>
+    <text x="276" y="140">4</text>
+    <text x="358" y="140">n×8</text>
+    <text x="463" y="140">15</text>
+    <text x="525" y="140">1</text>
+    <text x="559" y="140">1</text>
+    <text x="593" y="140">1</text>
+    <text x="640" y="140">7</text>
+    <text x="695" y="140">3</text>
+  </g>
+
+  <!-- 扩展帧 -->
+  <text x="50" y="196" font-size="12" fill="#183047">扩展数据帧（29 位 ID）</text>
+
+  <g stroke-width="1.5" font-size="9" fill="#183047" text-anchor="middle">
+    <rect x="50" y="204" width="34" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="67" y="228">SOF</text>
+    <rect x="84" y="204" width="70" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="119" y="228">Base ID</text>
+    <rect x="154" y="204" width="34" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="171" y="228">SRR</text>
+    <rect x="188" y="204" width="34" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="205" y="228">IDE</text>
+    <rect x="222" y="204" width="90" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="267" y="228">Ext ID</text>
+    <rect x="312" y="204" width="34" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="329" y="228">RTR</text>
+    <rect x="346" y="204" width="26" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="359" y="228">r1</text>
+    <rect x="372" y="204" width="26" height="40" fill="#eef1f4" stroke="#64748b"/>
+    <text x="385" y="228">r0</text>
+    <rect x="398" y="204" width="44" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="420" y="228">DLC</text>
+    <rect x="442" y="204" width="70" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="477" y="228">数据</text>
+    <rect x="512" y="204" width="76" height="40" fill="#e9f1f6" stroke="#176b9c"/>
+    <text x="550" y="228">CRC</text>
+    <rect x="588" y="204" width="34" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="605" y="228">界定</text>
+    <rect x="622" y="204" width="34" height="40" fill="#fbf1e6" stroke="#d17518"/>
+    <text x="639" y="228">ACK</text>
+    <rect x="656" y="204" width="34" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="673" y="228">界定</text>
+    <rect x="690" y="204" width="50" height="40" fill="#ffffff" stroke="#64748b"/>
+    <text x="715" y="228">EOF</text>
+    <rect x="740" y="204" width="40" height="40" fill="#f8fafc" stroke="#64748b"/>
+    <text x="760" y="228">IFS</text>
+  </g>
+  <g font-size="9" fill="#64748b" text-anchor="middle">
+    <text x="67" y="260">1</text>
+    <text x="119" y="260">11</text>
+    <text x="171" y="260">1</text>
+    <text x="205" y="260">1</text>
+    <text x="267" y="260">18</text>
+    <text x="329" y="260">1</text>
+    <text x="359" y="260">1</text>
+    <text x="385" y="260">1</text>
+    <text x="420" y="260">4</text>
+    <text x="477" y="260">n×8</text>
+    <text x="550" y="260">15</text>
+    <text x="605" y="260">1</text>
+    <text x="639" y="260">1</text>
+    <text x="673" y="260">1</text>
+    <text x="715" y="260">7</text>
+    <text x="760" y="260">3</text>
+  </g>
+
+  <text x="450" y="330" text-anchor="middle" font-size="10" fill="#64748b">位序 MSB 先发；数据段 0~8 字节由 DLC 指定；CRC、ACK、EOF 由控制器自动生成与检查</text>
+</svg>

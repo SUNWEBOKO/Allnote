@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="plot" viewBox="0 0 624 453" width="624" height="453" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">纯 P 位置控制的响应示意</title>
+  <desc id="fig-desc">目标位置在 0.5 秒处阶跃到 408 计数，实际位置上升并略有超调，随后停在目标附近；输出 PWM 只在运动过程中存在，到位后回到零。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="624" height="453" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-axis" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <g data-role="annotations" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M136,48 V200"/>
+    <path d="M136,245 V380"/>
+  </g>
+
+  <g data-role="axes" fill="none" stroke="#243746" stroke-width="1.2">
+    <path d="M44,190 V50" marker-end="url(#arrow-axis)"/>
+    <path d="M44,190 H600"/>
+    <path d="M44,370 V270" marker-end="url(#arrow-axis)"/>
+    <path d="M44,370 H600"/>
+    <path d="M44,410 H600" marker-end="url(#arrow-axis)"/>
+    <path d="M44,410 V406"/>
+    <path d="M229,410 V406"/>
+    <path d="M414,410 V406"/>
+    <path d="M600,410 V406"/>
+  </g>
+
+  <g data-role="curves" fill="none" stroke-width="1.8">
+    <path d="M44,190 H136 V63 H600" stroke="#64748b" stroke-dasharray="4,3"/>
+    <path d="M44,190 H136 C151,190 161,90 186,66 C211,54 241,58 276,62 C326,63 416,64 600,64" stroke="#176b9c"/>
+    <path d="M44,370 H136 V295 C166,295 181,330 211,360 C231,375 251,372 276,370 C316,370 416,370 600,370" stroke="#d17518"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="44" y="30" font-size="12">(a) 位置响应</text>
+    <text x="600" y="30" text-anchor="end" font-size="10" fill="#64748b">位置/计数</text>
+    <text x="38" y="194" text-anchor="end" font-size="10" fill="#64748b">0</text>
+    <text x="38" y="67" text-anchor="end" font-size="10" fill="#64748b">408</text>
+    <text x="140" y="42" font-size="10" fill="#64748b">目标阶跃</text>
+    <text x="590" y="57" text-anchor="end" font-size="10" fill="#64748b">目标 408</text>
+    <text x="590" y="74" text-anchor="end" font-size="10" fill="#176b9c">实际位置</text>
+
+    <text x="44" y="240" font-size="12">(b) 输出 PWM</text>
+    <text x="600" y="240" text-anchor="end" font-size="10" fill="#64748b">PWM</text>
+    <text x="38" y="374" text-anchor="end" font-size="10" fill="#64748b">0</text>
+    <text x="38" y="299" text-anchor="end" font-size="10" fill="#64748b">+60</text>
+    <text x="430" y="360" text-anchor="middle" font-size="10" fill="#64748b">到位后 Out≈0</text>
+
+    <text x="44" y="430" text-anchor="middle" font-size="10">0</text>
+    <text x="229" y="430" text-anchor="middle" font-size="10">1</text>
+    <text x="414" y="430" text-anchor="middle" font-size="10">2</text>
+    <text x="600" y="430" text-anchor="middle" font-size="10">3</text>
+    <text x="590" y="402" text-anchor="end" font-size="10" fill="#64748b">t / s</text>
+  </g>
+</svg>
