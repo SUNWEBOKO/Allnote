@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="plot" viewBox="0 0 534 220" width="534" height="220" role="img" aria-labelledby="t d">
+  <title id="t">TIM2 输出的 PWM 波形</title>
+  <desc id="d">ARR 等于 99、CCR 等于 30 时，PA0 输出 20 kHz、占空比 30% 的方波，高电平持续 15 微秒。</desc>
+  <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }</style>
+  <rect x="0" y="0" width="534" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+    <marker id="arrow-start" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M8,0 L0,4 L8,8 L6,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <g data-role="annotations" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M50,68 L486,68"/>
+  </g>
+
+  <g data-role="axes" fill="none" stroke="#243746" stroke-width="1.2">
+    <path d="M50,148 L50,24" marker-end="url(#arrow)"/>
+    <path d="M50,148 L510,148" marker-end="url(#arrow)"/>
+    <path d="M66,148 L66,152"/>
+    <path d="M166,148 L166,152"/>
+    <path d="M266,148 L266,152"/>
+    <path d="M366,148 L366,152"/>
+    <path d="M466,148 L466,152"/>
+    <path d="M46,68 L50,68"/>
+    <path d="M46,148 L50,148"/>
+  </g>
+
+  <g data-role="curves" fill="none" stroke="#176b9c" stroke-width="1.8">
+    <path d="M66,148 L66,68 L126,68 L126,148 L266,148 L266,68 L326,68 L326,148 L466,148"/>
+  </g>
+
+  <g data-role="annotations" fill="none" stroke="#64748b" stroke-width="1">
+    <path d="M66,44 L266,44" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+    <path d="M66,178 L126,178" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="58" y="32" font-size="11">u/V</text>
+    <text x="506" y="142" text-anchor="end" font-size="11">t/µs</text>
+    <text x="42" y="72" text-anchor="end" font-size="11">3.3</text>
+    <text x="42" y="152" text-anchor="end" font-size="11">0</text>
+    <text x="66" y="166" text-anchor="middle" font-size="11">0</text>
+    <text x="166" y="166" text-anchor="middle" font-size="11">25</text>
+    <text x="266" y="166" text-anchor="middle" font-size="11">50</text>
+    <text x="366" y="166" text-anchor="middle" font-size="11">75</text>
+    <text x="466" y="166" text-anchor="middle" font-size="11">100</text>
+    <text x="166" y="36" text-anchor="middle" font-size="11">T = 50 µs（20 kHz）</text>
+    <text x="96" y="194" text-anchor="middle" font-size="11">CCR = 30 → 15 µs</text>
+  </g>
+</svg>

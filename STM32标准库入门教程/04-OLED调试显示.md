@@ -17,7 +17,7 @@
 
 课程驱动在 `OLED.c` 中通过开漏输出模拟 I2C，不使用 STM32 的硬件 I2C 外设。若你的模块是 7 针 SPI 版本，必须改用资料中的 `7针脚SPI版本` 驱动，不能只改接线。
 
-![OLED 模块](assets/ppt/slide-038.png)
+![OLED 模块](slide-038.png)
 
 ## 2. 加入工程
 

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="252" viewBox="96 52 288 168" data-profile="schematic" role="img" aria-labelledby="t d">
+  <title id="t">KCL 结点电流参考方向</title>
+  <desc id="d">中间竖线段为一个结点，连五条支路：i1、i2 流入，i3、i4、i5 流出；取流出为正列代数和为零</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="96" y="52" width="288" height="168" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-ref" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+  </defs>
+  <g data-role="wires" fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M240,100 V140 M240,140 V160 M240,160 V180"/>
+    <path d="M120,100 H240"/>
+    <path d="M120,140 H240"/>
+    <path d="M240,100 H360"/>
+    <path d="M240,180 H360"/>
+    <path d="M240,160 H360"/>
+  </g>
+  <g data-role="junctions" fill="#243746">
+    <circle cx="240" cy="100" r="2.8"/>
+    <circle cx="240" cy="140" r="2.8"/>
+    <circle cx="240" cy="160" r="2.8"/>
+  </g>
+  <g data-role="terminals" fill="#ffffff" stroke="#243746" stroke-width="1.2">
+    <circle cx="120" cy="100" r="2.5"/>
+    <circle cx="120" cy="140" r="2.5"/>
+    <circle cx="360" cy="100" r="2.5"/>
+    <circle cx="360" cy="180" r="2.5"/>
+    <circle cx="360" cy="160" r="2.5"/>
+  </g>
+  <g data-role="refs" fill="none" stroke="#176b9c" stroke-width="1.5">
+    <path d="M148,92 H188" marker-end="url(#arrow-ref)"/>
+    <path d="M148,132 H188" marker-end="url(#arrow-ref)"/>
+    <path d="M280,92 H320" marker-end="url(#arrow-ref)"/>
+    <path d="M280,172 H320" marker-end="url(#arrow-ref)"/>
+    <path d="M280,152 H320" marker-end="url(#arrow-ref)"/>
+  </g>
+  <g data-role="labels" fill="#176b9c" font-style="italic">
+    <text x="144" y="84" font-size="12">i<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+    <text x="144" y="124" font-size="12">i<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+    <text x="276" y="84" font-size="12">i<tspan baseline-shift="sub" font-size="8">3</tspan></text>
+    <text x="276" y="196" font-size="12">i<tspan baseline-shift="sub" font-size="8">4</tspan></text>
+    <text x="276" y="144" font-size="12">i<tspan baseline-shift="sub" font-size="8">5</tspan></text>
+  </g>
+</svg>

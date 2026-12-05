@@ -20,7 +20,7 @@ VBAT ---------------------------------> RTC + BKP 后备域供电
 
 ### 1.1 Unix 时间戳的定义
 
-![Unix 时间戳](assets/ppt/slide-167.png)
+![Unix 时间戳](slide-167.png)
 
 Unix 时间戳是从 UTC `1970-01-01 00:00:00` 开始经过的秒数。它本质上是一个连续递增的整数计数器，不直接携带时区信息。
 
@@ -45,7 +45,7 @@ Unix 时间戳是从 UTC `1970-01-01 00:00:00` 开始经过的秒数。它本质
 - 只在显示层转换为北京时间；
 - 不要在多个函数中重复加 8 小时。
 
-![时间数据转换](assets/ppt/slide-170.png)
+![时间数据转换](slide-170.png)
 
 ### 1.4 C 语言时间结构与课程转换方式
 
@@ -82,7 +82,7 @@ time_date = *localtime(&time_cnt);
 
 ### 2.1 后备域的作用
 
-![RTC 与备用电池](assets/ppt/slide-176.png)
+![RTC 与备用电池](slide-176.png)
 
 BKP、RTC、RTC 时钟源和备用电源接口共同构成后备域。主电源存在时，系统正常访问这些外设；主电源关闭而 `VBAT` 有效时，后备域仍可保持：
 
@@ -139,7 +139,7 @@ LSI 约为 40 kHz，频率误差较大，而且不能由 VBAT 维持。课程把
 
 ### 3.2 RTC 的核心计数器
 
-![RTC 基本结构](assets/ppt/slide-175.png)
+![RTC 基本结构](slide-175.png)
 
 RTC 可以看作一个由低速时钟驱动的独立计数器：
 
@@ -172,7 +172,7 @@ RTC_WaitForLastTask();
 
 ## 4. 实验一：读写 BKP 备份寄存器
 
-![BKP 基本结构](assets/ppt/slide-172.png)
+![BKP 基本结构](slide-172.png)
 
 课程用 ST-Link 的 `3.3V` 接 `VBAT` 模拟备用电池，`PB1` 接按键。注意只能接 3.3 V，不能误接 ST-Link 的 5 V 输出。
 

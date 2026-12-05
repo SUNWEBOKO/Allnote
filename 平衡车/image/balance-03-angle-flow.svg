@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="control" viewBox="6 18 676 292" width="676" height="292" role="img" aria-labelledby="t d">
+  <title id="t">互补滤波的数据流与反馈路径</title>
+  <desc id="d">加速度计支路算出 θ_acc 并乘以 α，陀螺仪支路把 G_Y 换算后乘 T 累加得到 θ_gyro 并乘以 1−α，两路相加得到 θ；θ 反馈回累加器的输入端，下一次累加以滤波后的角度为基础。</desc>
+  <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }</style>
+  <rect x="6" y="18" width="676" height="292" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-block" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <g data-role="blocks" fill="#ffffff" stroke="#243746" stroke-width="1.5">
+    <rect x="28" y="120" width="96" height="40"/>
+    <rect x="168" y="40" width="96" height="40"/>
+    <rect x="312" y="40" width="72" height="40"/>
+    <rect x="168" y="180" width="112" height="40"/>
+    <rect x="312" y="180" width="72" height="40"/>
+    <rect x="456" y="180" width="80" height="40"/>
+    <rect x="612" y="100" width="48" height="40"/>
+  </g>
+
+  <g data-role="sums" fill="#ffffff" stroke="#243746" stroke-width="1.5">
+    <circle cx="424" cy="200" r="12" data-signs="++"/>
+    <circle cx="576" cy="120" r="12" data-signs="++"/>
+  </g>
+
+  <g data-role="takeoffs" fill="#243746">
+    <circle cx="140" cy="140" r="2.8"/>
+    <circle cx="596" cy="120" r="2.8"/>
+  </g>
+
+  <g data-role="connectors" fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M124,140 H140" marker-end="url(#arrow-block)"/>
+    <path d="M140,140 V60 H168" marker-end="url(#arrow-block)"/>
+    <path d="M140,140 V200 H168" marker-end="url(#arrow-block)"/>
+    <path d="M264,60 H312" marker-end="url(#arrow-block)"/>
+    <path d="M384,60 H576 V108" marker-end="url(#arrow-block)"/>
+    <path d="M280,200 H312" marker-end="url(#arrow-block)"/>
+    <path d="M384,200 H412" marker-end="url(#arrow-block)"/>
+    <path d="M436,200 H456" marker-end="url(#arrow-block)"/>
+    <path d="M536,200 H576 V132" marker-end="url(#arrow-block)"/>
+    <path d="M588,120 H596" marker-end="url(#arrow-block)"/>
+    <path d="M596,120 H612" marker-end="url(#arrow-block)"/>
+    <path d="M596,120 V260 H424 V212" marker-end="url(#arrow-block)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="76" y="144" text-anchor="middle" font-size="12">MPU6050 采样</text>
+    <text x="216" y="64" text-anchor="middle" font-size="12">atan2 × 180/π</text>
+    <text x="348" y="64" text-anchor="middle" font-size="12">× <tspan font-style="italic">α</tspan></text>
+    <text x="224" y="204" text-anchor="middle" font-size="11">÷ 32768 × 2000</text>
+    <text x="348" y="204" text-anchor="middle" font-size="12">× <tspan font-style="italic">T</tspan></text>
+    <text x="496" y="204" text-anchor="middle" font-size="12">× (1 − <tspan font-style="italic">α</tspan>)</text>
+    <text x="636" y="124" text-anchor="middle" font-size="12"><tspan font-style="italic">θ</tspan></text>
+
+    <text x="148" y="100" font-size="11"><tspan font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="8">X</tspan>, <tspan font-style="italic">A</tspan><tspan baseline-shift="sub" font-size="8">Z</tspan></text>
+    <text x="148" y="172" font-size="11"><tspan font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="8">Y</tspan></text>
+    <text x="288" y="52" text-anchor="middle" font-size="11" fill="#d17518"><tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="8">acc</tspan></text>
+    <text x="424" y="180" text-anchor="middle" font-size="11" fill="#176b9c"><tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="8">gyro</tspan></text>
+
+    <text x="410" y="192" text-anchor="middle" font-size="11">+</text>
+    <text x="434" y="222" font-size="11">+</text>
+    <text x="586" y="100" font-size="11">+</text>
+    <text x="586" y="140" font-size="11">+</text>
+    <text x="512" y="284" text-anchor="middle" font-size="11" fill="#64748b">反馈：下一次累加以滤波后的 θ 为基础</text>
+  </g>
+</svg>

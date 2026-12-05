@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="398" viewBox="18 20 486 350" data-profile="schematic" role="img" aria-labelledby="t d">
+  <title id="t">STC89C52RC 最小系统</title>
+  <desc id="d">单片机加晶振电路（12 MHz 与两只 47 pF 谐振电容）加复位电路（10 μF 上电复位、10 k 下拉、按键并联电容手动复位）</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="18" y="20" width="486" height="350" fill="#ffffff"/>
+  <defs>
+    <symbol id="sym-xtal-v" viewBox="0 0 24 40"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12,0 V10 M12,30 V40 M4,10 H20 M4,30 H20"/><rect x="6" y="14" width="12" height="12"/></g></symbol>
+    <symbol id="sym-r-v" viewBox="0 0 16 40"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8,0 V8 M8,32 V40"/><rect x="2" y="8" width="12" height="24"/></g></symbol>
+    <symbol id="sym-c-v" viewBox="0 0 16 40"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8,0 V17 M8,23 V40 M2,17 H14 M2,23 H14"/></g></symbol>
+    <symbol id="sym-c" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H17 M23,8 H40 M17,2 V14 M23,2 V14"/></g></symbol>
+    <symbol id="sym-r" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H8 M32,8 H40"/><rect x="8" y="2" width="24" height="12"/></g></symbol>
+    <symbol id="sym-switch" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H8 M32,8 H40 M8,8 L30,2"/><circle cx="8" cy="8" r="2" fill="#243746"/><circle cx="32" cy="8" r="2" fill="#243746"/></g></symbol>
+    <symbol id="sym-gnd" viewBox="0 0 24 20"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12,0 V6 M4,6 H20 M7,10 H17 M10,14 H14"/></g></symbol>
+    <symbol id="sym-xtal-v" viewBox="0 0 24 40"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12,0 V10 M12,30 V40 M4,10 H20 M4,30 H20"/><rect x="6" y="14" width="12" height="12"/></g></symbol>
+  </defs>
+  <g data-role="wires" fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M280,120 H240 M280,160 H240"/>
+    <path d="M240,120 H200 M240,160 H200"/>
+    <path d="M200,120 H160 M120,120 H100 V180"/>
+    <path d="M200,160 H120 M80,160 H60 V220"/>
+    <path d="M320,80 V48 M320,48 H280"/>
+    <path d="M320,240 V292"/>
+    <path d="M360,240 V272 M360,272 H400 M440,272 H460"/>
+    <path d="M360,272 V280 M360,280 V288 M360,280 H340 V300 H400 M440,300 H460 V272"/>
+    <path d="M360,328 V348"/>
+    <path d="M460,272 V240"/>
+  </g>
+  <g data-role="junctions" fill="#243746">
+    
+    
+    
+    <circle cx="360" cy="272" r="2.8"/>
+    <circle cx="360" cy="280" r="2.8"/>
+    <circle cx="460" cy="272" r="2.8"/>
+  </g>
+  <g data-role="terminals" fill="#ffffff" stroke="#243746" stroke-width="1.2">
+    <circle cx="280" cy="48" r="2.5"/>
+    <circle cx="460" cy="240" r="2.5"/>
+    <circle cx="280" cy="120" r="2.5"/>
+    <circle cx="280" cy="160" r="2.5"/>
+    <circle cx="320" cy="80" r="2.5"/>
+    <circle cx="320" cy="240" r="2.5"/>
+    <circle cx="360" cy="240" r="2.5"/>
+  </g>
+  <g data-role="symbols">
+    <rect x="280" y="80" width="120" height="160" fill="#f8fafc" stroke="#243746" stroke-width="1.5"/>
+    <use href="#sym-xtal-v" x="188" y="120" width="24" height="40"/>
+    <use href="#sym-c" x="120" y="112" width="40" height="16"/>
+    <use href="#sym-c" x="80" y="152" width="40" height="16"/>
+    <use href="#sym-c" x="400" y="264" width="40" height="16"/>
+    <use href="#sym-switch" x="400" y="292" width="40" height="16"/>
+    <use href="#sym-r-v" x="352" y="288" width="16" height="40"/>
+    <use href="#sym-gnd" x="88" y="180" width="24" height="20"/>
+    <use href="#sym-gnd" x="48" y="220" width="24" height="20"/>
+    <use href="#sym-gnd" x="308" y="292" width="24" height="20"/>
+    <use href="#sym-gnd" x="348" y="348" width="24" height="20"/>
+  </g>
+  <g data-role="labels" fill="#183047">
+    <text x="340" y="200" text-anchor="middle" font-size="12">STC89C52RC</text>
+    <text x="288" y="124" font-size="11">XTAL1</text>
+    <text x="288" y="164" font-size="11">XTAL2</text>
+    <text x="392" y="236" text-anchor="end" font-size="11">RST</text>
+    <text x="328" y="96" font-size="11">VCC</text>
+    <text x="328" y="232" font-size="11">GND</text>
+    <text x="200" y="108" text-anchor="middle" font-size="11">12 MHz</text>
+    <text x="140" y="100" text-anchor="middle" font-size="11">47 pF</text>
+    <text x="72" y="152" text-anchor="end" font-size="11">47 pF</text>
+    <text x="420" y="256" text-anchor="middle" font-size="11">10 μF</text>
+    <text x="332" y="316" text-anchor="end" font-size="11">10 kΩ</text>
+    <text x="420" y="316" text-anchor="middle" font-size="10" fill="#64748b">复位按键</text>
+    <text x="272" y="52" text-anchor="end" font-size="11">VCC 5 V</text>
+    <text x="460" y="232" text-anchor="middle" font-size="11">VCC 5 V</text>
+  </g>
+</svg>

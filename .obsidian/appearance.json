@@ -1,8 +1,10 @@
 {
-  "accentColor": "#007AFF",
+  "accentColor": "#5cabf0",
   "theme": "obsidian",
   "enabledCssSnippets": [],
   "interfaceFontFamily": "Times New Roman",
   "textFontFamily": "Times New Roman",
-  "nativeMenus": true
+  "nativeMenus": true,
+  "showRibbon": true,
+  "cssTheme": "Blue Topaz"
 }

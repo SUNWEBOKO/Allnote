@@ -36,7 +36,7 @@
     <rect x="60" y="210" width="80" height="32" rx="3" fill="#e6f2f2" stroke="#167c80"/>
     <text fill="#183047" x="100" y="230">持信号量打印</text>
     <rect x="140" y="210" width="180" height="32" rx="3" fill="#fbf1e6" stroke="#d17518"/>
-    <text fill="#183047" x="230" y="230">持有 + osDelay(500)</text>
+    <text fill="#183047" x="230" y="230">持有 + 忙等 500 ms</text>
     <rect x="320" y="210" width="40" height="32" rx="3" fill="#f8fafc" stroke="#64748b"/>
 
     <rect x="440" y="90" width="260" height="32" rx="3" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
@@ -52,7 +52,7 @@
     <rect x="440" y="210" width="80" height="32" rx="3" fill="#e6f2f2" stroke="#167c80"/>
     <text fill="#183047" x="480" y="230">持锁打印</text>
     <rect x="520" y="210" width="180" height="32" rx="3" fill="#e6f2f2" stroke="#176b9c"/>
-    <text fill="#183047" x="610" y="230">继承 High 后继续</text>
+    <text fill="#183047" x="610" y="230">持锁忙等，已继承 High</text>
     <rect x="700" y="210" width="40" height="32" rx="3" fill="#f8fafc" stroke="#64748b"/>
   </g>
 

@@ -57,7 +57,7 @@
     <line x1="678" y1="156" x2="758" y2="156"/>
   </g>
 
-  <text x="400" y="232" text-anchor="middle" font-size="10" fill="#64748b">接收缓冲区至少 292 B；发送返回 0 表示缓冲区满，按键任务可选择丢弃或有限等待</text>
+  <text x="400" y="232" text-anchor="middle" font-size="10" fill="#64748b">接收缓冲区至少 288 B；缓冲容量至少 292 B；发送返回 0 表示缓冲区满</text>
   <text x="400" y="256" text-anchor="middle" font-size="10" fill="#64748b">显示任务按长度判断图片类型，先清 48×48 再画 32×32，避免上一张笑脸的边框残留</text>
   <text x="400" y="292" text-anchor="middle" font-size="9" fill="#64748b">消息缓冲区保证整包原子性，不会收到半张图；长度头由 API 维护，应用只传数据长度</text>
 </svg>

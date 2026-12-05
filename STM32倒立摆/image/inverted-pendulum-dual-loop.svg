@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="control" viewBox="-8 -12 712 376" width="712" height="376" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">倒立摆双环 PID 控制结构</title>
+  <desc id="fig-desc">位置环每 50 ms 根据目标位置与编码器累加位置计算输出，该输出以负号与中心角度叠加，形成角度环目标。角度环每 5 ms 根据角度传感器反馈计算 PWM，驱动电机与倒立摆。编码器每 1 ms 读取增量并累加位置。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="-8" y="-12" width="712" height="376" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-block" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <text x="356" y="20" text-anchor="middle" font-size="14" fill="#183047">倒立摆双环 PID：位置外环修正角度内环目标</text>
+
+  <g data-role="blocks" fill="#ffffff" stroke="#243746" stroke-width="1.5">
+    <rect x="88" y="132" width="88" height="56"/>
+    <rect x="320" y="132" width="96" height="56"/>
+    <rect x="480" y="124" width="112" height="88"/>
+    <rect x="200" y="28" width="128" height="56"/>
+    <rect x="400" y="268" width="104" height="56"/>
+  </g>
+
+  <g data-role="sums" fill="#ffffff" stroke="#243746" stroke-width="1.5">
+    <circle cx="48" cy="160" r="12" data-signs="+-"/>
+    <circle cx="224" cy="160" r="12" data-signs="-+"/>
+    <circle cx="280" cy="160" r="12" data-signs="+-"/>
+  </g>
+
+  <g data-role="takeoffs" fill="#243746">
+    <circle cx="616" cy="144" r="2.8"/>
+    <circle cx="664" cy="192" r="2.8"/>
+  </g>
+
+  <g data-role="terminals" fill="#243746">
+    <circle cx="16" cy="160" r="2.8"/>
+    <circle cx="224" cy="224" r="2.8"/>
+    <circle cx="632" cy="144" r="2.8"/>
+    <circle cx="680" cy="192" r="2.8"/>
+  </g>
+
+  <g data-role="connectors" fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M16,160 H36" marker-end="url(#arrow-block)"/>
+    <path d="M60,160 H88" marker-end="url(#arrow-block)"/>
+    <path d="M176,160 H212" marker-end="url(#arrow-block)"/>
+    <path d="M236,160 H268" marker-end="url(#arrow-block)"/>
+    <path d="M292,160 H320" marker-end="url(#arrow-block)"/>
+    <path d="M416,160 H480" marker-end="url(#arrow-block)"/>
+    <path d="M592,144 H616" marker-end="url(#arrow-block)"/>
+    <path d="M616,144 H632" marker-end="url(#arrow-block)"/>
+    <path d="M616,144 V296 H504" marker-end="url(#arrow-block)"/>
+    <path d="M400,296 H280 V172" marker-end="url(#arrow-block)"/>
+    <path d="M592,192 H664" marker-end="url(#arrow-block)"/>
+    <path d="M664,192 H680" marker-end="url(#arrow-block)"/>
+    <path d="M664,192 V56 H328" marker-end="url(#arrow-block)"/>
+    <path d="M200,56 H48 V148" marker-end="url(#arrow-block)"/>
+    <path d="M224,224 V172" marker-end="url(#arrow-block)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="16" y="184" font-size="11">目标 <tspan font-style="italic">L*</tspan></text>
+    <text x="132" y="154" text-anchor="middle" font-size="12">位置环 PID</text>
+    <text x="132" y="172" text-anchor="middle" font-size="10" fill="#64748b">50 ms，±100</text>
+    <text x="368" y="154" text-anchor="middle" font-size="12">角度环 PID</text>
+    <text x="368" y="172" text-anchor="middle" font-size="10" fill="#64748b">5 ms，±100</text>
+    <text x="536" y="162" text-anchor="middle" font-size="12">电机与倒立摆</text>
+    <text x="536" y="182" text-anchor="middle" font-size="10" fill="#64748b">PWM → 角度、位置</text>
+    <text x="264" y="52" text-anchor="middle" font-size="12">编码器累加</text>
+    <text x="264" y="70" text-anchor="middle" font-size="10" fill="#64748b">1 ms 读增量，L += ΔN</text>
+    <text x="452" y="292" text-anchor="middle" font-size="12">角度传感器</text>
+    <text x="452" y="310" text-anchor="middle" font-size="10" fill="#64748b">ADC1_IN8</text>
+    <text x="224" y="244" text-anchor="middle" font-size="11">中心角度 <tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="8">0</tspan></text>
+    <text x="632" y="132" text-anchor="end" font-size="11">实际角度 <tspan font-style="italic">θ</tspan></text>
+    <text x="680" y="216" text-anchor="end" font-size="11">实际位置 <tspan font-style="italic">L</tspan></text>
+    <text x="40" y="164" text-anchor="middle" font-size="10">+</text>
+    <text x="52" y="152" text-anchor="middle" font-size="10">−</text>
+    <text x="216" y="164" text-anchor="middle" font-size="10">−</text>
+    <text x="228" y="172" text-anchor="middle" font-size="10">+</text>
+    <text x="272" y="164" text-anchor="middle" font-size="10">+</text>
+    <text x="284" y="172" text-anchor="middle" font-size="10">−</text>
+    <text x="196" y="148" text-anchor="middle" font-size="10" fill="#64748b">u<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+    <text x="252" y="148" text-anchor="middle" font-size="10" fill="#64748b">θ*</text>
+    <text x="448" y="148" text-anchor="middle" font-size="10" fill="#64748b">PWM</text>
+    <text x="104" y="104" text-anchor="middle" font-size="10" fill="#64748b">位置负反馈</text>
+    <text x="352" y="340" text-anchor="middle" font-size="10" fill="#64748b">角度负反馈；外环输出以负号叠加到中心角度</text>
+  </g>
+</svg>

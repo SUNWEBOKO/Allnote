@@ -40,7 +40,7 @@
 
 ### 1.2 中断执行与中断嵌套
 
-![中断执行流程](assets/ppt/slide-042.png)
+![中断执行流程](slide-042.png)
 
 普通中断的执行顺序是：
 
@@ -90,7 +90,7 @@ NVIC 属于内核，不需要通过 `RCC_xxxPeriphClockCmd()` 单独开启时钟
 
 ### 2.3 NVIC 优先级分组
 
-![NVIC 优先级分组](assets/ppt/slide-045.png)
+![NVIC 优先级分组](slide-045.png)
 
 STM32F1 实际使用优先级寄存器的高 4 位，因此共有 16 个优先等级。通过优先级分组，可以把这 4 位切分为抢占优先级和响应优先级：
 
@@ -158,7 +158,7 @@ GPIO_EXTILineConfig(GPIO_PortSourceGPIOB, GPIO_PinSource14);
 
 ### 3.3 EXTI 的整体结构
 
-![EXTI 与 GPIO、AFIO、NVIC 的关系](assets/ppt/slide-047.png)
+![EXTI 与 GPIO、AFIO、NVIC 的关系](slide-047.png)
 
 GPIO 经 AFIO 选出 16 路输入后进入 EXTI 的边沿检测电路。EXTI 检测到有效边沿后：
 
@@ -402,7 +402,7 @@ int main(void)
 
 因此，在一相出现有效边沿时读取另一相的电平，就能判断旋转方向。
 
-![旋转编码器模块与接线](assets/ppt/slide-051.png)
+![旋转编码器模块与接线](slide-051.png)
 
 课程接线如下：
 

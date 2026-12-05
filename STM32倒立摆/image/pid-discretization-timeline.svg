@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="plot" viewBox="20 27 664 282" width="664" role="img" aria-labelledby="t d">
+  <title id="t">右矩形积分与后向差分</title>
+  <desc id="d">左图用矩形面积近似误差积分，右图用相邻两点的连线斜率近似误差微分。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="20" y="27" width="664" height="282" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <g fill="none" stroke="#d8dee3" stroke-width="0.8">
+    <path d="M60,60 H320"/>
+    <path d="M60,110 H320"/>
+    <path d="M60,160 H320"/>
+    <path d="M60,210 H320"/>
+    <path d="M60,250 H320"/>
+    <path d="M400,60 H660"/>
+    <path d="M400,110 H660"/>
+    <path d="M400,160 H660"/>
+    <path d="M400,210 H660"/>
+    <path d="M400,250 H660"/>
+  </g>
+
+  <g fill="#e9f1f6" stroke="#176b9c" stroke-width="1.2">
+    <rect x="60" y="180" width="40" height="70"/>
+    <rect x="100" y="140" width="40" height="110"/>
+    <rect x="140" y="110" width="40" height="140"/>
+    <rect x="180" y="145" width="40" height="105"/>
+    <rect x="220" y="195" width="40" height="55"/>
+    <rect x="260" y="165" width="40" height="85"/>
+  </g>
+
+  <g fill="none" stroke="#176b9c" stroke-width="1.8">
+    <path d="M60,210 C90,185 100,150 120,140 C140,130 160,110 180,145 C200,180 220,205 240,195 C260,185 280,165 300,160"/>
+  </g>
+  <g fill="#176b9c">
+    <circle cx="100" cy="140" r="3"/>
+    <circle cx="140" cy="110" r="3"/>
+    <circle cx="180" cy="145" r="3"/>
+    <circle cx="220" cy="195" r="3"/>
+    <circle cx="260" cy="165" r="3"/>
+    <circle cx="300" cy="160" r="3"/>
+  </g>
+
+  <g stroke="#243746" stroke-width="1.5" fill="none">
+    <path d="M60,250 H320" marker-end="url(#arrow)"/>
+    <path d="M60,250 V50" marker-end="url(#arrow)"/>
+    <path d="M400,250 H660" marker-end="url(#arrow)"/>
+    <path d="M400,250 V50" marker-end="url(#arrow)"/>
+  </g>
+
+  <g fill="none" stroke="#d17518" stroke-width="1.8">
+    <path d="M450,120 L580,200"/>
+  </g>
+  <g stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" fill="none">
+    <path d="M490,150 V250"/>
+    <path d="M550,180 V250"/>
+    <path d="M490,150 H550"/>
+  </g>
+  <g fill="#d17518">
+    <circle cx="490" cy="150" r="3.2"/>
+    <circle cx="550" cy="180" r="3.2"/>
+  </g>
+  <g fill="none" stroke="#176b9c" stroke-width="1.8">
+    <path d="M420,220 C450,180 470,150 490,150 C510,150 530,180 550,180 C580,180 620,230 650,210"/>
+  </g>
+
+  <g fill="#183047" font-size="12">
+    <text x="190" y="285" text-anchor="middle">积分：矩形面积</text>
+    <text x="530" y="285" text-anchor="middle">微分：两点连线斜率</text>
+    <text x="320" y="270" text-anchor="end" font-size="11">t</text>
+    <text x="660" y="270" text-anchor="end" font-size="11">t</text>
+    <text x="48" y="56" text-anchor="middle" font-size="11">e</text>
+    <text x="388" y="56" text-anchor="middle" font-size="11">e</text>
+    <text x="470" y="238" text-anchor="middle" font-size="10">e(k−1)</text>
+    <text x="570" y="238" text-anchor="middle" font-size="10">e(k)</text>
+    <text x="520" y="144" text-anchor="middle" font-size="10">T</text>
+    <text x="595" y="214" font-size="10">斜率</text>
+  </g>
+</svg>

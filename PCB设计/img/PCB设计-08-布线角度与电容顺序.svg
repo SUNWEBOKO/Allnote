@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="339" viewBox="26 32 503 274" data-profile="freeform">
+  <title>布线角度与滤波电容顺序</title>
+  <desc>(a) 90° 拐角与推荐 135° 拐角对比；(b) 电源先经大电容再经小电容到芯片引脚，长引线接电容为错误接法</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="26" y="32" width="503" height="274" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#176b9c"/>
+    </marker>
+  </defs>
+  <path d="M60,80 H140 V140" fill="none" stroke="#d62728" stroke-width="1.8"/>
+  <path d="M180,80 H240 L260,100 V140" fill="none" stroke="#176b9c" stroke-width="1.8"/>
+  <text x="100" y="64" text-anchor="middle" font-size="10" fill="#d62728">90° 拐角：阻抗不连续</text>
+  <text x="232" y="64" text-anchor="middle" font-size="10" fill="#176b9c">推荐 135°</text>
+  <text x="160" y="190" text-anchor="middle" font-size="10" fill="#64748b">锐角另有工艺三角效应与天线效应</text>
+  <text x="160" y="280" text-anchor="middle" font-size="11" fill="#183047">(a)</text>
+  <g fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M350,100 H380 M396,100 H420 M432,100 H460"/>
+    <rect x="380" y="88" width="16" height="24" fill="#f8fafc"/>
+    <rect x="420" y="92" width="12" height="16" fill="#f8fafc"/>
+    <rect x="460" y="80" width="40" height="40" fill="#e9f1f6"/>
+    <path d="M390,200 H480"/>
+    <rect x="350" y="180" width="40" height="40" fill="#e9f1f6"/>
+    <rect x="480" y="188" width="16" height="24" fill="#f8fafc"/>
+  </g>
+  <circle cx="350" cy="100" r="2.5" fill="#ffffff" stroke="#243746" stroke-width="1.2"/>
+  <path d="M352,92 H452" fill="none" stroke="#176b9c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="450" y="64" text-anchor="middle" font-size="10" fill="#176b9c">先大后小，小电容贴引脚</text>
+  <text x="388" y="128" text-anchor="middle" font-size="10" fill="#183047">10 μF</text>
+  <text x="426" y="128" text-anchor="middle" font-size="10" fill="#183047">0.1 μF</text>
+  <text x="480" y="104" text-anchor="middle" font-size="10" fill="#183047">芯片</text>
+  <text x="370" y="204" text-anchor="middle" font-size="10" fill="#183047">芯片</text>
+  <text x="430" y="240" text-anchor="middle" font-size="10" fill="#d62728">长引线接电容 = 无效滤波</text>
+  <text x="470" y="280" text-anchor="middle" font-size="11" fill="#183047">(b)</text>
+</svg>

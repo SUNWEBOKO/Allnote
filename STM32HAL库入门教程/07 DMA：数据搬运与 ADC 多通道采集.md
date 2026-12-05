@@ -624,4 +624,6 @@ int main(void)
 
 倒立摆的 RP 采样目前是 ADC2 单次轮询，不能套用本章的 ADC + DMA：F103 只有 ADC1 具备 DMA 能力（`IS_ADC_DMA_CAPABILITY_INSTANCE` 只允许 ADC1），ADC2 没有 DMA 请求。倒立摆 03 篇把 ADC1 预留给角度传感器的 DMA 采样、RP 保持 ADC2 轮询，正是这个限制的体现；若要把四路电位器改成连续采集，需要改用 ADC1 的通道或另做软件采样，不能只换 Rank，见 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#6. 电位器：ADC2 单次转换]]。
 
+
+
 上一篇：[[06 ADC：量化、采样时间与单次转换]] ｜ 下一篇：[[08 串口通信：轮询、中断与 DMA]]

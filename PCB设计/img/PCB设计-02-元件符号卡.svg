@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="346" viewBox="0 0 620 346" data-profile="schematic" role="img" aria-labelledby="t d">
+  <title id="t">基础库元件符号卡</title>
+  <desc id="d">电阻、电位器、电容、电感、二极管、稳压管、LED、NPN/PNP 三极管与 NMOS/PMOS 的符号、位号与管脚角色</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="620" height="346" fill="#ffffff"/>
+  <defs>
+    <symbol id="sym-r" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H8 M32,8 H40"/><rect x="8" y="2" width="24" height="12"/></g></symbol>
+    <symbol id="sym-c" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H17 M23,8 H40 M17,2 V14 M23,2 V14"/></g></symbol>
+    <symbol id="sym-l" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H8 M32,8 H40 M8,8 a3,3 0 0 1 6,0 a3,3 0 0 1 6,0 a3,3 0 0 1 6,0 a3,3 0 0 1 6,0"/></g></symbol>
+    <symbol id="sym-diode" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H12 M28,8 H40 M26,2 V14"/><polygon points="12,2 12,14 26,8" fill="none"/></g></symbol>
+    <symbol id="sym-zener" viewBox="0 0 40 16"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,8 H12 M28,8 H40 M26,2 V14 M26,2 L29,0 M26,14 L23,16"/><polygon points="12,2 12,14 26,8" fill="none"/></g></symbol>
+    <symbol id="sym-led" viewBox="0 0 40 20"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,12 H12 M28,12 H40 M26,6 V18"/><polygon points="12,6 12,18 26,12" fill="none"/><path d="M20,4 L25,0 M25,5 L30,1"/></g></symbol>
+    <symbol id="sym-bjt-npn" viewBox="0 0 48 56"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,28 H16 M32,0 V8 L16,22 M32,56 V48 L16,34 M16,16 V40"/><circle cx="24" cy="28" r="20" fill="none"/><polygon points="30,46 22,45 28,39" fill="#243746"/></g></symbol>
+    <symbol id="sym-bjt-pnp" viewBox="0 0 48 56"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,28 H16 M32,0 V8 L16,22 M32,56 V48 L16,34 M16,16 V40"/><circle cx="24" cy="28" r="20" fill="none"/><polygon points="18,35 25,37 22,42" fill="#243746"/></g></symbol>
+    <symbol id="sym-mosfet-n" viewBox="0 0 48 48"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,24 H16 M16,16 V32 M20,12 V18 M20,21 V27 M20,30 V36 M20,16 H32 V0 M20,32 H32 V48 M20,24 H28"/><polygon points="22,24 27,21 27,27" fill="#243746"/></g></symbol>
+    <symbol id="sym-mosfet-p" viewBox="0 0 48 48"><g fill="none" stroke="#243746" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0,24 H16 M16,16 V32 M20,12 V18 M20,21 V27 M20,30 V36 M20,16 H32 V0 M20,32 H32 V48 M20,24 H28"/><polygon points="26,24 21,21 21,27" fill="#243746"/></g></symbol>
+  </defs>
+  <g data-role="wires" fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M52,56 H44 M92,56 H100"/>
+    <path d="M212,56 H204 M252,56 H260"/>
+    <path d="M372,56 H364 M412,56 H420"/>
+    <path d="M532,56 H524 M572,56 H580"/>
+    <path d="M52,156 H44 M92,156 H100"/>
+    <path d="M212,156 H204 M252,156 H260"/>
+    <path d="M372,156 H364 M412,156 H420"/>
+    <path d="M532,156 H524 M572,156 H580"/>
+    <path d="M48,264 H40 M80,236 V228 M80,292 V300"/>
+    <path d="M208,264 H200 M240,236 V228 M240,292 V300"/>
+    <path d="M368,264 H360 M400,240 V232 M400,288 V296"/>
+    <path d="M528,264 H520 M560,240 V232 M560,288 V296"/>
+  </g>
+  <g data-role="terminals" fill="#ffffff" stroke="#243746" stroke-width="1.2">
+    <circle cx="44" cy="56" r="2.5"/>
+    <circle cx="100" cy="56" r="2.5"/>
+    <circle cx="204" cy="56" r="2.5"/>
+    <circle cx="260" cy="56" r="2.5"/>
+    <circle cx="364" cy="56" r="2.5"/>
+    <circle cx="420" cy="56" r="2.5"/>
+    <circle cx="524" cy="56" r="2.5"/>
+    <circle cx="580" cy="56" r="2.5"/>
+    <circle cx="44" cy="156" r="2.5"/>
+    <circle cx="100" cy="156" r="2.5"/>
+    <circle cx="204" cy="156" r="2.5"/>
+    <circle cx="260" cy="156" r="2.5"/>
+    <circle cx="364" cy="156" r="2.5"/>
+    <circle cx="420" cy="156" r="2.5"/>
+    <circle cx="524" cy="156" r="2.5"/>
+    <circle cx="580" cy="156" r="2.5"/>
+    <circle cx="40" cy="264" r="2.5"/>
+    <circle cx="80" cy="228" r="2.5"/>
+    <circle cx="80" cy="300" r="2.5"/>
+    <circle cx="200" cy="264" r="2.5"/>
+    <circle cx="240" cy="228" r="2.5"/>
+    <circle cx="240" cy="300" r="2.5"/>
+    <circle cx="360" cy="264" r="2.5"/>
+    <circle cx="400" cy="232" r="2.5"/>
+    <circle cx="400" cy="296" r="2.5"/>
+    <circle cx="520" cy="264" r="2.5"/>
+    <circle cx="560" cy="232" r="2.5"/>
+    <circle cx="560" cy="296" r="2.5"/>
+  </g>
+  <g data-role="symbols">
+    <use href="#sym-r" x="52" y="48" width="40" height="16"/>
+    <use href="#sym-r" x="212" y="48" width="40" height="16"/>
+    <path d="M244,40 L237,47" fill="none" stroke="#243746" stroke-width="1.5"/>
+    <polygon points="236,48 242,44 240,50" fill="#243746"/>
+    <use href="#sym-c" x="372" y="48" width="40" height="16"/>
+    <use href="#sym-c" x="532" y="48" width="40" height="16"/>
+    <use href="#sym-l" x="52" y="148" width="40" height="16"/>
+    <use href="#sym-diode" x="212" y="148" width="40" height="16"/>
+    <use href="#sym-led" x="372" y="144" width="40" height="20"/>
+    <use href="#sym-zener" x="532" y="148" width="40" height="16"/>
+    <use href="#sym-bjt-npn" x="48" y="236" width="48" height="56"/>
+    <use href="#sym-bjt-pnp" x="208" y="236" width="48" height="56"/>
+    <use href="#sym-mosfet-n" x="368" y="240" width="48" height="48"/>
+    <use href="#sym-mosfet-p" x="528" y="240" width="48" height="48"/>
+  </g>
+  <g data-role="labels" fill="#183047">
+    <text x="72" y="32" text-anchor="middle" font-size="12">R1</text>
+    <text x="72" y="84" text-anchor="middle" font-size="11">10 kΩ</text>
+    <text x="232" y="32" text-anchor="middle" font-size="12">RP1</text>
+    <text x="232" y="84" text-anchor="middle" font-size="11">10 kΩ</text>
+    <text x="392" y="32" text-anchor="middle" font-size="12">C1</text>
+    <text x="392" y="84" text-anchor="middle" font-size="11">100 nF</text>
+    <text x="552" y="32" text-anchor="middle" font-size="12">C2</text>
+    <text x="536" y="48" font-size="11">+</text>
+    <text x="552" y="84" text-anchor="middle" font-size="11">100 μF（有极性）</text>
+    <text x="72" y="136" text-anchor="middle" font-size="12">L1</text>
+    <text x="72" y="184" text-anchor="middle" font-size="11">10 μH</text>
+    <text x="232" y="136" text-anchor="middle" font-size="12">D1</text>
+    <text x="232" y="184" text-anchor="middle" font-size="10" fill="#64748b">单向导电</text>
+    <text x="392" y="136" text-anchor="middle" font-size="12">LED1</text>
+    <text x="392" y="184" text-anchor="middle" font-size="10" fill="#64748b">发光箭头向外</text>
+    <text x="552" y="136" text-anchor="middle" font-size="12">DZ1</text>
+    <text x="552" y="184" text-anchor="middle" font-size="10" fill="#64748b">反向击穿稳压</text>
+    <text x="72" y="220" text-anchor="middle" font-size="12">Q1</text>
+    <text x="28" y="268" text-anchor="end" font-size="11">B</text>
+    <text x="84" y="232" font-size="11">C</text>
+    <text x="84" y="304" font-size="11">E</text>
+    <text x="72" y="320" text-anchor="middle" font-size="10" fill="#64748b">发射极箭头向外</text>
+    <text x="232" y="220" text-anchor="middle" font-size="12">Q2</text>
+    <text x="188" y="268" text-anchor="end" font-size="11">B</text>
+    <text x="244" y="232" font-size="11">C</text>
+    <text x="244" y="304" font-size="11">E</text>
+    <text x="232" y="320" text-anchor="middle" font-size="10" fill="#64748b">发射极箭头向内</text>
+    <text x="392" y="220" text-anchor="middle" font-size="12">Q3</text>
+    <text x="348" y="268" text-anchor="end" font-size="11">G</text>
+    <text x="404" y="236" font-size="11">D</text>
+    <text x="404" y="300" font-size="11">S</text>
+    <text x="392" y="320" text-anchor="middle" font-size="10" fill="#64748b">体箭头向内：N 沟道</text>
+    <text x="552" y="220" text-anchor="middle" font-size="12">Q4</text>
+    <text x="508" y="268" text-anchor="end" font-size="11">G</text>
+    <text x="564" y="236" font-size="11">D</text>
+    <text x="564" y="300" font-size="11">S</text>
+    <text x="552" y="320" text-anchor="middle" font-size="10" fill="#64748b">体箭头向外：P 沟道</text>
+  </g>
+</svg>

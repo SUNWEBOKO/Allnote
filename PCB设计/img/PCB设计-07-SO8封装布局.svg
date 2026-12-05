@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="436" viewBox="28 -4 384 349" data-profile="freeform">
+  <title>LM358DT SO8 封装焊盘布局</title>
+  <desc>八个长圆形表贴焊盘：同侧间距 1.27 mm，两列中心距 5.8 mm，焊盘 0.6×1.9 mm；丝印框、半圆方向标记与 1 脚实心圆点，编号逆时针</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="28" y="-4" width="384" height="349" fill="#ffffff"/>
+  <defs>
+    <marker id="dim" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g fill="#fbf1e6" stroke="#d17518" stroke-width="1.5">
+    <rect x="82" y="70" width="76" height="24" rx="12"/>
+    <rect x="82" y="122" width="76" height="24" rx="12"/>
+    <rect x="82" y="174" width="76" height="24" rx="12"/>
+    <rect x="82" y="226" width="76" height="24" rx="12"/>
+    <rect x="314" y="70" width="76" height="24" rx="12"/>
+    <rect x="314" y="122" width="76" height="24" rx="12"/>
+    <rect x="314" y="174" width="76" height="24" rx="12"/>
+    <rect x="314" y="226" width="76" height="24" rx="12"/>
+  </g>
+  <g fill="none" stroke="#167c80" stroke-width="1.5">
+    <rect x="158" y="60" width="156" height="196"/>
+    <path d="M158,146 C168,146 168,170 158,170"/>
+  </g>
+  <circle cx="72" cy="66" r="4" fill="#243746"/>
+  <g stroke="#64748b" stroke-width="1" stroke-dasharray="4,3" fill="none">
+    <path d="M120,82 H84 M120,134 H84"/>
+    <path d="M120,70 V36 M352,70 V36"/>
+  </g>
+  <g stroke="#64748b" stroke-width="1" fill="none">
+    <path d="M84,82 V134" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <path d="M120,36 H352" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  </g>
+  <g fill="#183047" font-size="11" text-anchor="middle">
+    <text x="120" y="86">1</text>
+    <text x="120" y="138">2</text>
+    <text x="120" y="190">3</text>
+    <text x="120" y="242">4</text>
+    <text x="352" y="242">5</text>
+    <text x="352" y="190">6</text>
+    <text x="352" y="138">7</text>
+    <text x="352" y="86">8</text>
+  </g>
+  <g fill="#183047" font-size="11">
+    <text x="76" y="112" text-anchor="end">1.27</text>
+    <text x="236" y="28" text-anchor="middle">5.8</text>
+  </g>
+  <text x="236" y="320" text-anchor="middle" font-size="10" fill="#64748b">焊盘 0.6 × 1.9 mm，单位 mm</text>
+</svg>
