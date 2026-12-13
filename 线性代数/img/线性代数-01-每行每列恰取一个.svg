@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="36 -1 489 294" width="489" height="294" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">n 阶行列式定义中每一项的取法</title>
+  <desc id="fig-desc">四阶行列式中，每一项从每一行取一个元素、从每一列取一个元素。图中高亮 a11、a23、a34、a42 这一种取法，列号排列为 1342，逆序数为 2，是偶排列，该项取正号。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="36" y="-1" width="489" height="294" fill="#ffffff"/>
+
+  <text x="280" y="32" text-anchor="middle" font-size="15" fill="#183047">一项 = 每行取一个、每列取一个</text>
+
+  <g data-role="column-headers" font-size="11" text-anchor="middle" fill="#64748b">
+    <text x="136" y="64">第 1 列</text>
+    <text x="188" y="64">第 2 列</text>
+    <text x="240" y="64">第 3 列</text>
+    <text x="292" y="64">第 4 列</text>
+  </g>
+
+  <g data-role="row-labels" font-size="11" text-anchor="end" fill="#64748b">
+    <text x="96" y="100">第 1 行</text>
+    <text x="96" y="140">第 2 行</text>
+    <text x="96" y="180">第 3 行</text>
+    <text x="96" y="220">第 4 行</text>
+  </g>
+
+  <g data-role="grid" fill="#ffffff" stroke="#d8dee3" stroke-width="1">
+    <rect x="110" y="72" width="52" height="40"/>
+    <rect x="162" y="72" width="52" height="40"/>
+    <rect x="214" y="72" width="52" height="40"/>
+    <rect x="266" y="72" width="52" height="40"/>
+    <rect x="110" y="112" width="52" height="40"/>
+    <rect x="162" y="112" width="52" height="40"/>
+    <rect x="214" y="112" width="52" height="40"/>
+    <rect x="266" y="112" width="52" height="40"/>
+    <rect x="110" y="152" width="52" height="40"/>
+    <rect x="162" y="152" width="52" height="40"/>
+    <rect x="214" y="152" width="52" height="40"/>
+    <rect x="266" y="152" width="52" height="40"/>
+    <rect x="110" y="192" width="52" height="40"/>
+    <rect x="162" y="192" width="52" height="40"/>
+    <rect x="214" y="192" width="52" height="40"/>
+    <rect x="266" y="192" width="52" height="40"/>
+  </g>
+
+  <g data-role="selected-cells" fill="#fbf1e6" stroke="#d17518" stroke-width="1.5">
+    <rect x="110" y="72" width="52" height="40"/>
+    <rect x="214" y="112" width="52" height="40"/>
+    <rect x="266" y="152" width="52" height="40"/>
+    <rect x="162" y="192" width="52" height="40"/>
+  </g>
+
+  <g data-role="entries" font-size="12" text-anchor="middle" fill="#183047">
+    <text x="136" y="96">a<tspan baseline-shift="sub" font-size="8">11</tspan></text>
+    <text x="188" y="96">a<tspan baseline-shift="sub" font-size="8">12</tspan></text>
+    <text x="240" y="96">a<tspan baseline-shift="sub" font-size="8">13</tspan></text>
+    <text x="292" y="96">a<tspan baseline-shift="sub" font-size="8">14</tspan></text>
+    <text x="136" y="136">a<tspan baseline-shift="sub" font-size="8">21</tspan></text>
+    <text x="188" y="136">a<tspan baseline-shift="sub" font-size="8">22</tspan></text>
+    <text x="240" y="136">a<tspan baseline-shift="sub" font-size="8">23</tspan></text>
+    <text x="292" y="136">a<tspan baseline-shift="sub" font-size="8">24</tspan></text>
+    <text x="136" y="176">a<tspan baseline-shift="sub" font-size="8">31</tspan></text>
+    <text x="188" y="176">a<tspan baseline-shift="sub" font-size="8">32</tspan></text>
+    <text x="240" y="176">a<tspan baseline-shift="sub" font-size="8">33</tspan></text>
+    <text x="292" y="176">a<tspan baseline-shift="sub" font-size="8">34</tspan></text>
+    <text x="136" y="216">a<tspan baseline-shift="sub" font-size="8">41</tspan></text>
+    <text x="188" y="216">a<tspan baseline-shift="sub" font-size="8">42</tspan></text>
+    <text x="240" y="216">a<tspan baseline-shift="sub" font-size="8">43</tspan></text>
+    <text x="292" y="216">a<tspan baseline-shift="sub" font-size="8">44</tspan></text>
+  </g>
+
+  <g data-role="selected-entries" font-size="12" text-anchor="middle" fill="#d17518" font-weight="600">
+    <text x="136" y="96">a<tspan baseline-shift="sub" font-size="8">11</tspan></text>
+    <text x="240" y="136">a<tspan baseline-shift="sub" font-size="8">23</tspan></text>
+    <text x="292" y="176">a<tspan baseline-shift="sub" font-size="8">34</tspan></text>
+    <text x="188" y="216">a<tspan baseline-shift="sub" font-size="8">42</tspan></text>
+  </g>
+
+  <g data-role="reading" font-size="11" fill="#183047">
+    <text x="344" y="104">选出：a₁₁ · a₂₃ · a₃₄ · a₄₂</text>
+    <text x="344" y="130">列号排列：(1, 3, 4, 2)</text>
+    <text x="344" y="156">逆序数：τ(1342) = 2</text>
+    <text x="344" y="182">符号：(−1)² = +1</text>
+    <text x="344" y="208" fill="#d17518">该项：+a₁₁a₂₃a₃₄a₄₂</text>
+  </g>
+
+  <text x="280" y="268" text-anchor="middle" font-size="11" fill="#64748b">4 阶共 4! = 24 种取法，每一种给出一项；行号顺排时，符号只由列号排列的逆序数决定</text>
+</svg>

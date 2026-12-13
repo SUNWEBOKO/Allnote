@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="42 -4 596 320" width="596" height="320" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">初等行变换对行列式的影响</title>
+  <desc id="fig-desc">三格对比：交换两列时平行四边形形状不变但绕行方向反转，行列式变号；把一列的倍数加到另一列时平行四边形被剪切，面积不变；两列成比例时平行四边形压成线段，行列式为零。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="42" y="-4" width="596" height="320" fill="#ffffff"/>
+
+  <text x="350" y="30" text-anchor="middle" font-size="15" fill="#183047">三种行变换对平行四边形面积的影响</text>
+
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#d17518"/>
+    </marker>
+  </defs>
+
+  <g data-role="panel-a">
+    <path d="M70,215 L136,193 L158,149 L92,171 Z" fill="#e9f1f6" stroke="#176b9c" stroke-width="1.5"/>
+    <path d="M70,215 L136,193" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M70,215 L92,171" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <text x="142" y="208" font-size="11" fill="#176b9c">u</text>
+    <text x="94" y="166" font-size="11" fill="#176b9c">v</text>
+    <text x="114" y="60" text-anchor="middle" font-size="12" fill="#183047">交换两列</text>
+    <text x="114" y="252" text-anchor="middle" font-size="11" fill="#d17518">形状不变，绕行反向</text>
+    <text x="114" y="272" text-anchor="middle" font-size="11" fill="#183047">det = 5 → −5</text>
+  </g>
+
+  <g data-role="panel-b">
+    <path d="M270,215 L336,193 L424,127 L358,149 Z" fill="#e9f1f6" stroke="#176b9c" stroke-width="1.5"/>
+    <path d="M270,215 L292,171" fill="none" stroke="#9aa5ad" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
+    <path d="M270,215 L336,193" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M270,215 L358,149" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <text x="340" y="209" font-size="11" fill="#176b9c">u</text>
+    <text x="296" y="166" font-size="11" fill="#9aa5ad">v</text>
+    <text x="364" y="143" font-size="11" fill="#176b9c">v + ku</text>
+    <text x="346" y="60" text-anchor="middle" font-size="12" fill="#183047">r₂ ← r₂ + k r₁</text>
+    <text x="346" y="252" text-anchor="middle" font-size="11" fill="#176b9c">平行四边形被剪切</text>
+    <text x="346" y="272" text-anchor="middle" font-size="11" fill="#183047">det = 5 不变</text>
+  </g>
+
+  <g data-role="panel-c">
+    <path d="M530,215 L616,186" fill="none" stroke="#9aa5ad" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M530,215 L596,193" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M530,215 L497,226" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+    <text x="600" y="209" font-size="11" fill="#176b9c">u</text>
+    <text x="486" y="240" font-size="11" fill="#d17518">v</text>
+    <text x="566" y="60" text-anchor="middle" font-size="12" fill="#183047">两列成比例</text>
+    <text x="566" y="252" text-anchor="middle" font-size="11" fill="#d17518">压成线段，面积为 0</text>
+    <text x="566" y="272" text-anchor="middle" font-size="11" fill="#183047">det = 0</text>
+  </g>
+
+  <text x="350" y="292" text-anchor="middle" font-size="10" fill="#64748b">图中取 u = (3, 1)ᵀ，v = (1, 2)ᵀ，k = 1；虚线为变换前的 v</text>
+</svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="27 4 598 356" width="598" height="356" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">二次型等高线：正定与不定</title>
+  <desc id="fig-desc">左图矩阵特征值为 3 与 1，等高线是闭合椭圆；右图矩阵特征值为 2 与 −2，等高线是双曲线，沿负特征方向二次型取负值。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="27" y="4" width="598" height="356" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <text x="327" y="40" text-anchor="middle" font-size="15" fill="#183047"><tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">T</tspan><tspan font-style="italic">Ax</tspan> = 1 的等高线：正定与不定</text>
+
+  <text x="160" y="72" text-anchor="middle" font-size="12" fill="#183047">(a) 正定：<tspan font-style="italic">λ</tspan> = 3, 1</text>
+  <text x="460" y="72" text-anchor="middle" font-size="12" fill="#183047">(b) 不定：<tspan font-style="italic">λ</tspan> = 2, −2</text>
+
+  <g data-role="axes" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-ink)">
+    <path d="M55,215 H265"/>
+    <path d="M160,335 V95"/>
+    <path d="M320,215 H600"/>
+    <path d="M460,335 V95"/>
+  </g>
+
+  <g data-role="eigen-lines" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M90.9,145.9 L229.1,284.1"/>
+    <path d="M90.9,284.1 L229.1,145.9"/>
+    <path d="M460,215 L540,135"/>
+    <path d="M460,215 L540,295"/>
+  </g>
+
+  <path d="M194.7,180.3 L199.8,185.7 L204.6,191.3 L209.1,197.0 L213.2,202.9 L216.9,209.0 L220.1,215.0 L222.9,221.0 L225.2,227.1 L227.0,233.0 L228.3,238.7 L229.1,244.3 L229.4,249.7 L229.1,254.8 L228.3,259.6 L227.0,264.1 L225.2,268.2 L222.9,271.9 L220.1,275.1 L216.9,277.9 L213.2,280.2 L209.1,282.0 L204.6,283.3 L199.8,284.1 L194.7,284.4 L189.3,284.1 L183.7,283.3 L178.0,282.0 L172.1,280.2 L166.0,277.9 L160.0,275.1 L154.0,271.9 L147.9,268.2 L142.0,264.1 L136.3,259.6 L130.7,254.8 L125.3,249.7 L120.2,244.3 L115.4,238.7 L110.9,233.0 L106.8,227.1 L103.1,221.0 L99.9,215.0 L97.1,209.0 L94.8,202.9 L93.0,197.0 L91.7,191.3 L90.9,185.7 L90.6,180.3 L90.9,175.2 L91.7,170.4 L93.0,165.9 L94.8,161.8 L97.1,158.1 L99.9,154.9 L103.1,152.1 L106.8,149.8 L110.9,148.0 L115.4,146.7 L120.2,145.9 L125.3,145.6 L130.7,145.9 L136.3,146.7 L142.0,148.0 L147.9,149.8 L154.0,152.1 L160.0,154.9 L166.0,158.1 L172.1,161.8 L178.0,165.9 L183.7,170.4 L189.3,175.2 L194.7,180.3" fill="none" stroke="#176b9c" stroke-width="1.8"/>
+
+  <path d="M476.5,169.2 L477.5,171.8 L478.6,174.3 L479.7,176.6 L480.9,178.8 L482.1,180.8 L483.5,182.8 L484.9,184.6 L486.4,186.4 L488.0,188.0 L489.7,189.5 L491.5,191.0 L493.4,192.4 L495.4,193.7 L497.6,194.9 L499.9,196.0 L502.3,197.1 L504.8,198.1 L507.6,199.1 L510.4,200.0 L513.5,200.9 L516.7,201.7 L520.2,202.4 L523.8,203.1 L527.7,203.8 L531.8,204.5 L536.1,205.1 L540.7,205.6 L545.6,206.2 L550.8,206.7 L556.3,207.1 L562.2,207.6 L568.3,208.0 L574.9,208.4 L581.9,208.8 L589.2,209.1" fill="none" stroke="#d17518" stroke-width="1.8"/>
+  <path d="M443.5,260.8 L442.5,258.2 L441.4,255.7 L440.3,253.4 L439.1,251.2 L437.9,249.2 L436.5,247.2 L435.1,245.4 L433.6,243.6 L432.0,242.0 L430.3,240.5 L428.5,239.0 L426.6,237.6 L424.6,236.3 L422.4,235.1 L420.1,234.0 L417.7,232.9 L415.2,231.9 L412.4,230.9 L409.6,230.0 L406.5,229.1 L403.3,228.3 L399.8,227.6 L396.2,226.9 L392.3,226.2 L388.2,225.5 L383.9,224.9 L379.3,224.4 L374.4,223.8 L369.2,223.3 L363.7,222.9 L357.8,222.4 L351.7,222.0 L345.1,221.6 L338.1,221.2 L330.8,220.9" fill="none" stroke="#d17518" stroke-width="1.8"/>
+
+  <g data-role="labels" fill="#64748b" font-size="11">
+    <text x="238" y="140"><tspan font-style="italic">λ</tspan> = 3</text>
+    <text x="82" y="136" text-anchor="end"><tspan font-style="italic">λ</tspan> = 1</text>
+    <text x="208" y="300">f = 1</text>
+    <text x="548" y="124"><tspan font-style="italic">λ</tspan> = 2</text>
+    <text x="548" y="306">f &lt; 0</text>
+    <text x="520" y="186">f = 1</text>
+  </g>
+</svg>

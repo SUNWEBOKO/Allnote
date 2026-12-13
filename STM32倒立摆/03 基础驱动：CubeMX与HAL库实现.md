@@ -2,13 +2,6 @@
 
 上一篇：[[02 PID离散化]] ｜ 下一篇：[[04 PID闭环控制实验]]
 
-## 学习目标
-
-- 配置本套件的 GPIO、ADC、定时器与串口。
-- 将用户驱动接入 CubeMX 工程。
-- 通过独立实验观察输入、处理和输出。
-- 合并唯一回调并划分主循环与中断职责。
-
 ## 1 工程骨架
 
 ### 1.1 代码归属与构建
@@ -44,7 +37,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE Core/Inc)
 
 ### 1.2 HAL 的调用关系
 
-`MX_xxx_Init()` 配置时钟、引脚、外设参数和 NVIC；而`HAL_TIM_*_Start()` 需要用户启动运行。用户 `XX_Init()` 不重复外设配置，例如 `Key_Init()` 可以为空，而 `Timer_Init()` 启动节拍。
+`MX_xxx_Init()` 配置时钟、引脚、外设参数和 NVIC；而 `HAL_TIM_*_Start()` 需要用户启动运行。用户 `XX_Init()` 不重复外设配置，例如 `Key_Init()` 可以为空，而 `Timer_Init()` 启动节拍。
 
 中断链为“硬件 IRQ → 生成的 `IRQHandler()` → `HAL_*_IRQHandler()` → 用户回调”。用户定义同名函数覆盖 HAL 的弱实现。所有定时器共用 `HAL_TIM_PeriodElapsedCallback()`，须按 `Instance` 区分。
 
@@ -322,7 +315,7 @@ void Motor_SetPWM(int8_t PWM)
 
 ### 7.1 计数原理与配置
 
-A、B 两相信号相差 90°，超前关系确定方向。TIM3 用 TI1 and TI2 模式，对两相双边沿计数，一个信号周期计 4 次。课程电机的电机轴每圈用时11 周期，减速比 9.2767，输出轴每圈的总计数约
+A、B 两相信号相差 90°，超前关系确定方向。TIM3 用 TI1 and TI2 模式，对两相双边沿计数，一个信号周期计 4 次。课程电机的电机轴每圈输出 11 个周期，减速比 9.2767，输出轴每圈的总计数约
 
 $$
 11\times4\times9.2767\approx408\ \mathrm{count/rev}.
@@ -334,7 +327,9 @@ $$
 
 ![编码器两相波形](image/ppt-encoder-waveform.png)
 
-图中 A、B 的上升沿和下降沿都参与计数；同向转动时计数递增，反向转动时递减。CubeMX 将 TIM3 设为编码器模式 TI1 and TI2，PSC=0、ARR=65535；CH1 Rising、不反相，CH2 Falling、反相，两路 Input Filter=15。
+图中 A、B 的上升沿和下降沿都参与计数；同向转动时计数递增，反向转动时递减。
+
+CubeMX 将 TIM3 设为编码器模式 TI1 and TI2，PSC=0、ARR=65535；CH1 Rising、不反相，CH2 Falling、反相，两路 Input Filter=15。
 
 ### 7.2 驱动与增量契约
 

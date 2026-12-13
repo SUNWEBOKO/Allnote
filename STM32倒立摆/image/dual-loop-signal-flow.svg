@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="control" viewBox="0 0 752 284" width="752" height="284" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">双环串级 PID 的信号流</title>
+  <desc id="fig-desc">目标位置与实际位置在比较点相减，经位置外环 PD 得到目标速度；目标速度与实际速度在第二个比较点相减，经速度内环 PI 和限幅变成 PWM 驱动直流电机。编码器只读一次，增量既作为实际速度回到内环，也累加成实际位置回到外环。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="752" height="284" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-block" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <text x="376" y="34" text-anchor="middle" font-size="14" fill="#183047">双环串级 PID 的信号流</text>
+
+  <g data-role="blocks" fill="#ffffff" stroke="#243746" stroke-width="1.5">
+    <rect x="168" y="92" width="96" height="56"/>
+    <rect x="396" y="92" width="96" height="56"/>
+    <rect x="536" y="92" width="112" height="56"/>
+    <rect x="624" y="168" width="104" height="56"/>
+  </g>
+
+  <g data-role="sums" fill="#ffffff" stroke="#243746" stroke-width="1.5">
+    <circle cx="136" cy="120" r="12" data-signs="+-"/>
+    <circle cx="372" cy="120" r="12" data-signs="+-"/>
+  </g>
+
+  <g data-role="takeoffs" fill="#243746">
+    <circle cx="608" cy="240" r="2.8"/>
+  </g>
+
+  <g data-role="terminals">
+    <circle cx="24" cy="120" r="2.8" fill="#243746"/>
+  </g>
+
+  <g data-role="connectors" fill="none" stroke="#243746" stroke-width="1.5">
+    <path d="M24,120 H124" marker-end="url(#arrow-block)"/>
+    <path d="M148,120 H168" marker-end="url(#arrow-block)"/>
+    <path d="M264,120 H360" marker-end="url(#arrow-block)"/>
+    <path d="M384,120 H396" marker-end="url(#arrow-block)"/>
+    <path d="M492,120 H536" marker-end="url(#arrow-block)"/>
+    <path d="M648,120 H676 V168" marker-end="url(#arrow-block)"/>
+    <path d="M676,224 V240 H608" marker-end="url(#arrow-block)"/>
+    <path d="M608,240 H136 V132" marker-end="url(#arrow-block)"/>
+    <path d="M608,240 V180 H372 V132" marker-end="url(#arrow-block)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="24" y="92" font-size="11">目标位置</text>
+    <text x="24" y="106" font-size="10" fill="#64748b">OuterTarget</text>
+    <text x="216" y="118" text-anchor="middle" font-size="12">位置外环 PD</text>
+    <text x="216" y="131" text-anchor="middle" font-size="10" fill="#64748b">限幅 ±150</text>
+    <text x="312" y="108" text-anchor="middle" font-size="10" fill="#64748b">OuterOut</text>
+    <text x="312" y="136" text-anchor="middle" font-size="11">目标速度</text>
+    <text x="444" y="118" text-anchor="middle" font-size="12">速度内环 PI</text>
+    <text x="444" y="131" text-anchor="middle" font-size="10" fill="#64748b">限幅 ±100</text>
+    <text x="514" y="112" text-anchor="middle" font-size="11">PWM</text>
+    <text x="592" y="118" text-anchor="middle" font-size="11">Motor_SetPWM</text>
+    <text x="592" y="131" text-anchor="middle" font-size="10" fill="#64748b">直流电机</text>
+    <text x="676" y="193" text-anchor="middle" font-size="12">编码器</text>
+    <text x="676" y="207" text-anchor="middle" font-size="10" fill="#64748b">Encoder_Get()</text>
+    <text x="490" y="172" text-anchor="middle" font-size="10" fill="#64748b">实际速度 Speed</text>
+    <text x="300" y="258" text-anchor="middle" font-size="10" fill="#64748b">实际位置 Location += Speed</text>
+    <text x="136" y="116" text-anchor="middle" font-size="11">+</text>
+    <text x="124" y="136" text-anchor="end" font-size="11">−</text>
+    <text x="372" y="116" text-anchor="middle" font-size="11">+</text>
+    <text x="360" y="136" text-anchor="end" font-size="11">−</text>
+  </g>
+</svg>

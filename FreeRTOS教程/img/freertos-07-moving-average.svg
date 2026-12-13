@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="2 -4 636 454" width="636" height="454" role="img" aria-labelledby="t d">
+  <title id="t">10 点环形滑动平均的更新过程</title>
+  <desc id="d">每次采样先从 histSum 减去 history[histIndex] 里最旧的样本，再写入新样本并加进 histSum，histIndex 前移并在 10 处回绕。窗口未填满时剩余格子仍是 0，均值被拉低。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="2" y="-4" width="636" height="454" fill="#ffffff"/>
+
+  <text x="320" y="30" text-anchor="middle" font-size="15" fill="#183047">10 点环形滑动平均：减最旧样本，写新样本，索引回绕</text>
+
+  <text x="24" y="62" font-size="12" fill="#183047">1. 窗口未满：第 4 次采样</text>
+  <text x="616" y="62" text-anchor="end" font-size="10" fill="#64748b">灰色虚线格：尚未写入，仍是 0</text>
+
+  <g font-size="10" fill="#64748b" text-anchor="middle">
+    <text x="50" y="88">[0]</text>
+    <text x="110" y="88">[1]</text>
+    <text x="170" y="88">[2]</text>
+    <text x="230" y="88">[3]</text>
+    <text x="290" y="88">[4]</text>
+    <text x="350" y="88">[5]</text>
+    <text x="410" y="88">[6]</text>
+    <text x="470" y="88">[7]</text>
+    <text x="530" y="88">[8]</text>
+    <text x="590" y="88">[9]</text>
+  </g>
+
+  <g stroke-width="1.5">
+    <rect x="24" y="96" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="84" y="96" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="144" y="96" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="204" y="96" width="52" height="36" rx="4" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="264" y="96" width="52" height="36" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="324" y="96" width="52" height="36" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="384" y="96" width="52" height="36" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="444" y="96" width="52" height="36" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="504" y="96" width="52" height="36" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="564" y="96" width="52" height="36" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="50" y="118" fill="#183047">2000</text>
+    <text x="110" y="118" fill="#183047">1800</text>
+    <text x="170" y="118" fill="#183047">2200</text>
+    <text x="230" y="118" fill="#183047">2100</text>
+    <text x="290" y="118" fill="#64748b">0</text>
+    <text x="350" y="118" fill="#64748b">0</text>
+    <text x="410" y="118" fill="#64748b">0</text>
+    <text x="470" y="118" fill="#64748b">0</text>
+    <text x="530" y="118" fill="#64748b">0</text>
+    <text x="590" y="118" fill="#64748b">0</text>
+  </g>
+
+  <line x1="230" y1="172" x2="230" y2="140" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="238" y="166" font-size="11" fill="#176b9c">histIndex = 3，写入新样本 raw = 2100</text>
+  <text x="24" y="200" font-size="11" fill="#183047">histSum = 6000 - history[3] + raw = 6000 - 0 + 2100 = 8100</text>
+  <text x="24" y="220" font-size="11" fill="#d62728">均值 = 8100 / 10 = 810，比真实的 4 点均值 2025 小得多：窗口里还有 6 个 0</text>
+
+  <text x="24" y="268" font-size="12" fill="#183047">2. 窗口已满：第 11 次采样，histIndex 回绕到 0</text>
+  <text x="616" y="268" text-anchor="end" font-size="10" fill="#d17518">橙色格：本次写入的新样本</text>
+
+  <g font-size="10" fill="#64748b" text-anchor="middle">
+    <text x="50" y="294">[0]</text>
+    <text x="110" y="294">[1]</text>
+    <text x="170" y="294">[2]</text>
+    <text x="230" y="294">[3]</text>
+    <text x="290" y="294">[4]</text>
+    <text x="350" y="294">[5]</text>
+    <text x="410" y="294">[6]</text>
+    <text x="470" y="294">[7]</text>
+    <text x="530" y="294">[8]</text>
+    <text x="590" y="294">[9]</text>
+  </g>
+
+  <g stroke-width="1.5">
+    <rect x="24" y="302" width="52" height="36" rx="4" fill="#fbf1e6" stroke="#d17518"/>
+    <rect x="84" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="144" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="204" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="264" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="324" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="384" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="444" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="504" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="564" y="302" width="52" height="36" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="50" y="324" fill="#183047">1500</text>
+    <text x="110" y="324" fill="#183047">1800</text>
+    <text x="170" y="324" fill="#183047">2200</text>
+    <text x="230" y="324" fill="#183047">2100</text>
+    <text x="290" y="324" fill="#183047">1900</text>
+    <text x="350" y="324" fill="#183047">2000</text>
+    <text x="410" y="324" fill="#183047">2100</text>
+    <text x="470" y="324" fill="#183047">1700</text>
+    <text x="530" y="324" fill="#183047">2000</text>
+    <text x="590" y="324" fill="#183047">2100</text>
+  </g>
+
+  <line x1="50" y1="378" x2="50" y2="346" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="372" font-size="11" fill="#176b9c">histIndex = 0（回绕），写入新样本 raw = 1500</text>
+  <text x="24" y="406" font-size="11" fill="#183047">histSum = 19900 - history[0] + raw = 19900 - 2000 + 1500 = 19400</text>
+  <text x="24" y="426" font-size="11" fill="#183047">均值 = 19400 / 10 = 1940；被减掉的 2000 正是 10 次采样前写进 history[0] 的最旧样本</text>
+</svg>

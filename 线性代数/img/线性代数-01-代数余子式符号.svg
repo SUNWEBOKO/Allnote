@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="68 -2 638 297" width="638" height="297" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">代数余子式的符号棋盘与余子式</title>
+  <desc id="fig-desc">左图是四阶行列式的符号棋盘，正负号由 (−1) 的 i+j 次方决定；以 a23 为例，划去第 2 行与第 3 列后剩下的三阶行列式是余子式 M23，代数余子式 A23 再乘上符号 −1。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="68" y="-2" width="638" height="297" fill="#ffffff"/>
+
+  <text x="350" y="30" text-anchor="middle" font-size="15" fill="#183047">符号棋盘 (−1)ⁱ⁺ʲ 与余子式</text>
+
+  <g data-role="stripes" fill="#eef1f4" opacity="0.9">
+    <rect x="90" y="124" width="200" height="40"/>
+    <rect x="190" y="84" width="50" height="160"/>
+  </g>
+
+  <g data-role="grid" fill="none" stroke="#d8dee3" stroke-width="1">
+    <rect x="90" y="84" width="50" height="40"/>
+    <rect x="140" y="84" width="50" height="40"/>
+    <rect x="190" y="84" width="50" height="40"/>
+    <rect x="240" y="84" width="50" height="40"/>
+    <rect x="90" y="124" width="50" height="40"/>
+    <rect x="140" y="124" width="50" height="40"/>
+    <rect x="190" y="124" width="50" height="40"/>
+    <rect x="240" y="124" width="50" height="40"/>
+    <rect x="90" y="164" width="50" height="40"/>
+    <rect x="140" y="164" width="50" height="40"/>
+    <rect x="190" y="164" width="50" height="40"/>
+    <rect x="240" y="164" width="50" height="40"/>
+    <rect x="90" y="204" width="50" height="40"/>
+    <rect x="140" y="204" width="50" height="40"/>
+    <rect x="190" y="204" width="50" height="40"/>
+    <rect x="240" y="204" width="50" height="40"/>
+  </g>
+
+  <g data-role="signs" font-size="14" text-anchor="middle">
+    <text x="115" y="110" fill="#176b9c">＋</text>
+    <text x="165" y="110" fill="#d17518">−</text>
+    <text x="215" y="110" fill="#176b9c">＋</text>
+    <text x="265" y="110" fill="#d17518">−</text>
+    <text x="115" y="150" fill="#d17518">−</text>
+    <text x="165" y="150" fill="#176b9c">＋</text>
+    <text x="215" y="150" fill="#d17518" font-weight="600">−</text>
+    <text x="265" y="150" fill="#176b9c">＋</text>
+    <text x="115" y="190" fill="#176b9c">＋</text>
+    <text x="165" y="190" fill="#d17518">−</text>
+    <text x="215" y="190" fill="#176b9c">＋</text>
+    <text x="265" y="190" fill="#d17518">−</text>
+    <text x="115" y="230" fill="#d17518">−</text>
+    <text x="165" y="230" fill="#176b9c">＋</text>
+    <text x="215" y="230" fill="#d17518">−</text>
+    <text x="265" y="230" fill="#176b9c">＋</text>
+  </g>
+
+  <g data-role="cell-mark" fill="none" stroke="#d17518" stroke-width="1.8">
+    <rect x="190" y="124" width="50" height="40"/>
+  </g>
+
+  <g data-role="left-notes" font-size="11" fill="#64748b">
+    <text x="90" y="68">符号棋盘：第 i 行第 j 列取 (−1)ⁱ⁺ʲ</text>
+    <text x="90" y="268">a₂₃ 所在的行、列被划去（灰色带）</text>
+  </g>
+
+  <g data-role="minor" >
+    <text x="420" y="68" font-size="11" fill="#64748b">余子式 M₂₃：剩下 3 行 3 列</text>
+    <g fill="#e9f1f6" stroke="#176b9c" stroke-width="1.2">
+      <rect x="420" y="84" width="50" height="40"/>
+      <rect x="470" y="84" width="50" height="40"/>
+      <rect x="520" y="84" width="50" height="40"/>
+      <rect x="420" y="124" width="50" height="40"/>
+      <rect x="470" y="124" width="50" height="40"/>
+      <rect x="520" y="124" width="50" height="40"/>
+      <rect x="420" y="164" width="50" height="40"/>
+      <rect x="470" y="164" width="50" height="40"/>
+      <rect x="520" y="164" width="50" height="40"/>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#183047">
+      <text x="445" y="110">a<tspan baseline-shift="sub" font-size="8">11</tspan></text>
+      <text x="495" y="110">a<tspan baseline-shift="sub" font-size="8">12</tspan></text>
+      <text x="545" y="110">a<tspan baseline-shift="sub" font-size="8">14</tspan></text>
+      <text x="445" y="150">a<tspan baseline-shift="sub" font-size="8">31</tspan></text>
+      <text x="495" y="150">a<tspan baseline-shift="sub" font-size="8">32</tspan></text>
+      <text x="545" y="150">a<tspan baseline-shift="sub" font-size="8">34</tspan></text>
+      <text x="445" y="190">a<tspan baseline-shift="sub" font-size="8">41</tspan></text>
+      <text x="495" y="190">a<tspan baseline-shift="sub" font-size="8">42</tspan></text>
+      <text x="545" y="190">a<tspan baseline-shift="sub" font-size="8">44</tspan></text>
+    </g>
+  </g>
+
+  <g data-role="formula" font-size="12" fill="#183047">
+    <text x="420" y="236">A₂₃ = (−1)²⁺³ M₂₃ = −M₂₃</text>
+    <text x="420" y="260" fill="#64748b" font-size="11">展开时符号与余子式分开算，先定棋盘，再算小行列式</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="37 4 606 319" width="606" height="319" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">基础解系张成零空间</title>
+  <desc id="fig-desc">零空间是过原点的平面，ξ1 与 ξ2 是平面内两个线性无关的解，任意组合 k1ξ1 加 k2ξ2 仍落在该平面上。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="37" y="4" width="606" height="319" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#167c80"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#d17518"/>
+    </marker>
+  </defs>
+
+  <text x="350" y="38" text-anchor="middle" font-size="15" fill="#183047">基础解系张成零空间</text>
+  <text x="60" y="84" font-size="12" fill="#183047">n − r(A) = 2：零空间是二维的</text>
+
+  <polygon points="60,300 500,300 620,120 180,120" fill="#e9f1f6" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1"/>
+
+  <g fill="none" stroke="#d8dee3" stroke-width="1">
+    <path d="M147,170 H587"/>
+    <path d="M107,230 H547"/>
+    <path d="M67,290 H507"/>
+    <path d="M100,300 L220,120"/>
+    <path d="M220,300 L340,120"/>
+    <path d="M340,300 L460,120"/>
+    <path d="M460,300 L580,120"/>
+  </g>
+
+  <path d="M280,230 L540,180" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M280,230 L360,130" fill="none" stroke="#167c80" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <path d="M280,230 L480,145" fill="none" stroke="#d17518" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-orange)"/>
+
+  <circle cx="280" cy="230" r="2.5" fill="#243746"/>
+  <text x="266" y="246" text-anchor="end" font-size="11" fill="#64748b">O</text>
+  <text x="552" y="175" font-size="11" fill="#176b9c">ξ<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+  <text x="372" y="142" font-size="11" fill="#167c80">ξ<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+  <text x="492" y="138" font-size="11" fill="#d17518">k<tspan baseline-shift="sub" font-size="8">1</tspan>ξ<tspan baseline-shift="sub" font-size="8">1</tspan> + k<tspan baseline-shift="sub" font-size="8">2</tspan>ξ<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+  <text x="120" y="282" font-size="11" fill="#183047">过原点：A·0 = 0</text>
+</svg>

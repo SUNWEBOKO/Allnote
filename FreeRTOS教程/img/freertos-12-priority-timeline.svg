@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="35 -11 650 364" width="650" height="364" role="img" aria-labelledby="t d">
+  <title id="t">优先级反转与继承的时间轴</title>
+  <desc id="d">上半段是二值信号量版本，CalcTask 抢占 LogTask，报警在约 3 秒后才出现；下半段是互斥锁版本，LogTask 被提升到 High，报警在约 500 毫秒后出现。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="35" y="-11" width="650" height="364" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="16" fill="#183047">优先级反转与继承的时间轴</text>
+
+  <text x="60" y="56" font-size="12" fill="#d62728">二值信号量版本：报警约 3 s 后出现</text>
+  <g stroke-width="1.5">
+    <rect x="60" y="66" width="60" height="24" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="120" y="66" width="220" height="24" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="340" y="66" width="180" height="24" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+  </g>
+  <text x="90" y="82" text-anchor="middle" font-size="9" fill="#183047">持锁忙等</text>
+  <text x="230" y="82" text-anchor="middle" font-size="9" fill="#64748b">被抢占，锁未释放</text>
+  <text x="430" y="82" text-anchor="middle" font-size="9" fill="#183047">继续忙等后释放</text>
+
+  <g stroke-width="1.5">
+    <rect x="120" y="96" width="400" height="24" rx="4" fill="#e9f1f6" stroke="#176b9c"/>
+  </g>
+  <text x="320" y="112" text-anchor="middle" font-size="9" fill="#183047">CalcTask 抢占 CPU，忙等 3 s</text>
+
+  <g stroke-width="1.5">
+    <rect x="60" y="126" width="460" height="24" rx="4" fill="#f8fafc" stroke="#d62728" stroke-dasharray="5,3"/>
+    <rect x="520" y="126" width="120" height="24" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+  </g>
+  <text x="290" y="142" text-anchor="middle" font-size="9" fill="#d62728">AlarmTask 阻塞在串口锁上</text>
+  <text x="580" y="142" text-anchor="middle" font-size="9" fill="#183047">ALARM</text>
+
+  <text x="60" y="196" font-size="12" fill="#167c80">互斥锁版本：报警约 500 ms 后出现</text>
+  <g stroke-width="1.5">
+    <rect x="60" y="206" width="180" height="24" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="240" y="206" width="120" height="24" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+  </g>
+  <text x="150" y="222" text-anchor="middle" font-size="9" fill="#183047">优先级被提升到 High</text>
+  <text x="300" y="222" text-anchor="middle" font-size="9" fill="#64748b">释放锁</text>
+
+  <g stroke-width="1.5">
+    <rect x="60" y="236" width="300" height="24" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+  </g>
+  <text x="210" y="252" text-anchor="middle" font-size="9" fill="#64748b">CalcTask 就绪但无法插队</text>
+
+  <g stroke-width="1.5">
+    <rect x="60" y="266" width="300" height="24" rx="4" fill="#f8fafc" stroke="#d62728" stroke-dasharray="5,3"/>
+    <rect x="360" y="266" width="120" height="24" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+  </g>
+  <text x="210" y="282" text-anchor="middle" font-size="9" fill="#d62728">AlarmTask 等待</text>
+  <text x="420" y="282" text-anchor="middle" font-size="9" fill="#183047">ALARM</text>
+
+  <line x1="60" y1="306" x2="660" y2="306" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="660" y="326" text-anchor="end" font-size="10" fill="#64748b">时间</text>
+  <text x="60" y="326" font-size="10" fill="#64748b">K1 按下</text>
+</svg>

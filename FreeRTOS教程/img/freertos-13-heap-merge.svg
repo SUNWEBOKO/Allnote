@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="35 -11 700 304" width="700" height="304" role="img" aria-labelledby="t d">
+  <title id="t">heap_2 与 heap_4 的空闲块处理</title>
+  <desc id="d">同一串申请与释放之后，heap_2 把释放出的三块各自挂在空闲链表上，heap_4 把相邻的两块合并成一块；中间夹着仍在使用的块时，两种实现都合并不了。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="35" y="-11" width="700" height="304" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="16" fill="#183047">heap_2 与 heap_4 的空闲块处理</text>
+
+  <text x="60" y="62" font-size="12" fill="#183047">heap_2：释放出的块各自成项</text>
+  <g stroke-width="1.5">
+    <rect x="60" y="72" width="120" height="40" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="184" y="72" width="90" height="40" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="278" y="72" width="120" height="40" rx="4" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="402" y="72" width="90" height="40" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="496" y="72" width="120" height="40" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="620" y="72" width="90" height="40" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+  </g>
+  <text x="120" y="96" text-anchor="middle" font-size="10" fill="#183047">使用中</text>
+  <text x="229" y="96" text-anchor="middle" font-size="10" fill="#64748b">空闲</text>
+  <text x="338" y="96" text-anchor="middle" font-size="10" fill="#183047">使用中</text>
+  <text x="447" y="96" text-anchor="middle" font-size="10" fill="#64748b">空闲</text>
+  <text x="556" y="96" text-anchor="middle" font-size="10" fill="#183047">使用中</text>
+  <text x="665" y="96" text-anchor="middle" font-size="10" fill="#64748b">空闲</text>
+  <text x="380" y="130" text-anchor="middle" font-size="10" fill="#64748b">空闲链表：3 项，每项 90 字节，凑不出 180 字节的连续空间</text>
+
+  <text x="60" y="178" font-size="12" fill="#183047">heap_4：相邻空闲块在释放时合并</text>
+  <g stroke-width="1.5">
+    <rect x="60" y="188" width="120" height="40" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="184" y="188" width="90" height="40" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="278" y="188" width="120" height="40" rx="4" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="402" y="188" width="90" height="40" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="496" y="188" width="120" height="40" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="620" y="188" width="90" height="40" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+  </g>
+  <text x="120" y="212" text-anchor="middle" font-size="10" fill="#183047">使用中</text>
+  <text x="229" y="212" text-anchor="middle" font-size="10" fill="#64748b">空闲</text>
+  <text x="338" y="212" text-anchor="middle" font-size="10" fill="#183047">使用中</text>
+  <text x="447" y="212" text-anchor="middle" font-size="10" fill="#64748b">空闲</text>
+  <text x="556" y="212" text-anchor="middle" font-size="10" fill="#183047">使用中</text>
+  <text x="665" y="212" text-anchor="middle" font-size="10" fill="#64748b">空闲</text>
+  <text x="380" y="246" text-anchor="middle" font-size="10" fill="#64748b">相邻的空闲块之间夹着使用中的块，两种实现都合并不了</text>
+  <text x="380" y="266" text-anchor="middle" font-size="10" fill="#167c80">差别只出现在两个空闲块真正相邻时：heap_4 合并成一块，heap_2 保持两项</text>
+</svg>

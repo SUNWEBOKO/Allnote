@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="38 -4 684 329" width="684" height="329" role="img" aria-labelledby="t d">
+  <title id="t">停车场计数信号量</title>
+  <desc id="d">停车场有 10 个车位，停入 3 辆车后剩余 7 个车位；每进一辆车 take 一次，每出一辆车 give 一次，计数就是剩余资源数。count 为 0 时第 11 辆车立即返回失败，不阻塞。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="38" y="-4" width="684" height="329" fill="#ffffff"/>
+
+  <text x="380" y="30" text-anchor="middle" font-size="16" fill="#183047">停车场：计数信号量的计数值就是剩余车位</text>
+
+  <g stroke-width="1.2">
+    <rect x="60" y="80" width="78" height="48" rx="5" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="144" y="80" width="78" height="48" rx="5" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="228" y="80" width="78" height="48" rx="5" fill="#e9f1f6" stroke="#176b9c"/>
+    <rect x="312" y="80" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="396" y="80" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="60" y="134" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="144" y="134" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="228" y="134" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="312" y="134" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+    <rect x="396" y="134" width="78" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4,3"/>
+  </g>
+
+  <g fill="#176b9c" stroke="#176b9c" stroke-width="1.2">
+    <rect x="70" y="89" width="58" height="28" rx="8" fill="#176b9c"/>
+    <rect x="154" y="89" width="58" height="28" rx="8" fill="#176b9c"/>
+    <rect x="238" y="89" width="58" height="28" rx="8" fill="#176b9c"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-size="9">
+    <text fill="#183047" x="99" y="108">车 1</text>
+    <text fill="#183047" x="183" y="108">车 2</text>
+    <text fill="#183047" x="267" y="108">车 3</text>
+  </g>
+  <g fill="#243746">
+    <circle cx="82" cy="119" r="3"/>
+    <circle cx="116" cy="119" r="3"/>
+    <circle cx="166" cy="119" r="3"/>
+    <circle cx="200" cy="119" r="3"/>
+    <circle cx="250" cy="119" r="3"/>
+    <circle cx="284" cy="119" r="3"/>
+  </g>
+
+  <text x="540" y="104" font-size="13" fill="#183047">count = 7</text>
+  <text x="540" y="124" font-size="9" fill="#64748b">10 个许可，已用 3 个</text>
+  <text x="540" y="142" font-size="9" fill="#64748b">take：count--</text>
+  <text x="540" y="158" font-size="9" fill="#64748b">give：count++</text>
+
+  <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M90,220 C90,200 99,185 99,172"/>
+    <path d="M300,220 C300,200 267,185 267,172"/>
+  </g>
+  <text x="72" y="236" font-size="9" fill="#183047">K1 进场</text>
+  <text x="272" y="236" font-size="9" fill="#183047">K2 出场</text>
+
+  <rect x="500" y="210" width="200" height="48" rx="6" fill="#fbeaea" stroke="#d62728" stroke-width="1.5"/>
+  <text x="600" y="230" text-anchor="middle" font-size="9" fill="#183047">count = 0 时</text>
+  <text x="600" y="245" text-anchor="middle" font-size="9" fill="#d62728">第 11 辆车立即返回失败，不阻塞</text>
+
+  <text x="380" y="300" text-anchor="middle" font-size="10" fill="#64748b">计数信号量管理“多个相同资源”；初始值和最大值都设为 10，释放超过上限会返回错误</text>
+</svg>

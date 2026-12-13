@@ -32,10 +32,10 @@
   <circle cx="150" cy="260" r="3" fill="#243746"/>
 
   <g data-role="labels" fill="#183047" font-size="11">
-    <text x="272" y="200" fill="#176b9c" font-style="italic">a<tspan baseline-shift="sub" font-size="8">1</tspan></text>
-    <text x="198" y="82" text-anchor="end" fill="#167c80" font-style="italic">a<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+    <text x="272" y="200" fill="#176b9c" font-style="italic">α<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+    <text x="198" y="82" text-anchor="end" fill="#167c80" font-style="italic">α<tspan baseline-shift="sub" font-size="8">2</tspan></text>
     <text x="242" y="142" fill="#d17518" font-style="italic">β<tspan baseline-shift="sub" font-size="8">2</tspan></text>
     <text x="140" y="274">O</text>
-    <text x="206" y="320" text-anchor="middle" fill="#64748b">a₂ = 投影 + β₂</text>
+    <text x="206" y="320" text-anchor="middle" fill="#64748b">α₂ = 投影 + β₂</text>
   </g>
 </svg>

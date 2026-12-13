@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="27 0 624 304" width="624" height="304" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">解的三种几何情形</title>
+  <desc id="fig-desc">三个坐标系：左图两条直线交于一点，对应唯一解；中图两个方程表示同一条直线，对应无穷多解；右图两条平行直线，对应无解。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="27" y="0" width="624" height="304" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-axis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <text x="339" y="36" text-anchor="middle" font-size="15" fill="#183047">二元方程组的三种解集：交点、重合、平行</text>
+
+  <g font-size="12" fill="#183047" text-anchor="middle">
+    <text x="119" y="64">（a）唯一解</text>
+    <text x="329" y="64">（b）无穷多解</text>
+    <text x="539" y="64">（c）无解</text>
+  </g>
+
+  <g data-role="frames" fill="none" stroke="#d8dee3" stroke-width="1">
+    <path d="M49,96 H189 V236 H49 Z"/>
+    <path d="M259,96 H399 V236 H259 Z"/>
+    <path d="M469,96 H609 V236 H469 Z"/>
+  </g>
+
+  <g data-role="axes" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-axis)">
+    <path d="M49,218.5 H189"/>
+    <path d="M66.5,236 V96"/>
+    <path d="M259,218.5 H399"/>
+    <path d="M276.5,236 V96"/>
+    <path d="M469,218.5 H609"/>
+    <path d="M486.5,236 V96"/>
+  </g>
+
+  <g data-role="first-line" fill="none" stroke="#176b9c" stroke-width="1.8">
+    <path d="M49,131 L154,236"/>
+    <path d="M259,131 L364,236" stroke-width="4"/>
+    <path d="M469,131 L574,236"/>
+  </g>
+
+  <g data-role="second-line" fill="none" stroke="#d17518" stroke-width="1.8">
+    <path d="M49,236 L189,96"/>
+    <path d="M259,131 L364,236" stroke-width="2"/>
+    <path d="M469,96 L609,236"/>
+  </g>
+
+  <circle cx="101.5" cy="183.5" r="3.5" fill="#d17518"/>
+
+  <g font-size="11" fill="#183047">
+    <text x="195" y="222" font-style="italic">x<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+    <text x="73" y="86" font-style="italic">x<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+    <text x="405" y="222" font-style="italic">x<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+    <text x="283" y="86" font-style="italic">x<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+    <text x="615" y="222" font-style="italic">x<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+    <text x="493" y="86" font-style="italic">x<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+  </g>
+
+  <g font-size="10" fill="#64748b" text-anchor="middle">
+    <text x="119" y="256"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">1</tspan> + <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">2</tspan> = 2 与 <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">1</tspan> − <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">2</tspan> = 0</text>
+    <text x="329" y="256"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">1</tspan> + <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">2</tspan> = 2 与 2<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">1</tspan> + 2<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">2</tspan> = 4</text>
+    <text x="539" y="256"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">1</tspan> + <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">2</tspan> = 3 与 <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">1</tspan> + <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">2</tspan> = 2</text>
+  </g>
+
+  <text x="339" y="280" text-anchor="middle" font-size="10" fill="#64748b">斜率不同则交于一点；同一条直线则无穷多解；斜率相同而截距不同则无解</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="plot" viewBox="0 6 570 294" width="570" height="294" role="img" aria-labelledby="t d">
+  <title id="t">DLPF 延迟与 10 ms 调控节拍的关系</title>
+  <desc id="d">小车在 t=0 时刻倾斜，三条泳道分别是实际俯仰角、DLPF_CFG=0 时的陀螺仪读数与 DLPF_CFG=6 时的陀螺仪读数；DLPF_CFG=0 时读数滞后 0.98 ms，DLPF_CFG=6 时滞后 18.6 ms，而调控节拍每 10 ms 一次。</desc>
+  <style>text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }</style>
+  <rect x="0" y="6" width="570" height="294" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-axis" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+    <marker id="arrow-dim" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-dim-start" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M8,0 L0,4 L8,8 L6,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <g data-role="annotations" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M170,44 V240"/>
+    <path d="M250,44 V240"/>
+    <path d="M330,44 V240"/>
+    <path d="M410,44 V240"/>
+  </g>
+
+  <g data-role="axes" fill="none" stroke="#243746" stroke-width="1.2">
+    <path d="M82,256 H510" marker-end="url(#arrow-axis)"/>
+    <path d="M90,256 V260"/>
+    <path d="M170,256 V260"/>
+    <path d="M250,256 V260"/>
+    <path d="M330,256 V260"/>
+    <path d="M410,256 V260"/>
+    <path d="M490,256 V260"/>
+  </g>
+
+  <g data-role="curves" fill="none" stroke-width="1.8">
+    <path d="M90,88 H170 V56 H490" stroke="#176b9c"/>
+    <path d="M90,152 H178 V120 H490" stroke="#167c80"/>
+    <path d="M90,216 H320 V184 H490" stroke="#d17518"/>
+  </g>
+
+  <g data-role="annotations" fill="none" stroke="#64748b" stroke-width="1">
+    <path d="M170,232 H320" marker-start="url(#arrow-dim-start)" marker-end="url(#arrow-dim)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="22" y="76" font-size="11">实际俯仰角</text>
+    <text x="22" y="140" font-size="11">DLPF=0 读数</text>
+    <text x="22" y="204" font-size="11">DLPF=6 读数</text>
+
+    <text x="90" y="276" text-anchor="middle" font-size="11">−10</text>
+    <text x="170" y="276" text-anchor="middle" font-size="11">0</text>
+    <text x="250" y="276" text-anchor="middle" font-size="11">10</text>
+    <text x="330" y="276" text-anchor="middle" font-size="11">20</text>
+    <text x="410" y="276" text-anchor="middle" font-size="11">30</text>
+    <text x="490" y="276" text-anchor="middle" font-size="11">40</text>
+    <text x="518" y="260" font-size="11"><tspan font-style="italic">t</tspan>/ms</text>
+
+    <text x="418" y="36" font-size="11" fill="#64748b">调控节拍，每 10 ms 一次</text>
+    <text x="178" y="48" font-size="11" fill="#64748b">此刻倾斜</text>
+    <text x="180" y="168" font-size="11" fill="#64748b">延迟 0.98 ms</text>
+    <text x="330" y="236" font-size="11" fill="#64748b">延迟 18.6 ms</text>
+  </g>
+</svg>

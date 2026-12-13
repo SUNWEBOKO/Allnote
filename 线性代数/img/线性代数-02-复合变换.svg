@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="24 0 676 250" width="676" height="250" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">矩阵乘法的复合变换含义</title>
+  <desc id="fig-desc">向量 x 经 B 送到 y，再经 A 送到 z；两步合起来是 AB 一次作用。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="24" y="0" width="676" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+  </defs>
+
+  <text x="362" y="36" text-anchor="middle" font-size="15" fill="#183047">复合变换：先 <tspan font-style="italic">B</tspan> 后 <tspan font-style="italic">A</tspan></text>
+
+  <g data-role="labels" fill="#183047">
+    <text x="44" y="76" font-size="12">（a）先作用 <tspan font-style="italic">B</tspan></text>
+    <text x="372" y="76" font-size="12">（b）再作用 <tspan font-style="italic">A</tspan></text>
+  </g>
+
+  <g data-role="figure">
+    <rect x="44" y="92" width="104" height="48" rx="6" fill="#e9f1f6" stroke="#176b9c" stroke-width="1.5"/>
+    <rect x="240" y="92" width="104" height="48" rx="6" fill="#e9f1f6" stroke="#176b9c" stroke-width="1.5"/>
+    <rect x="372" y="92" width="104" height="48" rx="6" fill="#e9f1f6" stroke="#176b9c" stroke-width="1.5"/>
+    <rect x="572" y="92" width="104" height="48" rx="6" fill="#fbf1e6" stroke="#d17518" stroke-width="1.5"/>
+    <path d="M148,116 H236" fill="none" stroke="#176b9c" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+    <path d="M476,116 H568" fill="none" stroke="#176b9c" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047">
+    <text x="96" y="121" text-anchor="middle" font-size="12" font-style="italic">x</text>
+    <text x="292" y="121" text-anchor="middle" font-size="12" font-style="italic">y</text>
+    <text x="424" y="121" text-anchor="middle" font-size="12" font-style="italic">y</text>
+    <text x="624" y="121" text-anchor="middle" font-size="12" font-style="italic">z</text>
+    <text x="96" y="156" text-anchor="middle" font-size="10" fill="#64748b"><tspan font-style="italic">x</tspan> ∈ R<tspan baseline-shift="super" font-size="8">n</tspan></text>
+    <text x="292" y="156" text-anchor="middle" font-size="10" fill="#64748b"><tspan font-style="italic">y</tspan> ∈ R<tspan baseline-shift="super" font-size="8">s</tspan></text>
+    <text x="424" y="156" text-anchor="middle" font-size="10" fill="#64748b"><tspan font-style="italic">y</tspan> ∈ R<tspan baseline-shift="super" font-size="8">s</tspan></text>
+    <text x="624" y="156" text-anchor="middle" font-size="10" fill="#64748b"><tspan font-style="italic">z</tspan> ∈ R<tspan baseline-shift="super" font-size="8">m</tspan></text>
+    <text x="194" y="102" text-anchor="middle" font-size="12" fill="#176b9c" font-style="italic">B</text>
+    <text x="524" y="102" text-anchor="middle" font-size="12" fill="#176b9c" font-style="italic">A</text>
+  </g>
+
+  <path d="M96,184 H624" fill="none" stroke="#176b9c" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="360" y="174" text-anchor="middle" font-size="11" fill="#176b9c" font-style="italic">AB</text>
+  <text x="362" y="224" text-anchor="middle" font-size="12" fill="#183047"><tspan font-style="italic">z</tspan> = <tspan font-style="italic">A</tspan>(<tspan font-style="italic">Bx</tspan>) = (<tspan font-style="italic">AB</tspan>)<tspan font-style="italic">x</tspan></text>
+</svg>

@@ -1,12 +1,5 @@
 # 02 第一个 FreeRTOS 工程
 
-## 学习目标
-
-- 从 HAL 模板建立 `STM32F103C8T6` 的 CMake 工程。
-- 在 CubeMX 中配置 CMSIS-RTOS V2、时基、任务、堆和标准库重入。
-- 读懂 `main.c`、`freertos.c` 和任务属性中的栈单位。
-- 用 `osDelay` 完成两个任务，下载后观察独立闪烁。
-
 上一篇：[[01 从裸机大循环到 FreeRTOS]] ｜ 下一篇：[[03 任务与调度器]]
 
 ## 1. 建立工程起点
@@ -28,6 +21,8 @@ USART1 先设为异步、9600、8N1，后续任务用串口观察状态。收发
 ### 2.1 HAL 时基改为 TIM2
 
 `System Core → SYS → Timebase Source` 选 `TIM2`。FreeRTOS 用 SysTick 产生 tick，HAL 的延时和计时也依赖时基；把 HAL 移到 TIM2 后，两套计时不再互相屏蔽。`TIM1` 留给后续按键扫描，`TIM3`、`TIM4` 留给编码器和 PWM。
+
+TIM2 的更新中断只调用 `HAL_IncTick()`，不碰任何 FreeRTOS API，所以它的抢占优先级可以设为 0（最高）：任务进入临界区屏蔽 SysTick 时，HAL 的计时照常前进。后面凡是中断里要调用 FreeRTOS 或 CMSIS API 的（串口、ADC、EXTI），抢占优先级必须 ≥ `configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY`（CubeMX 默认 5），子优先级 0；数值越小优先级越高，这两条规则不能混用。
 
 ### 2.2 创建两个任务
 
@@ -89,7 +84,9 @@ int main(void)
 
 外设就绪后再创建任务。`osKernelStart()` 启动调度器后不返回，所以 `main` 最后的 `while (1)` 不会执行，真正运行的是任务函数。裸机工程把业务循环放在 `main`，FreeRTOS 工程把业务循环搬进任务，`main` 只负责初始化并启动内核。
 
-![从复位到调度器](image/freertos-boot-sequence.svg)
+![从复位到调度器](img/freertos-02-boot-sequence.svg)
+
+图上从复位开始依次经过 HAL 初始化、外设初始化、内核初始化、任务创建、启动调度器，最后停在任务循环。读这张图要确认的是控制权在哪一步交出去：`osKernelStart()` 之后 CPU 不再回到 `main`，`main` 末尾的 `while (1)` 永远不会执行。
 
 `Core/Src/freertos.c` 中，`MX_FREERTOS_Init()` 负责创建任务：
 
@@ -118,6 +115,18 @@ void MX_FREERTOS_Init(void)
 ```
 
 `osThreadNew` 的参数依次是任务函数、任务参数和属性。创建失败返回 `NULL`，空句柄不能用于挂起、恢复或查询。
+
+属性结构体的每个字段都对应一个可改的行为：
+
+| 字段 | 本工程取值 | 含义 |
+| --- | --- | --- |
+| `name` | `"LED1_Task"` | 任务名，调试器任务列表和栈溢出钩子里显示 |
+| `stack_size` | `128 * 4` | 任务栈字节数；CubeMX 界面填的是字，这里已换算 |
+| `priority` | `osPriorityNormal` | CMSIS 优先级枚举，映射到 `configMAX_PRIORITIES = 56` 的范围 |
+| `attr_bits` | 缺省 0 | 线程属性位，如 `osThreadDetached` |
+| `cb_mem` / `stack_mem` | 缺省 `NULL` | 静态分配时由调用者提供控制块和栈的存储区 |
+
+两个任务各占 512 字节栈，再加各自的控制块和内核空闲任务的栈，`configTOTAL_HEAP_SIZE = 10240` 在只有两个 LED 任务时远够用。堆是所有动态对象共用的池子，后面每加一个任务、一个队列或一个信号量都从这里扣，第 13 章按实际对象数重算这块预算。
 
 ## 4. 写入两个任务
 
@@ -164,9 +173,9 @@ CMSIS 函数内部调用 FreeRTOS 原生函数，但两套句柄类型不能直�
 3. 连接 ST-LINK，下载程序。
 4. 观察 LED1 每 500 ms 翻转、LED2 每 1000 ms 翻转。
 
-若编译出现 `undefined reference`，先用 CubeMX 重新生成，再检查 `CMakeLists.txt` 是否包含 `Middlewares`；若 HardFault，先看两个句柄是否为 `NULL`，再查栈溢出。不要一开始就同时改堆、栈和时钟，一次只验证一个变量。
+用秒表或逻辑分析仪量相邻两次翻转的间隔：LED1 为 500 ms，LED2 为 1 s，两者相位互不锁定——LED1 翻转的那一刻 LED2 不动，反之亦然。两个节拍互相独立，说明它们各自被调度器按自己的延时装填，而不是被同一个 `while (1)` 顺序执行。若两个 LED 同频或都不闪，本章的实验链没有闭合。
 
-若任务没有运行，先在 `MX_FREERTOS_Init()` 返回处打断点，确认两个句柄非空；若下载后 HardFault，先检查堆是否不足、任务创建是否失败，再开栈溢出钩子定位。
+下载后两个 LED 都不闪时，先在 `MX_FREERTOS_Init()` 返回处打断点确认两个句柄非空：句柄为空说明创建失败（堆不足或优先级越界），句柄非空却仍不闪才查栈溢出和时钟。编译报 `undefined reference` 时先确认 `CMakeLists.txt` 包含 `Middlewares`。
 
 CubeMX 重新生成代码会覆盖 `Core/`。任务多以后，把业务任务放到 `User/Src`、`User/Inc`，CubeMX 中选择 `As External`，只生成声明；驱动、FreeRTOS 配置和应用任务分别维护。
 

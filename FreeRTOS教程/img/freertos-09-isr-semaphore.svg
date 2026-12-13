@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="plot" viewBox="19 -3 663 315" width="663" height="315" role="img" aria-labelledby="t d">
+  <title id="t">中断释放信号量唤醒任务</title>
+  <desc id="d">按键 EXTI 中断只释放二值信号量，计数从 0 变 1；阻塞的按键任务被唤醒，读键、消抖和耗时处理都在任务里完成。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="19" y="-3" width="663" height="315" fill="#ffffff"/>
+
+  <text x="360" y="30" text-anchor="middle" font-size="15" fill="#183047">中断只发通知：EXTI → 信号量 → 按键任务</text>
+
+  <text x="88" y="88" text-anchor="end" font-size="10" fill="#183047">EXTI 中断</text>
+  <text x="88" y="158" text-anchor="end" font-size="10" fill="#183047">信号量</text>
+  <text x="88" y="228" text-anchor="end" font-size="10" fill="#183047">按键任务</text>
+
+  <rect x="250" y="68" width="90" height="40" rx="5" fill="#fbf1e6" stroke="#d17518" stroke-width="1.5"/>
+  <text x="295" y="85" text-anchor="middle" font-size="9" fill="#183047">只释放信号量</text>
+  <text x="295" y="99" text-anchor="middle" font-size="9" fill="#183047">Release</text>
+
+  <line x1="100" y1="150" x2="660" y2="150" stroke="#64748b" stroke-width="1"/>
+  <polyline points="100,140 300,140 300,120 340,120 340,140 660,140" fill="none" stroke="#176b9c" stroke-width="1.8"/>
+  <text x="305" y="112" font-size="9" fill="#176b9c">0 → 1</text>
+
+  <rect x="100" y="200" width="230" height="40" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="215" y="225" text-anchor="middle" font-size="9" fill="#64748b">阻塞，等待信号量</text>
+  <rect x="330" y="200" width="170" height="40" rx="5" fill="#e6f2f2" stroke="#167c80" stroke-width="1.5"/>
+  <text x="415" y="225" text-anchor="middle" font-size="9" fill="#183047">被唤醒，处理按键</text>
+  <rect x="500" y="200" width="160" height="40" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="580" y="225" text-anchor="middle" font-size="9" fill="#64748b">再次阻塞</text>
+
+  <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M295,108 L295,135"/>
+    <path d="M295,150 C295,175 330,185 340,195"/>
+  </g>
+
+  <line x1="100" y1="270" x2="660" y2="270" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="360" y="288" text-anchor="middle" font-size="9" fill="#64748b">中断快进快出；NVIC 抢占优先级数值 ≥ configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY（CubeMX 默认 5）</text>
+</svg>

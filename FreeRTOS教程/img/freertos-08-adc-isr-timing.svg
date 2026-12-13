@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="35 -11 690 290" width="690" height="290" role="img" aria-labelledby="t d">
+  <title id="t">ADC 中断到任务的时序</title>
+  <desc id="d">ADC 转换完成中断在每次转换结束时出现一次并释放信号量，任务在两次中断之间处于阻塞态，中断退出后立刻运行读取与打印。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="35" y="-11" width="690" height="290" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="16" fill="#183047">ADC 中断到任务的时序</text>
+
+  <text x="60" y="72" font-size="12" fill="#183047">ADC 中断</text>
+  <line x1="130" y1="90" x2="700" y2="90" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g stroke-width="1.5">
+    <rect x="180" y="58" width="14" height="34" rx="3" fill="#fbeaea" stroke="#d62728"/>
+    <rect x="380" y="58" width="14" height="34" rx="3" fill="#fbeaea" stroke="#d62728"/>
+    <rect x="580" y="58" width="14" height="34" rx="3" fill="#fbeaea" stroke="#d62728"/>
+  </g>
+  <text x="187" y="108" text-anchor="middle" font-size="9" fill="#d62728">释放 adcSem</text>
+  <text x="387" y="108" text-anchor="middle" font-size="9" fill="#d62728">释放 adcSem</text>
+  <text x="587" y="108" text-anchor="middle" font-size="9" fill="#d62728">释放 adcSem</text>
+
+  <text x="60" y="178" font-size="12" fill="#183047">StartAdcTask</text>
+  <g stroke-width="1.5">
+    <rect x="130" y="156" width="50" height="34" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="194" y="156" width="106" height="34" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="300" y="156" width="80" height="34" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="394" y="156" width="106" height="34" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+    <rect x="500" y="156" width="80" height="34" rx="4" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,3"/>
+    <rect x="594" y="156" width="106" height="34" rx="4" fill="#e6f2f2" stroke="#167c80"/>
+  </g>
+  <text x="155" y="177" text-anchor="middle" font-size="9" fill="#64748b">阻塞</text>
+  <text x="247" y="177" text-anchor="middle" font-size="9" fill="#183047">读取并打印</text>
+  <text x="340" y="177" text-anchor="middle" font-size="9" fill="#64748b">阻塞</text>
+  <text x="447" y="177" text-anchor="middle" font-size="9" fill="#183047">读取并打印</text>
+  <text x="540" y="177" text-anchor="middle" font-size="9" fill="#64748b">阻塞</text>
+  <text x="647" y="177" text-anchor="middle" font-size="9" fill="#183047">读取并打印</text>
+
+  <line x1="130" y1="232" x2="700" y2="232" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="700" y="252" text-anchor="end" font-size="10" fill="#64748b">时间</text>
+  <text x="130" y="252" font-size="10" fill="#64748b">转换完成</text>
+</svg>

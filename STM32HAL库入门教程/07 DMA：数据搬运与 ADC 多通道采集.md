@@ -1,16 +1,8 @@
 # 07 DMA：数据搬运与 ADC 多通道采集
 
-## 本章问题
+上一篇：[[06 ADC：量化、采样时间与单次转换]] ｜ 下一篇：[[08 串口通信：轮询、中断与 DMA]]
 
-第 06 章的 ADC 采集靠 CPU 轮询，转一个读一个。通道一多、采样一密，CPU 的时间就花在等转换、读 `DR`、存数组上。本章让 DMA 替 CPU 搬数据：配置一次，硬件按请求把一批结果直接写进内存。
-
-## 学习目标
-
-- 说清 DMA 的源地址、目的地址、宽度、自增和数量。
-- 根据请求映射选择 STM32F103 的 DMA 通道。
-- 用 HAL 完成一次内存到内存复制。
-- 配置 ADC 扫描与 DMA，区分 Normal 和 Circular。
-- 用定时器 TRGO 固定多通道采样的触发周期。
+第 06 章的 ADC 采集靠 CPU 轮询，转一个读一个。通道一多、采样一密，CPU 的时间就花在等转换、读 `DR`、存数组上。DMA 替 CPU 搬数据：配置一次，硬件按请求把一批结果直接写进内存。
 
 ## 1. DMA 与 CPU 的分工
 
@@ -47,7 +39,7 @@ DMA 不保证“绝不漏”。外设每来一个请求只是按一次门铃，�
 
 ![DMA 控制器内部结构](image/dma-block-diagram.png)
 
-把搬运配置落到界面上，要回答七个问题：
+图中左边是外设寄存器，右边是 Flash/SRAM，双向箭头是数据通路，下方是传输计数器和触发选择；把搬运配置落到界面上，就是把这几个框逐个填上，需要回答七个问题：
 
 | 问题 | 配置项 |
 | --- | --- |
@@ -379,7 +371,7 @@ if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
 }
 ```
 
-生成后核对三处：`dma.c` 中的句柄和 `HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn)`；`adc.c` 中 `HAL_ADC_MspInit()` 里的 `__HAL_LINKDMA`；`stm32f1xx_it.c` 中的 `DMA1_Channel1_IRQHandler()`。漏 NVIC 或中断入口，数据照搬但回调不执行；漏 `__HAL_LINKDMA` 会让 `hadc->DMA_Handle` 为空，`HAL_ADC_Start_DMA()` 解引用空句柄并进入 HardFault；把 `MX_DMA_Init()` 排到 ADC 之后，DMA1 时钟尚未打开，`HAL_DMA_Init()` 的写入不生效，表现为传输不启动或数据不动。
+生成后检查三处：`dma.c` 中的句柄和 `HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn)`；`adc.c` 中 `HAL_ADC_MspInit()` 里的 `__HAL_LINKDMA`；`stm32f1xx_it.c` 中的 `DMA1_Channel1_IRQHandler()`。漏 NVIC 或中断入口，数据照搬但回调不执行；漏 `__HAL_LINKDMA` 会让 `hadc->DMA_Handle` 为空，`HAL_ADC_Start_DMA()` 解引用空句柄并进入 HardFault；把 `MX_DMA_Init()` 排到 ADC 之后，DMA1 时钟尚未打开，`HAL_DMA_Init()` 的写入不生效，表现为传输不启动或数据不动。
 
 ### 7.3 代码
 
@@ -622,8 +614,4 @@ int main(void)
 
 调试器暂停期间的变化不算采样率，也不要在这个 1 kHz 回调里打断点或打印。回调太长会导致完成通知合并，计数就不能代表全部采样。
 
-倒立摆的 RP 采样目前是 ADC2 单次轮询，不能套用本章的 ADC + DMA：F103 只有 ADC1 具备 DMA 能力（`IS_ADC_DMA_CAPABILITY_INSTANCE` 只允许 ADC1），ADC2 没有 DMA 请求。倒立摆 03 篇把 ADC1 预留给角度传感器的 DMA 采样、RP 保持 ADC2 轮询，正是这个限制的体现；若要把四路电位器改成连续采集，需要改用 ADC1 的通道或另做软件采样，不能只换 Rank，见 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#6. 电位器：ADC2 单次转换]]。
-
-
-
-上一篇：[[06 ADC：量化、采样时间与单次转换]] ｜ 下一篇：[[08 串口通信：轮询、中断与 DMA]]
+倒立摆的 RP 采样目前是 ADC2 单次轮询，不能套用本章的 ADC + DMA：F103 只有 ADC1 具备 DMA 能力（`IS_ADC_DMA_CAPABILITY_INSTANCE` 只允许 ADC1），ADC2 没有 DMA 请求。倒立摆 03 篇把 ADC1 预留给角度传感器的 DMA 采样、RP 保持 ADC2 轮询，正是这个限制的体现；若要把四路电位器改成连续采集，需要改用 ADC1 的通道或另做软件采样，不能只换 Rank，见 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#5 电位器：ADC2 单次转换]]。
