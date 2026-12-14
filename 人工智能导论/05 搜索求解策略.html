@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>03 确定性推理方法 | 人工智能导论</title>
-<meta name="description" content="小王喜欢所有容易的课。只知道 ds 属于 C 班，离证明小王喜欢 ds 还缺哪条规则？先试着换掉一个前提。">
+<title>05 搜索求解策略 | 人工智能导论</title>
+<meta name="description" content="A 已经放在 B 上，要把 B 放到 C 上，却得先拆开这两块。试试每次只搬一块，看看哪条路能用三步到达目标。">
 <style>
 /* ============================================================
    06 智能计算及其应用 · 视觉系统 v2
@@ -788,10 +788,10 @@ table.data td .tf.na{color:var(--muted)}
 <header class="topbar">
   <a class="brand" href="#top" aria-label="回到本章开头">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3v18M17.5 3v18M6.5 7h11M6.5 12h11M6.5 17h11" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15.4" y="10.5" width="4.2" height="3" fill="#1f6b53"/></svg>
-    <span>人工智能导论</span><span class="brand-sep">/</span><span class="brand-ch">03 确定性推理方法</span>
+    <span>人工智能导论</span><span class="brand-sep">/</span><span class="brand-ch">05 搜索求解策略</span>
   </a>
   <div class="topbar-right">
-    <span class="topbar-note">推理方向 · 自然演绎 · 子句集 · 归结反演</span>
+    <span class="topbar-note">状态空间 · 回溯 · BFS · DFS · A*</span>
     <span class="readout" id="readout">读到 0%</span>
   </div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -799,265 +799,231 @@ table.data td .tf.na{color:var(--muted)}
 
 <div class="layout" id="top">
   <aside class="rail" aria-label="本章目录">
-    <div class="rail-kicker">第三章 · 目录</div>
+    <div class="rail-kicker">第五章 · 目录</div>
     <nav class="toc" id="toc">
-            <a href="#s31" data-t="s31"><span class="n">3.1</span><span>推理的基本概念</span></a>
-      <a href="#s31-1" data-t="s31-1" class="sub"><span class="n">3.1.1</span><span>推理的定义</span></a>
-      <a href="#s31-2" data-t="s31-2" class="sub"><span class="n">3.1.2</span><span>推理方式及其分类</span></a>
-      <a href="#s31-3" data-t="s31-3" class="sub"><span class="n">3.1.3</span><span>推理的方向</span></a>
-      <a href="#s31-4" data-t="s31-4" class="sub"><span class="n">3.1.4</span><span>冲突消解策略</span></a>
-      <a href="#s32" data-t="s32"><span class="n">3.2</span><span>自然演绎推理</span></a>
-      <a href="#s33" data-t="s33"><span class="n">3.3</span><span>谓词公式与子句集</span></a>
-      <a href="#s33-1" data-t="s33-1" class="sub"><span class="n">3.3.1</span><span>基本定义</span></a>
-      <a href="#s33-2" data-t="s33-2" class="sub"><span class="n">3.3.2</span><span>化子句集的九个步骤</span></a>
-      <a href="#s34" data-t="s34"><span class="n">3.4</span><span>鲁宾逊归结原理</span></a>
-      <a href="#s34-1" data-t="s34-1" class="sub"><span class="n">3.4.1</span><span>基本思想</span></a>
-      <a href="#s34-2" data-t="s34-2" class="sub"><span class="n">3.4.2</span><span>命题逻辑中的归结原理</span></a>
-      <a href="#s34-3" data-t="s34-3" class="sub"><span class="n">3.4.3</span><span>谓词逻辑中的归结原理</span></a>
-      <a href="#s35" data-t="s35"><span class="n">3.5</span><span>归结反演</span></a>
-      <a href="#s35-1" data-t="s35-1" class="sub"><span class="n">3.5.1</span><span>归结演绎推理的思路</span></a>
-      <a href="#s35-2" data-t="s35-2" class="sub"><span class="n">3.5.2</span><span>用归结反演证明定理的步骤</span></a>
-      <a href="#s36" data-t="s36"><span class="n">3.6</span><span>归结求解</span></a>
+            <a href="#s51" data-t="s51"><span class="n">5.1</span><span>搜索的基本概念</span></a>
+      <a href="#s51-1" data-t="s51-1" class="sub"><span class="n">5.1.1</span><span>结点的生成与扩展</span></a>
+      <a href="#s51-2" data-t="s51-2" class="sub"><span class="n">5.1.2</span><span>搜索方向与策略</span></a>
+      <a href="#s52" data-t="s52"><span class="n">5.2</span><span>状态空间与搜索树</span></a>
+      <a href="#s52-1" data-t="s52-1" class="sub"><span class="n">5.2.1</span><span>状态空间表示法</span></a>
+      <a href="#s52-2" data-t="s52-2" class="sub"><span class="n">5.2.2</span><span>路径与代价</span></a>
+      <a href="#s53" data-t="s53"><span class="n">5.3</span><span>盲目搜索</span></a>
+      <a href="#s53-1" data-t="s53-1" class="sub"><span class="n">5.3.1</span><span>回溯搜索</span></a>
+      <a href="#s53-2" data-t="s53-2" class="sub"><span class="n">5.3.2</span><span>宽度优先搜索（BFS）</span></a>
+      <a href="#s53-3" data-t="s53-3" class="sub"><span class="n">5.3.3</span><span>深度优先搜索（DFS）</span></a>
+      <a href="#s54" data-t="s54"><span class="n">5.4</span><span>启发式搜索</span></a>
+      <a href="#s54-1" data-t="s54-1" class="sub"><span class="n">5.4.1</span><span>启发信息与对称性</span></a>
+      <a href="#s54-2" data-t="s54-2" class="sub"><span class="n">5.4.2</span><span>启发函数与估价函数</span></a>
+      <a href="#s54-3" data-t="s54-3" class="sub"><span class="n">5.4.3</span><span>A 搜索与 OPEN 排序</span></a>
+      <a href="#s54-4" data-t="s54-4" class="sub"><span class="n">5.4.4</span><span>A* 搜索的最优性</span></a>
 
     </nav>
-    <div class="rail-foot">交互实验 8 个 · 自测 3 题</div>
+    <div class="rail-foot">交互实验 12 个 · 自测 5 题</div>
   </aside>
 
   <main class="sheet" id="content">
-<section class="hero"><div class="kicker"><span class="kicker-no">03</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论</span></div><h1>确定性推理方法</h1><p class="lede">确定性推理从已知事实和规则出发，按逻辑规则推出结论。自然演绎逐步推导结论，归结反演通过证明前提与结论的否定相矛盾来完成证明。</p><div class="hero-tags"><span>推理方向</span><span>自然演绎</span><span>子句集</span><span>归结反演</span></div><details class="example"><summary>交互示例 · 选课推理</summary><figure class="hero-figure"><div class="hero-top"><h2>从哪一步能推出结论</h2></div><div class="lab-body sim" data-sim="hero3"></div></figure></details></section>
+<section class="hero"><div class="kicker"><span class="kicker-no">05</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论</span></div><h1>搜索求解策略</h1><p class="lede">搜索是在状态空间中寻找从初始状态到目标状态的操作序列。搜索策略决定先扩展哪个结点。比较策略时，要区分能否找到解、解是否最优，以及时间和空间开销。</p><div class="hero-tags"><span>状态空间</span><span>回溯</span><span>BFS</span><span>DFS</span><span>A*</span></div><details class="example"><summary>交互示例 · 积木搬动</summary><figure class="hero-figure"><div class="hero-top"><h2>三块积木要搬几次</h2></div><div class="lab-body sim" data-sim="hero5"></div></figure></details></section>
     <details class="toc-mobile">
       <summary>本章目录</summary>
       <div class="mtoc">
-        <a href="#s31" data-t="s31"><span>3.1</span>推理的基本概念</a>
-        <a href="#s31-1" data-t="s31-1"><span>3.1.1</span>推理的定义</a>
-        <a href="#s31-2" data-t="s31-2"><span>3.1.2</span>推理方式及其分类</a>
-        <a href="#s31-3" data-t="s31-3"><span>3.1.3</span>推理的方向</a>
-        <a href="#s31-4" data-t="s31-4"><span>3.1.4</span>冲突消解策略</a>
-        <a href="#s32" data-t="s32"><span>3.2</span>自然演绎推理</a>
-        <a href="#s33" data-t="s33"><span>3.3</span>谓词公式与子句集</a>
-        <a href="#s33-1" data-t="s33-1"><span>3.3.1</span>基本定义</a>
-        <a href="#s33-2" data-t="s33-2"><span>3.3.2</span>化子句集的九个步骤</a>
-        <a href="#s34" data-t="s34"><span>3.4</span>鲁宾逊归结原理</a>
-        <a href="#s34-1" data-t="s34-1"><span>3.4.1</span>基本思想</a>
-        <a href="#s34-2" data-t="s34-2"><span>3.4.2</span>命题逻辑中的归结原理</a>
-        <a href="#s34-3" data-t="s34-3"><span>3.4.3</span>谓词逻辑中的归结原理</a>
-        <a href="#s35" data-t="s35"><span>3.5</span>归结反演</a>
-        <a href="#s35-1" data-t="s35-1"><span>3.5.1</span>归结演绎推理的思路</a>
-        <a href="#s35-2" data-t="s35-2"><span>3.5.2</span>用归结反演证明定理的步骤</a>
-        <a href="#s36" data-t="s36"><span>3.6</span>归结求解</a>
+        <a href="#s51" data-t="s51"><span>5.1</span>搜索的基本概念</a>
+        <a href="#s51-1" data-t="s51-1"><span>5.1.1</span>结点的生成与扩展</a>
+        <a href="#s51-2" data-t="s51-2"><span>5.1.2</span>搜索方向与策略</a>
+        <a href="#s52" data-t="s52"><span>5.2</span>状态空间与搜索树</a>
+        <a href="#s52-1" data-t="s52-1"><span>5.2.1</span>状态空间表示法</a>
+        <a href="#s52-2" data-t="s52-2"><span>5.2.2</span>路径与代价</a>
+        <a href="#s53" data-t="s53"><span>5.3</span>盲目搜索</a>
+        <a href="#s53-1" data-t="s53-1"><span>5.3.1</span>回溯搜索</a>
+        <a href="#s53-2" data-t="s53-2"><span>5.3.2</span>宽度优先搜索（BFS）</a>
+        <a href="#s53-3" data-t="s53-3"><span>5.3.3</span>深度优先搜索（DFS）</a>
+        <a href="#s54" data-t="s54"><span>5.4</span>启发式搜索</a>
+        <a href="#s54-1" data-t="s54-1"><span>5.4.1</span>启发信息与对称性</a>
+        <a href="#s54-2" data-t="s54-2"><span>5.4.2</span>启发函数与估价函数</a>
+        <a href="#s54-3" data-t="s54-3"><span>5.4.3</span>A 搜索与 OPEN 排序</a>
+        <a href="#s54-4" data-t="s54-4"><span>5.4.4</span>A* 搜索的最优性</a>
       </div>
     </details>
 
-<section aria-labelledby="h31">
-<div class="sec-head" id="s31">
-<div class="sec-meta"><span class="sec-no">3.1</span><span class="sec-rule"></span></div>
-<h2 id="h31">推理的基本概念</h2>
+<section aria-labelledby="h51">
+<div class="sec-head" id="s51">
+<div class="sec-meta"><span class="sec-no">5.1</span><span class="sec-rule"></span></div>
+<h2 id="h51">搜索的基本概念</h2>
 </div>
-<h3 class="sub-h" id="s31-1"><span class="no">3.1.1</span>推理的定义</h3>
-<p><strong>推理</strong>由事实、知识和控制策略共同决定。事实提供已知条件，知识提供规则，控制策略决定规则的使用顺序。</p>
-<h3 class="sub-h" id="s31-2"><span class="no">3.1.2</span>推理方式及其分类</h3>
-<p><strong>演绎推理</strong>从一般规律推出具体结论。前提为真且推理形式有效时，结论必然为真。</p>
-<p><strong>归纳推理</strong>从个别情况概括一般规律。结论的可靠程度与考察范围有关。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>检查范围</th><th>能得出什么结论</th></tr></thead><tbody><tr><td class="strong">完全归纳，逐件查完这批产品</td><td>每件都合格，就能断定整批合格</td></tr><tr><td class="strong">不完全归纳，只抽查部分产品</td><td>样品全合格，未抽到的产品仍可能不合格</td></tr></tbody></table></div>
-<p>信息不全时也可以先按通常情况推断，这叫<strong>默认推理（缺省推理）</strong>。只知道某只动物是鸟，按「鸟通常会飞」暂时推断它会飞。后来得知它是企鹅，结合「企鹅不会飞」就要撤回原结论。</p>
-<p>同一次推理还可以从三个角度分类。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>判断依据</th><th>两类推理的区别</th></tr></thead><tbody><tr><td class="strong">知识和证据是否确定</td><td>确定性推理用确定的前提和规则得出确定结论。知识或证据带有不确定性时，常需用第 4 章的不确定性推理</td></tr><tr><td class="strong">增加前提会不会使旧结论失效</td><td>单调推理保留原来能推出的结论，如经典逻辑演绎。非单调推理允许撤回旧结论，如默认推理</td></tr><tr><td class="strong">是否用领域经验安排推理次序</td><td>启发式推理借助经验挑选先查的目标或规则，非启发式推理不借助这类经验</td></tr></tbody></table></div>
-<p>启发信息可以改变检查顺序，结论仍需证据支持。</p>
-<h3 class="sub-h" id="s31-3"><span class="no">3.1.3</span>推理的方向</h3>
-<p>设 ds 是 C 班的一门课，C 班的课都容易，小王喜欢所有容易的课。目标是证明小王喜欢 ds。</p>
-<p><strong>正向推理（事实驱动）</strong> 先看现有事实能用上哪些规则。</p>
-<ol><li>把「<span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班」放进事实数据库 <span class="m"><span class="up">DB</span></span>。从知识库 <span class="m"><span class="up">KB</span></span> 中找出条件已经满足的规则，组成可适用知识集 <span class="m"><span class="up">KS</span></span>。</li><li>目前只能用「C 班的课都容易」，把推出的「<span class="m"><span class="rm"><span class="up">ds</span></span></span> 容易」加入 <span class="m"><span class="up">DB</span></span>。</li><li>重新匹配。现在能用「小王喜欢所有容易的课」，得到「小王喜欢 <span class="m"><span class="rm"><span class="up">ds</span></span></span>」。</li></ol>
-<p>每轮若有多条规则可用，就从中选一条。达到目标或再也推不出新事实时停止。正向推理容易实现，适合从一批事实寻找可能的结论，也容易推出许多与目标无关的事实。</p>
-<p><strong>逆向推理（目标驱动）</strong> 先找结论能与目标匹配的规则，再把规则的条件当成需要证明的子目标。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>当前要证什么</th><th>用哪条依据</th><th>接下来要查什么</th></tr></thead><tbody><tr><td class="strong">小王喜欢 <span class="m"><span class="rm"><span class="up">ds</span></span></span></td><td>小王喜欢所有容易的课</td><td><span class="m"><span class="rm"><span class="up">ds</span></span></span> 容易吗？</td></tr><tr><td class="strong"><span class="m"><span class="rm"><span class="up">ds</span></span></span> 容易</td><td>C 班的课都容易</td><td><span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班吗？</td></tr><tr><td class="strong"><span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班</td><td>初始事实里已有这一条</td><td>沿原路返回，两个目标都得到证明</td></tr></tbody></table></div>
-<p>一条规则有多个并列条件，每个都要证实。有多条规则能支持同一目标，一条走不通还可以换另一条。所有途径都找不到证据，只能说现有知识不足以证明目标。逆向推理便于解释每一步为什么要查，起初选错目标也可能反复尝试。</p>
-<p><strong>混合推理</strong> 分阶段使用两个方向。可以先正推得到候选结论，再倒查依据。也可以先倒查出缺少的条件，再从事实正推，看能否补齐。</p>
-<p><strong>双向推理</strong> 让两端同时向中间推进。</p>
-<figure class="lab" id="lab-01"><div class="lab-head"><span class="lab-no">实验 01</span><h3>从两头找到同一份证据</h3></div><div class="lab-body sim" data-sim="both"></div><figcaption>看正向结论怎样回答逆向提出的子目标。</figcaption></figure>
-<p>两个方向在 EASY(ds) 处会合。</p>
-<h3 class="sub-h" id="s31-4"><span class="no">3.1.4</span>冲突消解策略</h3>
-<p>推理方向决定从哪头开始。控制策略还要决定怎样搜索、怎样选规则、求几个解以及何时停止。</p>
-<p>多条规则或多组事实同时匹配时，选择先执行哪一项称为<strong>冲突消解</strong>。候选规则的结论可以彼此相容。</p>
-<p>假设 <span class="m"><i>A</i><sub>1</sub></span> 到 <span class="m"><i>A</i><sub>4</sub></span> 都已成立。规则 <span class="m"><i>r</i><sub>1</sub></span> 只要求前两个条件，<span class="m"><i>r</i><sub>2</sub></span> 要求四个条件全部成立，分别推出 <span class="m"><i>H</i><sub>1</sub></span> 和 <span class="m"><i>H</i><sub>2</sub></span>。</p>
-<div class="mathscroll"><div class="eq"><i>r</i><sub>1</sub>: <i>A</i><sub>1</sub>∧ <i>A</i><sub>2</sub>→ <i>H</i><sub>1</sub></div></div>
-<div class="mathscroll"><div class="eq"><i>r</i><sub>2</sub>: <i>A</i><sub>1</sub>∧ <i>A</i><sub>2</sub>∧ <i>A</i><sub>3</sub>∧ <i>A</i><sub>4</sub>→ <i>H</i><sub>2</sub></div></div>
-<p>按条件个数排序就先用 <span class="m"><i>r</i><sub>2</sub></span>。条件更多只能决定这次的使用顺序，不能据此断定 <span class="m"><i>H</i><sub>2</sub></span> 更可靠。其余常用策略有四种。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>策略</th><th>优先选哪一项</th></tr></thead><tbody><tr><td class="strong">针对性</td><td>条件更贴合当前情况的规则</td></tr><tr><td class="strong">事实的新鲜性</td><td>用到最新事实的规则</td></tr><tr><td class="strong">匹配度</td><td>允许部分匹配时，匹配程度更高的规则</td></tr><tr><td class="strong">随机选择</td><td>从可用项中随机选一个</td></tr></tbody></table></div>
+<p><strong>状态</strong>描述问题在某一时刻的情况。<strong>操作算子</strong>规定怎样从一个状态转移到另一个状态。</p>
+<p>以三块积木为例，A 在 B 上，C 在桌上。每次只能搬一块顶部空着的积木，目标是从上到下排成 A、B、C。</p>
+<p>必须先移开 A，才能把 B 放到 C 上。不同的合法操作会产生不同的后续路径。</p>
+<h3 class="sub-h" id="s51-1"><span class="no">5.1.1</span>结点的生成与扩展</h3>
+<p>搜索树用结点表示状态，用边表示操作。</p>
+<ol><li>把初始摆法画在最上面，叫作根结点。若已经符合要求，答案就是 0 步。</li><li>从根开始，列出所有合法的一步操作，画出相应的新摆法。这样处理一个结点叫<strong>扩展</strong>，画出一个子结点叫<strong>生成</strong>。扩展一次可能生成好几个子结点。</li><li>每个子结点记下从哪个父结点来、用了什么操作。还有多种摆法没试时，由搜索策略决定接下来扩展哪一个。</li><li>找到目标后，沿父指针一路退到根，把沿途记下的操作倒过来，就得到从起点出发的解。若所有候选都已试完仍没找到目标，搜索失败。</li></ol>
+<p><strong>完备性</strong>指有解时能找到解，<strong>最优性</strong>指返回的解代价最低。存在环路时，还要考虑如何避免反复访问同一状态。</p>
+<h3 class="sub-h" id="s51-2"><span class="no">5.1.2</span>搜索方向与策略</h3>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>搜索方向</th><th>用积木问题来理解</th></tr></thead><tbody><tr><td class="strong">正向搜索（数据驱动）</td><td>从当前摆法出发，找现在能搬哪一块</td></tr><tr><td class="strong">逆向搜索（目的驱动）</td><td>从目标倒推。若最后一步把 A 放上 B，前一步就要让 B 在 C 上，且 A、B 顶部都空着</td></tr><tr><td class="strong">双向搜索</td><td>两头同时找。正向搬两次和逆向退一步都得到 B 在 C 上、A 在桌上，就能把两段接起来</td></tr></tbody></table></div>
+<p><strong>盲目搜索</strong>按层次或固定次序选择结点。<strong>启发式搜索</strong>利用问题特征安排尝试顺序。</p>
 </section>
-<section aria-labelledby="h32">
-<div class="sec-head" id="s32">
-<div class="sec-meta"><span class="sec-no">3.2</span><span class="sec-rule"></span></div>
-<h2 id="h32">自然演绎推理</h2>
+<section aria-labelledby="h52">
+<div class="sec-head" id="s52">
+<div class="sec-meta"><span class="sec-no">5.2</span><span class="sec-rule"></span></div>
+<h2 id="h52">状态空间与搜索树</h2>
 </div>
-<p><strong>假言推理</strong>由 <span class="m"><i>P</i>→ <i>Q</i></span> 和 <span class="m"><i>P</i></span> 推出 <span class="m"><i>Q</i></span>。</p>
-<p><strong>拒取式推理</strong>由 <span class="m"><i>P</i>→ <i>Q</i></span> 和 <span class="m">¬ <i>Q</i></span> 推出 <span class="m">¬ <i>P</i></span>。设 <span class="m"><i>P</i></span> 表示下雨，<span class="m"><i>Q</i></span> 表示地面湿。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>已知规则 <span class="m"><i>P</i>→ <i>Q</i></span>，又知道</th><th>能否推出另一端</th><th>理由</th></tr></thead><tbody><tr><td class="strong"><span class="m"><i>P</i></span>，下雨</td><td>能推出 <span class="m"><i>Q</i></span></td><td>满足了规则的条件</td></tr><tr><td class="strong"><span class="m">¬ <i>Q</i></span>，地面没湿</td><td>能推出 <span class="m">¬ <i>P</i></span></td><td>若 <span class="m"><i>P</i></span> 成立，<span class="m"><i>Q</i></span> 就必须成立</td></tr><tr><td class="strong"><span class="m">¬ <i>P</i></span>，没下雨</td><td>推不出 <span class="m">¬ <i>Q</i></span></td><td>洒水车也能把地面打湿，否定前件无效</td></tr><tr><td class="strong"><span class="m"><i>Q</i></span>，地面湿了</td><td>推不出 <span class="m"><i>P</i></span></td><td>还可能有其他原因，肯定后件无效</td></tr></tbody></table></div>
-<p>肯定后件不能证明前件。</p>
-<figure class="lab" id="lab-02"><div class="lab-head"><span class="lab-no">实验 02</span><h3>下雨和地面湿的真值表</h3></div><div class="lab-body sim" data-sim="truth"></div><figcaption>P 表示下雨，Q 表示地面湿。尝试让 Q 成立而 P 不成立。</figcaption></figure>
-<p><strong>自然演绎推理</strong> 允许逐行写出前提和结论。P 规则允许引入已知前提，T 规则允许写出由前面各行按重言蕴涵推出的结论。上面的假言推理就是 T 规则的一种用法。</p>
-<p>例 1　小王喜欢所有容易的课程，C 班的课程都容易，<span class="m"><span class="rm"><span class="up">ds</span></span></span> 是 C 班的一门课。证明小王喜欢 <span class="m"><span class="rm"><span class="up">ds</span></span></span>。</p>
-<p>用 <span class="m"><i>C</i>(<i>x</i>)</span> 表示课程 <span class="m"><i>x</i></span> 属于 C 班，<span class="m"><span class="up">EASY</span>(<i>x</i>)</span> 表示课程 <span class="m"><i>x</i></span> 容易。<span class="m"><span class="up">LIKE</span>(<i>p</i>,<i>x</i>)</span> 的第一个位置放人，第二个位置放课程，表示 <span class="m"><i>p</i></span> 喜欢 <span class="m"><i>x</i></span>。小王记作 <span class="m"><span class="up">Wang</span></span>。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>前提或目标</th><th>谓词公式</th></tr></thead><tbody><tr><td class="strong">小王喜欢所有容易的课</td><td><span class="m">(∀ <i>x</i>)(<span class="up">EASY</span>(<i>x</i>)→ <span class="up">LIKE</span>(<span class="up">Wang</span>,<i>x</i>))</span></td></tr><tr><td class="strong">C 班的课都容易</td><td><span class="m">(∀ <i>x</i>)(<i>C</i>(<i>x</i>)→ <span class="up">EASY</span>(<i>x</i>))</span></td></tr><tr><td class="strong"><span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班</td><td><span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)</span></td></tr><tr><td class="strong">待证</td><td><span class="m"><span class="up">LIKE</span>(<span class="up">Wang</span>,<span class="rm"><span class="up">ds</span></span>)</span></td></tr></tbody></table></div>
-<p>「所有课程」当然包括 <span class="m"><span class="rm"><span class="up">ds</span></span></span>。把全称量词约束的 <span class="m"><i>x</i></span> 在同一条规则里全部换成 <span class="m"><span class="rm"><span class="up">ds</span></span></span>，这一步叫<strong>全称固化</strong>。</p>
-<ol><li>对第二条前提做全称固化，得到 <span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)→ <span class="up">EASY</span>(<span class="rm"><span class="up">ds</span></span>)</span>。</li><li>第三条前提正好给出 <span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)</span>，用假言推理得到 <span class="m"><span class="up">EASY</span>(<span class="rm"><span class="up">ds</span></span>)</span>。</li><li>对第一条前提做全称固化，得到 <span class="m"><span class="up">EASY</span>(<span class="rm"><span class="up">ds</span></span>)→ <span class="up">LIKE</span>(<span class="up">Wang</span>,<span class="rm"><span class="up">ds</span></span>)</span>。</li><li>第 2 步已经证实了第 3 步的条件，再用一次假言推理，得到 <span class="m"><span class="up">LIKE</span>(<span class="up">Wang</span>,<span class="rm"><span class="up">ds</span></span>)</span>。</li></ol>
-<p>自然演绎便于解释每一步。规则较多时，中间结论可能随推理深度呈指数增长。</p>
+<h3 class="sub-h" id="s52-1"><span class="no">5.2.1</span>状态空间表示法</h3>
+<p>例 1 用状态和操作表示八数码问题。</p>
+<p>棋盘上有 1 到 8 八个数码和一个空格□。每次把空格上、下、左、右相邻的一个数码移进空格。把两盘棋并排写，同行的三个数码对应棋盘的一行。</p>
+<pre class="bitcode">初始棋局      目标棋局
+2 3 1         1 2 3
+5 □ 8         8 □ 4
+4 6 7         7 6 5</pre>
+<p>规定方向跟着空格走。空格上移时，3 下移填空，前两行就变成 <code>2 □ 1</code> 和 <code>5 3 8</code>。这时空格已在顶行，下一步只能向左、向右或向下。</p>
+<p>把这道题的四项信息合起来，就得到<strong>状态空间</strong>的表示 <span class="m">(<i>S</i>,<i>O</i>,<i>S</i><sub>0</sub>,<i>G</i>)</span>。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>符号</th><th>含义</th><th>八数码中怎样写</th></tr></thead><tbody><tr><td class="strong"><span class="m"><i>S</i></span></td><td>状态集合</td><td>把空格也当成一个物件，9 个物件共有 <span class="m">9!=362880</span> 种摆法</td></tr><tr><td class="strong"><span class="m"><i>O</i></span></td><td>操作算子集合</td><td>空格上移 Up、左移 Left、下移 Down、右移 Right，只能在棋盘内移动</td></tr><tr><td class="strong"><span class="m"><i>S</i><sub>0</sub></span></td><td>非空的初始状态集合</td><td>本题只有左边一种摆法，画图时也用 <span class="m"><i>S</i><sub>0</sub></span> 表示这个起点</td></tr><tr><td class="strong"><span class="m"><i>G</i></span></td><td>目标集合或判定条件</td><td>九个位置都和右边相同。有些题还要求整条路径满足条件</td></tr></tbody></table></div>
+<p><strong>能写出一种摆法，就一定能移到那里吗？</strong> 去掉空格，按行读出数码。每个数和它右边比它小的数各组成一个逆序对。初始序列 <code>23158467</code> 中，2、3、5 各贡献 1 对，8 贡献 3 对，共 6 对。目标序列 <code>12384765</code> 中，8、7、6 分别贡献 4、2、1 对，共 7 对。</p>
+<p>左右移动不改变这串数的次序。上下移动时，一个数码跨过另外两个数码，两对数的先后关系翻转，逆序数只会增加 2、减少 2 或不变。偶数变不成奇数，所以这对棋局无解。例 7 会换一个能到达目标的起点。</p>
+<figure class="lab" id="lab-01"><div class="lab-head"><span class="lab-no">实验 01</span><h3>移动空格能改变逆序奇偶性吗？</h3></div><div class="lab-body sim" data-sim="puzzle"></div><figcaption>点击与空格相邻的数码，目标棋局的逆序数为 7。</figcaption></figure>
+<h3 class="sub-h" id="s52-2"><span class="no">5.2.2</span>路径与代价</h3>
+<figure class="lab" id="lab-02"><div class="lab-head"><span class="lab-no">实验 02</span><h3>从目标沿父指针回到根</h3></div><div class="lab-body sim" data-sim="state"></div><figcaption>选一个状态，绿色路径给出从根出发的操作序列。</figcaption></figure>
+<p>从 <span class="m"><i>S</i><sub>9</sub></span> 沿父指针依次回到 <span class="m"><i>S</i><sub>6</sub></span>、<span class="m"><i>S</i><sub>2</sub></span>、<span class="m"><i>S</i><sub>0</sub></span>。逆序读取边上的操作即可得到路径。</p>
+<div class="mathscroll"><div class="eq"><i>S</i><sub>0</sub><span class="xarrow"><span class="xl"><i>O</i><sub>2</sub></span><span class="xa">→</span></span><i>S</i><sub>2</sub><span class="xarrow"><span class="xl"><i>O</i><sub>6</sub></span><span class="xa">→</span></span><i>S</i><sub>6</sub><span class="xarrow"><span class="xl"><i>O</i><sub>9</sub></span><span class="xa">→</span></span><i>S</i><sub>9</sub></div></div>
+<p>状态空间图描述哪些状态之间可以一步到达。把从起点出发的各种走法逐层展开，就得到<strong>搜索树</strong>。同一个状态可以沿不同的路到达，在树中也就可能出现多次。</p>
+<p>例 2 旅行商问题（TSP）。推销员从家 A 出发，经过 B、C、D、E 各一次后回到 A，怎样走路程最短？</p>
+<figure class="lab" id="lab-03"><div class="lab-head"><span class="lab-no">实验 03</span><h3>五座城市的 24 条回路</h3></div><div class="lab-body sim" data-sim="map"></div><figcaption>选择回路，红线标出经过的边。每条边只计一次。</figcaption></figure>
+<p>地图上的数字是两城之间的距离，单位为 km。沿红线走 <code>A → B → C → D → E → A</code>，全程为 <span class="m">100+50+100+50+75=375</span> km。</p>
+<figure class="lab" id="lab-04"><div class="lab-head"><span class="lab-no">实验 04</span><h3>搜索树上的累计距离</h3></div><div class="lab-body sim" data-sim="tsp"></div><figcaption>展开不同首站。原图 A → B → D → E → C → A 的最后两项已按讲义改为 350、475 km。</figcaption></figure>
+<p>树上记录从 A 出发的累计里程。沿最左支依次为 100、150、250、300、375 km，最后一个数就是总里程。</p>
+<p>到达 C 时还要知道已经去过哪些城市。直接从 A 到 C，下一站可以选 B。经 B 到 C，就只能选 D 或 E。沿父结点往回看，就知道哪些城市已经走过。</p>
+<p>沿 <code>A → B → D → E → C → A</code>，到 E 已走 225 km，到 C 为 <span class="m">225+125=350</span> km，回到 A 共 475 km。</p>
+<p>固定第一站后，其余三城有 <span class="m">3×2×1=6</span> 种顺序。下表按字母顺序把三城记为 <span class="m"><i>x</i>,<i>y</i>,<i>z</i></span>。</p>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>第一站</th><th>剩下的 <span class="m"><i>x</i>,<i>y</i>,<i>z</i></span></th><th><span class="m"><span class="up">xyz</span></span></th><th><span class="m"><span class="up">xzy</span></span></th><th><span class="m"><span class="up">yxz</span></span></th><th><span class="m"><span class="up">yzx</span></span></th><th><span class="m"><span class="up">zxy</span></span></th><th><span class="m"><span class="up">zyx</span></span></th></tr></thead><tbody><tr><td>B</td><td>C、D、E</td><td>375</td><td>425</td><td>475</td><td>475</td><td>550</td><td>500</td></tr><tr><td>C</td><td>B、D、E</td><td>375</td><td>450</td><td>500</td><td>500</td><td>550</td><td>475</td></tr><tr><td>D</td><td>B、C、E</td><td>425</td><td>550</td><td>450</td><td>550</td><td>450</td><td>425</td></tr><tr><td>E</td><td>B、C、D</td><td>450</td><td>500</td><td>425</td><td>475</td><td>375</td><td>375</td></tr></tbody></table></div>
+<p>比较这 24 条回路，最短路程为 375 km。红线是一条最短回路，<code>A → C → B → D → E → A</code> 也能达到同样的里程。</p>
 </section>
-<section aria-labelledby="h33">
-<div class="sec-head" id="s33">
-<div class="sec-meta"><span class="sec-no">3.3</span><span class="sec-rule"></span></div>
-<h2 id="h33">谓词公式与子句集</h2>
+<section aria-labelledby="h53">
+<div class="sec-head" id="s53">
+<div class="sec-meta"><span class="sec-no">5.3</span><span class="sec-rule"></span></div>
+<h2 id="h53">盲目搜索</h2>
 </div>
-<h3 class="sub-h" id="s33-1"><span class="no">3.3.1</span>基本定义</h3>
-<p>化子句集时，先把蕴含式 <span class="m"><i>P</i>→ <i>Q</i></span> 改写为 <span class="m">¬ <i>P</i>∨ <i>Q</i></span>。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>术语</th><th>在公式里怎样认</th></tr></thead><tbody><tr><td class="strong">原子公式</td><td><span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span> 或 <span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)</span> 这样的基本判断</td></tr><tr><td class="strong">文字</td><td>原子公式本身是正文字，如 <span class="m"><i>P</i></span>。在前面加否定号得到负文字，如 <span class="m">¬ <i>P</i></span></td></tr><tr><td class="strong">子句</td><td>用「或」连接文字，如 <span class="m">¬ <i>P</i>∨ <i>Q</i></span>。单个文字也能构成子句</td></tr><tr><td class="strong">子句集</td><td>把要同时成立的子句放在一起，如 <span class="m">{<i>P</i>,¬ <i>P</i>∨ <i>Q</i>}</span></td></tr></tbody></table></div>
-<p><strong>子句内是「或」，子句之间是「且」。</strong> 要让上面的子句集成立，第一条要求 <span class="m"><i>P</i></span> 为真，第二条里的 <span class="m">¬ <i>P</i></span> 就为假，只能靠 <span class="m"><i>Q</i></span> 为真。</p>
-<p>如果找不到任何一种解释能让所有子句同时为真，子句集就<strong>不可满足</strong>。例如 <span class="m">{<i>P</i>,¬ <i>P</i>}</span> 中的两条要求互相矛盾。后面把这对文字消去，什么也没剩下，就得到<strong>空子句</strong> <span class="m"><span class="up">NIL</span></span>。一个子句至少要有一个文字为真才成立，空子句没有这样的文字，所以永假。</p>
-<h3 class="sub-h" id="s33-2"><span class="no">3.3.2</span>化子句集的九个步骤</h3>
-<p>例 2　把下面的公式化成子句集。最外层的 <span class="m">∀ <i>x</i></span> 管整个括号，箭头两边的 <span class="m">∀ <i>y</i></span> 各管一边。</p>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(∀ <i>y</i>)<i>P</i>(<i>x</i>,<i>y</i>)→ ¬(∀ <i>y</i>)(<i>Q</i>(<i>x</i>,<i>y</i>)→ <i>R</i>(<i>x</i>,<i>y</i>))<span class="big">)</span></div></div>
-<ol start="1"><li>消去蕴含。外层箭头把左边整体取反，再与右边相「或」。内层的 <span class="m"><i>Q</i>→ <i>R</i></span> 同样改成 <span class="m">¬ <i>Q</i>∨ <i>R</i></span>。若遇到 <span class="m"><i>P</i>↔ <i>Q</i></span>，先拆成 <span class="m">(<i>P</i>→ <i>Q</i>)∧(<i>Q</i>→ <i>P</i>)</span>。</li></ol>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>¬(∀ <i>y</i>)<i>P</i>(<i>x</i>,<i>y</i>)∨ ¬(∀ <i>y</i>)(¬ <i>Q</i>(<i>x</i>,<i>y</i>)∨ <i>R</i>(<i>x</i>,<i>y</i>))<span class="big">)</span></div></div>
-<ol start="2"><li>把否定号移到原子公式前。「并非所有对象都满足」就是「至少有一个不满足」，所以 <span class="m">¬∀ <i>y</i></span> 变为 <span class="m">∃ <i>y</i>¬</span>。右边再用德·摩根律和双重否定律，<span class="m">¬(¬ <i>Q</i>∨ <i>R</i>)</span> 变成 <span class="m"><i>Q</i>∧¬ <i>R</i></span>。</li></ol>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(∃ <i>y</i>)¬ <i>P</i>(<i>x</i>,<i>y</i>)∨(∃ <i>y</i>)(<i>Q</i>(<i>x</i>,<i>y</i>)∧¬ <i>R</i>(<i>x</i>,<i>y</i>))<span class="big">)</span></div></div>
-<ol start="3"><li>变量标准化。左边使 <span class="m"><i>P</i></span> 不成立的对象和右边使 <span class="m"><i>Q</i></span> 成立、<span class="m"><i>R</i></span> 不成立的对象可以不同。把右边的 <span class="m"><i>y</i></span> 连同量词一起改名为 <span class="m"><i>z</i></span>。</li></ol>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(∃ <i>y</i>)¬ <i>P</i>(<i>x</i>,<i>y</i>)∨(∃ <i>z</i>)(<i>Q</i>(<i>x</i>,<i>z</i>)∧¬ <i>R</i>(<i>x</i>,<i>z</i>))<span class="big">)</span></div></div>
-<ol start="4"><li>消去存在量词。先选定 <span class="m"><i>x</i></span>，才需要为它找相应的 <span class="m"><i>y</i></span> 和 <span class="m"><i>z</i></span>。换一个 <span class="m"><i>x</i></span>，找到的对象也可能跟着变。用两个新函数 <span class="m"><i>f</i>(<i>x</i>)</span> 和 <span class="m"><i>g</i>(<i>x</i>)</span> 分别表示这两个对象。右边的 <span class="m"><i>Q</i></span> 和 <span class="m"><i>R</i></span> 用的是同一个 <span class="m"><i>z</i></span>，两处都要换成 <span class="m"><i>g</i>(<i>x</i>)</span>。</li></ol>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨(<i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>))∧¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>)))<span class="big">)</span></div></div>
-<p>这种替换叫 <strong>Skolem 化</strong>。若存在量词外面有 <span class="m">∀ <i>x</i><sub>1</sub>,…,∀ <i>x</i><sub><i>n</i></sub></span> 管着它，就用新的 Skolem 函数 <span class="m"><i>f</i>(<i>x</i><sub>1</sub>,…,<i>x</i><sub><i>n</i></sub>)</span>。外面没有全称量词时，用一个新常量即可。例 3 会同时用到这两种情况。</p>
-<ol start="5"><li>化为前束形。把剩下的全称量词移至公式最前面，后面不含量词的部分叫母式。本题只剩最外层的 <span class="m">∀ <i>x</i></span>，位置已经合适。</li></ol>
-<ol start="6"><li>化为 Skolem 标准形。母式形如 <span class="m"><i>A</i>∨(<i>B</i>∧ <i>C</i>)</span>。当 <span class="m"><i>A</i></span> 为假，<span class="m"><i>B</i></span> 和 <span class="m"><i>C</i></span> 必须都真，所以要把 <span class="m"><i>A</i></span> 分别与它们相「或」，得到 <span class="m">(<i>A</i>∨ <i>B</i>)∧(<i>A</i>∨ <i>C</i>)</span>。这里被分配到两边的是 <span class="m">¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))</span>。</li></ol>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>)))∧(¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>)))<span class="big">)</span></div></div>
-<ol start="7"><li>略去全称量词。子句中的变量默认对所有取值成立。</li></ol>
-<div class="mathscroll"><div class="eq"><span class="big">(</span>¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>))<span class="big">)</span>∧<span class="big">(</span>¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>))<span class="big">)</span></div></div>
-<ol start="8"><li>沿最外层的 <span class="m">∧</span> 拆开，每一部分是一个子句。子句内部的 <span class="m">∨</span> 保留。</li></ol>
-<div class="mathscroll"><div class="eq">{¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>)),&emsp; ¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>))}</div></div>
-<ol start="9"><li>子句变量标准化。每条子句的变量各自受全称量词约束。把第二条的 <span class="m"><i>x</i></span> 全换成 <span class="m"><i>y</i></span>，函数括号里的也一起换，函数名 <span class="m"><i>f</i>,<i>g</i></span> 保持不变。</li></ol>
-<div class="mathscroll"><div class="eq">{¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>)),&emsp; ¬ <i>P</i>(<i>y</i>,<i>f</i>(<i>y</i>))∨¬ <i>R</i>(<i>y</i>,<i>g</i>(<i>y</i>))}</div></div>
-<p>第 3 步区分原式里不同量词管的变量，第 9 步区分拆开后不同子句里的变量。两次改名都要保证同一范围内的同一个变量始终同名。</p>
-<figure class="lab" id="lab-03"><div class="lab-head"><span class="lab-no">实验 03</span><h3>九步化成子句集</h3></div><div class="lab-body sim" data-sim="clauses"></div><figcaption>用上一步对照变换前后的量词、括号和变量。</figcaption></figure>
-<p>例 3　把下式化为不含存在量词的前束形。这里要求量词集中到最前面，做到这一步就可以停。</p>
-<div class="mathscroll"><div class="eq">(∃ <i>x</i>)(∀ <i>y</i>)<span class="big">(</span>(∀ <i>z</i>)(<i>P</i>(<i>z</i>)∧¬ <i>Q</i>(<i>x</i>,<i>z</i>))→ <i>R</i>(<i>x</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
-<p>最外层的 <span class="m">∃ <i>x</i></span> 要求先选一个 <span class="m"><i>x</i></span>，再让它对所有 <span class="m"><i>y</i></span> 都适用。用新常量 <span class="m"><i>b</i></span> 代表这个固定对象，原式已有的 <span class="m"><i>a</i></span> 保持不动。</p>
-<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>(∀ <i>z</i>)(<i>P</i>(<i>z</i>)∧¬ <i>Q</i>(<i>b</i>,<i>z</i>))→ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
-<p>消去箭头时，左边整个全称判断都要取反。</p>
-<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>¬(∀ <i>z</i>)(<i>P</i>(<i>z</i>)∧¬ <i>Q</i>(<i>b</i>,<i>z</i>))∨ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
-<p>否定号越过 <span class="m">∀ <i>z</i></span> 后，量词变为 <span class="m">∃ <i>z</i></span>。括号内的 <span class="m">∧</span> 变成 <span class="m">∨</span>，原来的 <span class="m">¬ <i>Q</i></span> 再取反变回 <span class="m"><i>Q</i></span>。</p>
-<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>(∃ <i>z</i>)(¬ <i>P</i>(<i>z</i>)∨ <i>Q</i>(<i>b</i>,<i>z</i>))∨ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
-<p>这次 <span class="m">∃ <i>z</i></span> 在 <span class="m">∀ <i>y</i></span> 的范围内，用新函数 <span class="m"><i>g</i>(<i>y</i>)</span> 替换 <span class="m"><i>z</i></span>。原有的 <span class="m"><i>f</i>(<i>a</i>)</span> 不含 <span class="m"><i>z</i></span>，无需改动。</p>
-<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>¬ <i>P</i>(<i>g</i>(<i>y</i>))∨ <i>Q</i>(<i>b</i>,<i>g</i>(<i>y</i>))∨ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
-<p>引入新常量或函数会改变公式中使用的符号。Skolem 化保留的是可满足性，不能把每一步都当作逻辑等价变换。</p>
-<p><strong>定理 3.1</strong> 谓词公式不可满足的充要条件是其子句集不可满足。</p>
+<h3 class="sub-h" id="s53-1"><span class="no">5.3.1</span>回溯搜索</h3>
+<figure class="lab" id="lab-05"><div class="lab-head"><span class="lab-no">实验 05</span><h3>回溯到最近的分岔点</h3></div><div class="lab-body sim" data-sim="back"></div><figcaption>数字表示首次访问次序。观察 C 为什么可以跳过 F。</figcaption></figure>
+<p><strong>回溯</strong>在当前分支失败时，退到最近还有未试分支的祖先结点。例如 I 失败后退到 E，再试 J。</p>
+<p>刚到 I 时，三张表的内容如下。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>表</th><th>记什么</th><th>刚到 I、尚未判定它能否走通时</th></tr></thead><tbody><tr><td class="strong">PS（Path states）</td><td>当前路径</td><td>A、B、E、I</td></tr><tr><td class="strong">NPS（New path states）</td><td>留待尝试的分支，先试的写在左边</td><td>J、F、C、D</td></tr><tr><td class="strong">NSS（No solvable states）</td><td>已经确认无解的状态</td><td>空</td></tr></tbody></table></div>
+<p>I 和 J 都失败后，把 I、J、E 记入 NSS，此时 PS 只剩 A、B。接着试 F 和 K。K 走不通，F 也没有别的出路，便退回 A 试 C。</p>
+<p>图中 C 也有一条边指向 F。查 NSS 就知道 F 已试完，接着只需试 G、H。两处都失败，才退回 A 试 D。检查 PS 能防止沿当前路径绕圈，检查 NPS 能避免重复排队。只有确认某状态本身无解时，才能把它记入 NSS。</p>
+<h3 class="sub-h" id="s53-2"><span class="no">5.3.2</span>宽度优先搜索（BFS）</h3>
+<figure class="lab" id="lab-06"><div class="lab-head"><span class="lab-no">实验 06</span><h3>同一棵树，两种出队顺序</h3></div><div class="lab-body sim" data-sim="bfs"></div><figcaption>队头在左。切换策略，比较取出 1 后谁排在最前面。</figcaption></figure>
+<p><strong>宽度优先搜索（BFS）</strong> 按深度从浅到深扩展结点，用先进先出的队列保存待扩展结点。</p>
+<p>根的深度为 0，每走一条边深度加 1。结点 2 比结点 3 浅一层，所以先取 2。</p>
+<p>用 OPEN 表保存排队等候的结点，用 CLOSED 表记录已经处理的结点。约定左端为队头，每轮从左边取一个，扩展后把没在两张表里出现过的后继依次添到右端。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>本轮取出</th><th>新加入队尾</th><th>本轮结束时的 OPEN</th></tr></thead><tbody><tr><td class="strong">根</td><td>1、2</td><td>1、2</td></tr><tr><td class="strong">1</td><td>3、4、5</td><td>2、3、4、5</td></tr><tr><td class="strong">2</td><td>6、7、8</td><td>3、4、5、6、7、8</td></tr><tr><td class="strong">3</td><td>9、10</td><td>4、5、6、7、8、9、10</td></tr></tbody></table></div>
+<p>9、10 已经生成了，却要等 4 到 8 都处理完才轮到它们。这样一层层找，只要每个结点的后继有限，有有限步的解就一定能找到。最先找到的目标步数最少。若每步代价相同，总代价也最低。代价不同时，像旅行商的 24 条回路都走 5 段，里程却各不相同。</p>
+<p>例 3 用宽度优先搜索求开头的积木问题，最少搬几次？</p>
+<p><code>MOVE(X,Y)</code> 表示把 X 搬到 Y 上。X 顶部须为空，若 Y 是另一块积木，Y 顶部也须为空。<code>Table</code> 表示桌面。每种摆法下，同一个动作只试一次，摆法不变的动作略去。</p>
+<figure class="lab" id="lab-07"><div class="lab-head"><span class="lab-no">实验 07</span><h3>六次扩展，三次搬动</h3></div><div class="lab-body sim" data-sim="blocks"></div><figcaption>每个小图展示一种摆法。生成目标 S10 后沿绿色路径读出解。</figcaption></figure>
+<p><strong>第一轮。</strong> B 上压着 A，只能搬 A 或 C。把 A 放到桌上得到 <span class="m"><i>S</i><sub>1</sub></span>，放到 C 上得到 <span class="m"><i>S</i><sub>2</sub></span>，把 C 放到 A 上得到 <span class="m"><i>S</i><sub>3</sub></span>。三种摆法依次入队。</p>
+<p><strong>第二轮。</strong> 取出 <span class="m"><i>S</i><sub>1</sub></span>，队里还剩 <span class="m"><i>S</i><sub>2</sub>,<i>S</i><sub>3</sub></span>。三块积木都在桌上，任选一块搬到另两块中的一块上，有 <span class="m">3×2=6</span> 种操作。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>搬哪一块</th><th>放到哪里</th><th>得到的状态</th><th>怎样处理</th></tr></thead><tbody><tr><td>A</td><td>B、C</td><td><span class="m"><i>S</i><sub>0</sub></span>、<span class="m"><i>S</i><sub>2</sub></span></td><td>一个已在 CLOSED，一个仍在 OPEN，都跳过</td></tr><tr><td>B</td><td>A、C</td><td><span class="m"><i>S</i><sub>4</sub></span>、<span class="m"><i>S</i><sub>5</sub></span></td><td>依次入队</td></tr><tr><td>C</td><td>A、B</td><td><span class="m"><i>S</i><sub>6</sub></span>、<span class="m"><i>S</i><sub>7</sub></span></td><td>依次入队</td></tr></tbody></table></div>
+<p><strong>继续出队。</strong> 下表只写结点下标，0 代表 <span class="m"><i>S</i><sub>0</sub></span>。每行先划掉上一行 OPEN 最左边的数，把它写到 CLOSED 末尾，再往 OPEN 右端添新数。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>取出</th><th>新增</th><th>OPEN</th><th>CLOSED</th></tr></thead><tbody><tr><td>初始</td><td>—</td><td>0</td><td>空</td></tr><tr><td>0</td><td>1、2、3</td><td>1、2、3</td><td>0</td></tr><tr><td>1</td><td>4、5、6、7</td><td>2、3、4、5、6、7</td><td>0、1</td></tr><tr><td>2</td><td>8</td><td>3、4、5、6、7、8</td><td>0、1、2</td></tr><tr><td>3</td><td>无</td><td>4、5、6、7、8</td><td>0、1、2、3</td></tr><tr><td>4</td><td>9</td><td>5、6、7、8、9</td><td>0、1、2、3、4</td></tr><tr><td>5</td><td>10</td><td>6、7、8、9、10</td><td>0、1、2、3、4、5</td></tr></tbody></table></div>
+<p>在 <span class="m"><i>S</i><sub>2</sub></span> 把 B 搬到 A 上得到 <span class="m"><i>S</i><sub>8</sub></span>。在 <span class="m"><i>S</i><sub>3</sub></span> 只能把 C 搬回桌上，又回到 <span class="m"><i>S</i><sub>0</sub></span>。图中 <span class="m"><i>S</i><sub>3</sub>,<i>S</i><sub>8</sub>,<i>S</i><sub>9</sub></span> 标的“没有后裔”都表示没有新的摆法可添，其中 <span class="m"><i>S</i><sub>8</sub>,<i>S</i><sub>9</sub></span> 到停下时还在排队。</p>
+<p>在 <span class="m"><i>S</i><sub>4</sub></span> 把 C 放上 B 得到 <span class="m"><i>S</i><sub>9</sub></span>。在 <span class="m"><i>S</i><sub>5</sub></span> 把 A 放上 B 就生成目标 <span class="m"><i>S</i><sub>10</sub></span>。本例生成目标即停，所以 CLOSED 中有 6 个已扩展结点，除根外共生成 10 个不同结点。</p>
+<p><strong>怎样从 6 次扩展中找出真正要搬的几步？</strong> 从 <span class="m"><i>S</i><sub>10</sub></span> 沿父指针依次找到 <span class="m"><i>S</i><sub>5</sub>,<i>S</i><sub>1</sub>,<i>S</i><sub>0</sub></span>，反过来读边上的动作。</p>
+<div class="mathscroll"><div class="eq"><i>S</i><sub>0</sub> <span class="xarrow"><span class="xl"><span class="rm">MOVE(A,Table)</span></span><span class="xa">→</span></span> <i>S</i><sub>1</sub> <span class="xarrow"><span class="xl"><span class="rm">MOVE(B,C)</span></span><span class="xa">→</span></span> <i>S</i><sub>5</sub> <span class="xarrow"><span class="xl"><span class="rm">MOVE(A,B)</span></span><span class="xa">→</span></span> <i>S</i><sub>10</sub></div></div>
+<p>最少搬 3 次。为找到这条路，队里还保留了好几种没来得及试的摆法。每层分支越多，宽度优先搜索占用的存储空间就越大。</p>
+<h3 class="sub-h" id="s53-3"><span class="no">5.3.3</span>深度优先搜索（DFS）</h3>
+<p><strong>深度优先搜索（DFS）</strong> 优先扩展最新生成的一批结点，沿当前分支向下搜索。</p>
+<p>OPEN 按栈管理。要依次访问 3、4、5，可按 5、4、3 的顺序压栈。当前分支结束后，从栈顶取下一个候选。</p>
+<p>例 4 卒子从阵列上方进入第一行，每步向左、向右或向下走一格，不准后退。0 可以走，1 是禁止进入的敌兵区。要求到达第 4 行，深度界限取 5，进入第一行算第 1 步。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>行/列</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<figure class="lab" id="lab-08"><div class="lab-head"><span class="lab-no">实验 08</span><h3>限深搜索的两条路线</h3></div><div class="lab-body sim" data-sim="pawn"></div><figcaption>比较首次找到的五步解与从第 4 列直下的四步解。</figcaption></figure>
+<p>图中括号写的是（行，列）。从根到某个结点经过几条边，它的深度就是几。编号表示图中试探的先后，图只展示部分分支。沿图中次序走，同一格可以在不同路径中出现。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>结点</th><th>位置</th><th>深度</th><th>结果</th></tr></thead><tbody><tr><td><span class="m"><i>S</i><sub>1</sub></span></td><td>(1,1)</td><td>1</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>2</sub></span></td><td>(1,2)</td><td>1</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>3</sub></span></td><td>(2,2)</td><td>2</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>4</sub></span></td><td>(2,1)</td><td>3</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>5</sub></span></td><td>(3,1)</td><td>4</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>6</sub></span></td><td>(3,2)</td><td>5</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>7</sub></span></td><td>(2,3)</td><td>3</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>8</sub></span></td><td>(1,3)</td><td>1</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>9</sub></span></td><td>(1,2)</td><td>2</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>10</sub></span></td><td>(2,2)</td><td>3</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>11</sub></span></td><td>(2,1)</td><td>4</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>12</sub></span></td><td>(3,1)</td><td>5</td><td>达到深度界限，不再扩展</td></tr><tr><td><span class="m"><i>S</i><sub>13</sub></span></td><td>(2,3)</td><td>4</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>14</sub></span></td><td>(1,4)</td><td>2</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>15</sub></span></td><td>(2,4)</td><td>3</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>16</sub></span></td><td>(3,4)</td><td>4</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>17</sub></span></td><td>(4,4)</td><td>5</td><td>目的状态，解</td></tr></tbody></table></div>
+<p><span class="m"><i>S</i><sub>6</sub></span> 和 <span class="m"><i>S</i><sub>12</sub></span> 都在第 5 层，停下来的原因不同。<span class="m"><i>S</i><sub>6</sub></span> 是禁区，不能进入。<span class="m"><i>S</i><sub>12</sub></span> 所在的 (3,1) 可以走，但已经用完 5 步。到达界限时应先判断是否到达目标，再决定是否停止扩展，否则连第 5 步刚好到达的 <span class="m"><i>S</i><sub>17</sub></span> 也会漏掉。</p>
+<p>退回 <span class="m"><i>S</i><sub>10</sub></span> 试过 <span class="m"><i>S</i><sub>13</sub></span> 后，这一支走完。再退到 <span class="m"><i>S</i><sub>8</sub></span>，改走右边的 <span class="m"><i>S</i><sub>14</sub></span>，得到第一条解。</p>
+<div class="mathscroll"><div class="eq"><i>S</i><sub>0</sub>→ <i>S</i><sub>8</sub>→ <i>S</i><sub>14</sub>→ <i>S</i><sub>15</sub>→ <i>S</i><sub>16</sub>→ <i>S</i><sub>17</sub></div></div>
+<p>这条路先进入第 3 列，再横移到第 4 列，共 5 步。图中另一条路从 <span class="m"><i>S</i><sub>18</sub></span> 直接进入第 4 列，沿红字 <span class="m"><i>S</i><sub>19</sub>,<i>S</i><sub>20</sub>,<i>S</i><sub>21</sub></span> 直下，只用 4 步。走到第 4 行至少要进入四行，所以 4 步最短。</p>
+<p>深度优先找到的第一条路未必最短。若分支无限长，搜索还可能一直走下去。设深度界限能让这一轮停下来，却可能漏掉更深的解。逐轮把界限从 0 加到 1、2、3 等，每轮从根重新搜，叫<strong>迭代加深</strong>。每个结点的分支有限时，这样能找到步数最少的解。</p>
+<p>同一格若先在深度 5 到达，后来又在深度 4 到达，后一次还能多走一步。限深搜索若用表去重，就要保留这次更浅的到达记录，允许继续扩展。</p>
 </section>
-<section aria-labelledby="h34">
-<div class="sec-head" id="s34">
-<div class="sec-meta"><span class="sec-no">3.4</span><span class="sec-rule"></span></div>
-<h2 id="h34">鲁宾逊归结原理</h2>
+<section aria-labelledby="h54">
+<div class="sec-head" id="s54">
+<div class="sec-meta"><span class="sec-no">5.4</span><span class="sec-rule"></span></div>
+<h2 id="h54">启发式搜索</h2>
 </div>
-<h3 class="sub-h" id="s34-1"><span class="no">3.4.1</span>基本思想</h3>
-<p><strong>归结</strong>从两个子句中各消去一对互补文字中的一个，再把剩余文字用“或”连接。</p>
-<p>这就是<strong>鲁宾逊归结原理（消解原理）</strong> 的基本思路。先检查子句集中有没有空子句。如果没有，就尝试从已有子句推出新子句。一旦出现空子句，就证明原来的要求无法同时满足。</p>
-<h3 class="sub-h" id="s34-2"><span class="no">3.4.2</span>命题逻辑中的归结原理</h3>
-<p>现在把两条规则连起来。已知 <span class="m"><i>P</i></span> 能推出 <span class="m"><i>Q</i></span>，<span class="m"><i>Q</i></span> 能推出 <span class="m"><i>R</i></span>，还知道 <span class="m"><i>P</i></span> 成立。把它们写成图中的三个子句。</p>
-<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub>=¬ <i>P</i>∨ <i>Q</i>,&emsp;&emsp; <i>C</i><sub>2</sub>=¬ <i>Q</i>∨ <i>R</i>,&emsp;&emsp; <i>C</i><sub>3</sub>=<i>P</i></div></div>
-<figure class="lab" id="lab-04"><div class="lab-head"><span class="lab-no">实验 04</span><h3>消去互补文字</h3></div><div class="lab-body sim" data-sim="resolve"></div><figcaption>每个红色分支对应一对亲本。先消 Q，再消 P。</figcaption></figure>
-<p>沿红线从上往下算。图中 <span class="m"><i>P</i></span> 和 <span class="m"><i>Q</i></span> 左侧贴着字母的短横表示否定。</p>
-<ol><li><span class="m"><i>C</i><sub>1</sub></span> 和 <span class="m"><i>C</i><sub>2</sub></span> 中有 <span class="m"><i>Q</i></span> 和 <span class="m">¬ <i>Q</i></span>。划掉这两个文字，把剩下的 <span class="m">¬ <i>P</i></span> 和 <span class="m"><i>R</i></span> 用「或」连起来，得到 <span class="m"><i>C</i><sub>12</sub>=¬ <i>P</i>∨ <i>R</i></span>。</li><li><span class="m"><i>C</i><sub>12</sub></span> 和 <span class="m"><i>C</i><sub>3</sub></span> 中有 <span class="m">¬ <i>P</i></span> 和 <span class="m"><i>P</i></span>。划掉这一对，<span class="m"><i>C</i><sub>3</sub></span> 没有剩余文字，<span class="m"><i>C</i><sub>12</sub></span> 还剩 <span class="m"><i>R</i></span>，所以 <span class="m"><i>C</i><sub>123</sub>=<i>R</i></span>。</li></ol>
-<p>为什么第一步可以消去 <span class="m"><i>Q</i></span>？若 <span class="m"><i>Q</i></span> 为真，<span class="m"><i>C</i><sub>2</sub></span> 要成立就必须有 <span class="m"><i>R</i></span>。若 <span class="m"><i>Q</i></span> 为假，<span class="m"><i>C</i><sub>1</sub></span> 要成立就必须有 <span class="m">¬ <i>P</i></span>。无论哪种情况，<span class="m">¬ <i>P</i>∨ <i>R</i></span> 都成立。</p>
-<p><strong>定义 3.1（归结）</strong> 同一个原子公式一正一负，称为一对互补文字。从两个亲本子句中各消去这对文字中的一个，把剩余文字用「或」连接，得到的子句叫归结式。用 <span class="m"><i>A</i>,<i>B</i></span> 表示剩余部分，<span class="m"><i>L</i></span> 表示要消去的文字，就有</p>
-<div class="mathscroll"><div class="eq"><i>A</i>∨ <i>L</i>,&emsp;&emsp; ¬ <i>L</i>∨ <i>B</i>&emsp;⟹&emsp; <i>A</i>∨ <i>B</i></div></div>
-<p>一次只消去一对。图中第一步的两个亲本各有两个文字，归结式也有两个文字。只有两边都没剩下文字时才得到 <span class="m"><span class="up">NIL</span></span>。</p>
-<p><strong>定理 3.2</strong> 归结式是两个亲本子句的逻辑结论。凡能让两个亲本同时为真的解释，也一定能让归结式为真。</p>
-<p>得到新子句后，是否保留亲本会影响后续推理。设原子句集为 <span class="m"><i>S</i></span>，处理后为 <span class="m"><i>S</i><sub>1</sub></span>。</p>
-<ul><li><strong>推论 1</strong> 用归结式替换两个亲本，若 <span class="m"><i>S</i><sub>1</sub></span> 不可满足，则 <span class="m"><i>S</i></span> 也不可满足。删除亲本可能丢掉约束，反过来未必成立。</li><li><strong>推论 2</strong> 保留亲本，把归结式加入 <span class="m"><i>S</i></span>，则 <span class="m"><i>S</i><sub>1</sub></span> 与 <span class="m"><i>S</i></span> 同时可满足或同时不可满足。后面做证明时，新子句都追加到原集合里。</li></ul>
-<h3 class="sub-h" id="s34-3"><span class="no">3.4.3</span>谓词逻辑中的归结原理</h3>
-<p>现在一边写着 <span class="m"><i>P</i>(<i>x</i>)</span>，另一边写着 <span class="m">¬ <i>P</i>(<i>a</i>)</span>。它们的正负号相反，但还要确认说的是同一个对象。设 <span class="m"><i>x</i>,<i>y</i></span> 是变量，<span class="m"><i>a</i>,<i>b</i></span> 是常量，来看两个子句。</p>
-<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub>=<i>P</i>(<i>x</i>)∨ <i>Q</i>(<i>x</i>),&emsp;&emsp; <i>C</i><sub>2</sub>=¬ <i>P</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</div></div>
-<p>先暂时放下否定号，比较 <span class="m"><i>P</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>a</i>)</span>。谓词相同，唯一不同的位置是 <span class="m"><i>x</i></span> 和 <span class="m"><i>a</i></span>。用 <span class="m"><i>a</i></span> 替换 <span class="m"><i>x</i></span>，两个原子公式就完全一样了。</p>
-<p>用项替换变量叫<strong>置换</strong>，记作 <span class="m"><i>σ</i>={<i>a</i>/<i>x</i>}</span>，斜线右边是要换掉的变量，左边是换进去的项。使两个表达式变得相同的过程叫<strong>合一</strong>，能做到这一点的置换叫合一置换。</p>
-<p><span class="m">{<i>a</i>/<i>x</i>,<i>b</i>/<i>y</i>}</span> 也能让 <span class="m"><i>P</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>a</i>)</span> 相同，但匹配这两个原子公式根本用不到 <span class="m"><i>y</i></span>。只取 <span class="m">{<i>a</i>/<i>x</i>}</span> 就够了，后续还可以让 <span class="m"><i>y</i></span> 取任意值。其他合一置换都能在它的基础上继续置换得到，这样的置换叫<strong>最一般合一（MGU）</strong>。</p>
-<p>把 <span class="m"><i>σ</i></span> 作用到两个<strong>完整子句</strong>，结果分别记作 <span class="m"><i>C</i><sub>1</sub><i>σ</i></span> 和 <span class="m"><i>C</i><sub>2</sub><i>σ</i></span>。</p>
-<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub><i>σ</i>=<i>P</i>(<i>a</i>)∨ <i>Q</i>(<i>a</i>),&emsp;&emsp; <i>C</i><sub>2</sub><i>σ</i>=¬ <i>P</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</div></div>
-<p><span class="m"><i>Q</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>x</i>)</span> 用的是同一个 <span class="m"><i>x</i></span>，所以也变成了 <span class="m"><i>Q</i>(<i>a</i>)</span>。消去 <span class="m"><i>P</i>(<i>a</i>)</span> 和 <span class="m">¬ <i>P</i>(<i>a</i>)</span> 后得到 <span class="m"><i>Q</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</span>。</p>
-<p><strong>定义 3.2（二元归结式）</strong> 先把两个子句的变量分开命名。若 <span class="m"><i>C</i><sub>1</sub>=<i>A</i>∨ <i>L</i><sub>1</sub></span>，<span class="m"><i>C</i><sub>2</sub>=<i>B</i>∨ <i>L</i><sub>2</sub></span>，且 <span class="m"><i>L</i><sub>1</sub></span> 和 <span class="m">¬ <i>L</i><sub>2</sub></span> 的最一般合一为 <span class="m"><i>σ</i></span>，则二元归结式为</p>
-<div class="mathscroll"><div class="eq"><i>C</i><sub>12</sub>=<i>A</i><i>σ</i>∨ <i>B</i><i>σ</i></div></div>
-<p>这里的 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 代表各自剩下的部分。若两个原子公式的谓词不同，或同一位置出现两个不同的常量符号，就无法通过替换变量使它们相同，需要另选文字。</p>
-<p>例 4　求下面两个子句的二元归结式。这次两个子句里都写了 <span class="m"><i>x</i></span>。</p>
-<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub>=<i>P</i>(<i>x</i>)∨ <i>Q</i>(<i>a</i>),&emsp;&emsp; <i>C</i><sub>2</sub>=¬ <i>P</i>(<i>b</i>)∨ <i>R</i>(<i>x</i>)</div></div>
-<ol><li>先改名。两条子句各自省略了全称量词，第二条的 <span class="m"><i>x</i></span> 可以独立取值。把它改成 <span class="m"><i>y</i></span>，得到 <span class="m"><i>C</i><sub>2</sub>=¬ <i>P</i>(<i>b</i>)∨ <i>R</i>(<i>y</i>)</span>。</li><li>找一正一负的 <span class="m"><i>P</i></span>，比较 <span class="m"><i>P</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>b</i>)</span>，得到 <span class="m"><i>σ</i>={<i>b</i>/<i>x</i>}</span>。</li><li>整句替换后，<span class="m"><i>C</i><sub>1</sub><i>σ</i>=<i>P</i>(<i>b</i>)∨ <i>Q</i>(<i>a</i>)</span>，<span class="m"><i>C</i><sub>2</sub><i>σ</i>=¬ <i>P</i>(<i>b</i>)∨ <i>R</i>(<i>y</i>)</span>。</li><li>消去 <span class="m"><i>P</i>(<i>b</i>)</span> 和 <span class="m">¬ <i>P</i>(<i>b</i>)</span>，把两边剩下的文字连起来。</li></ol>
-<div class="mathscroll"><div class="eq"><i>C</i><sub>12</sub>=<i>Q</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</div></div>
-<p>如果跳过改名，把第二条里的 <span class="m"><i>x</i></span> 也换成 <span class="m"><i>b</i></span>，结果就只剩 <span class="m"><i>Q</i>(<i>a</i>)∨ <i>R</i>(<i>b</i>)</span> 这个特例。原本能对任意 <span class="m"><i>y</i></span> 成立的结论被限制住了。</p>
-<figure class="lab" id="lab-05"><div class="lab-head"><span class="lab-no">实验 05</span><h3>两个 x 一定指同一个对象吗？</h3></div><div class="lab-body sim" data-sim="subst"></div><figcaption>比较保留变量独立性和误把同名变量绑定在一起的结果。</figcaption></figure>
-</section>
-<section aria-labelledby="h35">
-<div class="sec-head" id="s35">
-<div class="sec-meta"><span class="sec-no">3.5</span><span class="sec-rule"></span></div>
-<h2 id="h35">归结反演</h2>
-</div>
-<h3 class="sub-h" id="s35-1"><span class="no">3.5.1</span>归结演绎推理的思路</h3>
-<p><strong>归结反演</strong>把待证结论的否定加入前提。若能归结出空子句，说明前提与该否定不能同时成立。</p>
-<p>把全部前提的合取记作 <span class="m"><i>F</i>=<i>P</i><sub>1</sub>∧⋯∧ <i>P</i><sub><i>n</i></sub></span>，目标记作 <span class="m"><i>Q</i></span>。第 2 章的反证法给出了<strong>归结反演</strong>的依据。符号 <span class="m">⊨</span> 表示逻辑蕴涵。</p>
-<div class="mathscroll"><div class="eq"><i>F</i>⊨ <i>Q</i>&emsp;⟺&emsp; <i>F</i>∧¬ <i>Q</i><span class="rm"> 不可满足</span></div></div>
-<p>由定理 3.1，可以把右边的公式化成子句集 <span class="m"><i>S</i></span>，再检查能否推出空子句。含变量的子句可以代入很多不同对象，为什么证明矛盾只需要有限步？</p>
-<p>假设子句里有常量 <span class="m"><i>a</i></span> 和一元函数 <span class="m"><i>f</i></span>，不断把已有的项代入 <span class="m"><i>f</i></span>，就能得到 <span class="m"><i>a</i>,<i>f</i>(<i>a</i>),<i>f</i>(<i>f</i>(<i>a</i>)),…</span>。从全部常量出发，用全部函数符号这样构造出的无变量项组成<strong>海伯伦域</strong>。若原来没有常量，就先引入一个新常量。</p>
-<p>把子句里的变量都换成域中的项，同一变量各处取值一致，就得到<strong>基例子句</strong>。例如 <span class="m"><i>P</i>(<i>x</i>)∨ <i>Q</i>(<i>x</i>)</span> 的一个基例是 <span class="m"><i>P</i>(<i>f</i>(<i>a</i>))∨ <i>Q</i>(<i>f</i>(<i>a</i>))</span>。</p>
-<p><strong>海伯伦定理</strong> 子句集不可满足，当且仅当它的全部基例中有有限个已经无法同时成立。</p>
-<figure class="lab" id="lab-06"><div class="lab-head"><span class="lab-no">实验 06</span><h3>给全称变量代入具体的项</h3></div><div class="lab-body sim" data-sim="ground"></div><figcaption>以 P(x) 和 ¬P(f(a)) 为例，寻找一对相互矛盾的基例。</figcaption></figure>
-<p>一阶逻辑中，采用完备的归结演绎（必要时合并同一子句内可合一的同号文字），子句集不可满足当且仅当存在推出空子句的有限证明。合一可以按需要确定变量的取值。搜索可能一直进行下去，暂时没找到空子句，还不能判定子句集可满足。</p>
-<h3 class="sub-h" id="s35-2"><span class="no">3.5.2</span>用归结反演证明定理的步骤</h3>
-<p>例 5　公司面试了 <span class="m"><i>A</i>,<i>B</i>,<i>C</i></span> 三人，至少录取一人。如果录取 <span class="m"><i>A</i></span> 且不录取 <span class="m"><i>B</i></span>，就一定录取 <span class="m"><i>C</i></span>。如果录取 <span class="m"><i>B</i></span>，也一定录取 <span class="m"><i>C</i></span>。证明公司一定录取 <span class="m"><i>C</i></span>。</p>
-<p>先分两种情况想。录取 <span class="m"><i>B</i></span> 就得录取 <span class="m"><i>C</i></span>。不录取 <span class="m"><i>B</i></span> 时，至少要录取 <span class="m"><i>A</i></span> 或 <span class="m"><i>C</i></span>，其中录取 <span class="m"><i>A</i></span> 又会要求录取 <span class="m"><i>C</i></span>。下面用归结把这两种情况合在一起处理。</p>
-<p>第一步，用 <span class="m"><i>P</i>(<i>x</i>)</span> 表示录取 <span class="m"><i>x</i></span>，按题意写出前提。</p>
-<div class="mathscroll"><div class="eq">(1)&emsp; <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
-<div class="mathscroll"><div class="eq">(2)&emsp; (<i>P</i>(<i>A</i>)∧¬ <i>P</i>(<i>B</i>))→ <i>P</i>(<i>C</i>)</div></div>
-<div class="mathscroll"><div class="eq">(3)&emsp; <i>P</i>(<i>B</i>)→ <i>P</i>(<i>C</i>)</div></div>
-<p>第二步，保留全部前提，只把待证的 <span class="m"><i>P</i>(<i>C</i>)</span> 取反。</p>
-<div class="mathscroll"><div class="eq">(4)&emsp; ¬ <i>P</i>(<i>C</i>)</div></div>
-<p>第三步，把四条公式化为子句。（2）的前件有两个条件，消去箭头时要把整个括号取反。<span class="m">¬(<i>P</i>(<i>A</i>)∧¬ <i>P</i>(<i>B</i>))</span> 展开后是 <span class="m">¬ <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)</span>，所以 <span class="m"><i>P</i>(<i>B</i>)</span> 前面是正号。</p>
-<div class="mathscroll"><div class="eq">(1)&emsp; <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
-<div class="mathscroll"><div class="eq">(2)&emsp; ¬ <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
-<div class="mathscroll"><div class="eq">(3)&emsp; ¬ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
-<div class="mathscroll"><div class="eq">(4)&emsp; ¬ <i>P</i>(<i>C</i>)</div></div>
-<p>第四步，每得到一条归结式就给它编号，加入子句集，直到出现空子句。</p>
-<figure class="lab" id="lab-07"><div class="lab-head"><span class="lab-no">实验 07</span><h3>反设不录取 C，会发生什么？</h3></div><div class="lab-body sim" data-sim="hire"></div><figcaption>依次消去 A、B、C。相同的文字只保留一份。</figcaption></figure>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>亲本</th><th>消去哪一对</th><th>合并重复文字后的结果</th></tr></thead><tbody><tr><td class="strong">（1）与（2）</td><td><span class="m"><i>P</i>(<i>A</i>)</span> 与 <span class="m">¬ <i>P</i>(<i>A</i>)</span></td><td>（5）<span class="m"><i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</span></td></tr><tr><td class="strong">（5）与（3）</td><td><span class="m"><i>P</i>(<i>B</i>)</span> 与 <span class="m">¬ <i>P</i>(<i>B</i>)</span></td><td>（6）<span class="m"><i>P</i>(<i>C</i>)</span></td></tr><tr><td class="strong">（6）与（4）</td><td><span class="m"><i>P</i>(<i>C</i>)</span> 与 <span class="m">¬ <i>P</i>(<i>C</i>)</span></td><td>（7）<span class="m"><span class="up">NIL</span></span></td></tr></tbody></table></div>
-<p>第一行划掉与 <span class="m"><i>A</i></span> 有关的文字后，两边各剩一份 <span class="m"><i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</span>。同一句话用「或」重复两遍，真假不变，所以只写一份。第二行同理，两份 <span class="m"><i>P</i>(<i>C</i>)</span> 合成一份。最后一行两边都没有剩余文字，说明「不录取 <span class="m"><i>C</i></span>」与前提矛盾，公司一定录取 <span class="m"><i>C</i></span>。</p>
-</section>
-<section aria-labelledby="h36">
-<div class="sec-head" id="s36">
-<div class="sec-meta"><span class="sec-no">3.6</span><span class="sec-rule"></span></div>
-<h2 id="h36">归结求解</h2>
-</div>
-<p>例 6　王先生是小李的老师，小李与小张是同班同学。已知同班同学中，一人的老师也是另一人的老师。小张的老师是谁？</p>
-<p>用 <span class="m"><i>T</i>(<i>x</i>,<i>y</i>)</span> 表示 <span class="m"><i>x</i></span> 是 <span class="m"><i>y</i></span> 的老师，用 <span class="m"><i>C</i>(<i>x</i>,<i>y</i>)</span> 表示两人是同班同学。</p>
-<p>先把两条事实写出来。老师放在 <span class="m"><i>T</i></span> 的第一个位置，学生放在第二个位置。</p>
-<div class="mathscroll"><div class="eq">(1)&emsp; <i>T</i>(<span class="up">Wang</span>,<span class="up">Li</span>)</div></div>
-<div class="mathscroll"><div class="eq">(2)&emsp; <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)</div></div>
-<p>同班规则里有三个人。<span class="m"><i>x</i>,<i>y</i></span> 是同学，<span class="m"><i>z</i></span> 是 <span class="m"><i>x</i></span> 的老师，要推出 <span class="m"><i>z</i></span> 也是 <span class="m"><i>y</i></span> 的老师。</p>
-<div class="mathscroll"><div class="eq">(∀ <i>x</i>)(∀ <i>y</i>)(∀ <i>z</i>)<span class="big">(</span>(<i>C</i>(<i>x</i>,<i>y</i>)∧ <i>T</i>(<i>z</i>,<i>x</i>))→ <i>T</i>(<i>z</i>,<i>y</i>)<span class="big">)</span></div></div>
-<p>消去箭头，两个条件分别取反，结论保留正号，得到子句（3）。</p>
-<div class="mathscroll"><div class="eq">(3)&emsp; ¬ <i>C</i>(<i>x</i>,<i>y</i>)∨¬ <i>T</i>(<i>z</i>,<i>x</i>)∨ <i>T</i>(<i>z</i>,<i>y</i>)</div></div>
-<p>要问「谁是小张的老师」，就把未知的名字放在 <span class="m"><i>T</i></span> 的第一个位置，写成 <span class="m"><i>T</i>(<i>u</i>,<span class="up">Zhang</span>)</span>。如果只加入 <span class="m">¬ <i>T</i>(<i>u</i>,<span class="up">Zhang</span>)</span>，最后消去这对文字时，老师的名字也跟着消失了。</p>
-<p>把同一个 <span class="m"><i>u</i></span> 再写进一个新的答案文字 <span class="m"><span class="up">ANSWER</span>(<i>u</i>)</span>，就能保留名字。子句（4）省略了全称量词 <span class="m">∀ <i>u</i></span>。</p>
-<div class="mathscroll"><div class="eq">(4)&emsp; ¬ <i>T</i>(<i>u</i>, <span class="up">Zhang</span>)∨ <span class="up">ANSWER</span>(<i>u</i>)</div></div>
-<figure class="lab" id="lab-08"><div class="lab-head"><span class="lab-no">实验 08</span><h3>让答案文字带出老师的名字</h3></div><div class="lab-body sim" data-sim="teacher"></div><figcaption>红线连接本步亲本。置换必须应用到完整子句。</figcaption></figure>
-<p>沿图中的红线算三次。每次先按参数位置确定置换，再把置换应用到两个完整子句。</p>
-<p>第一步，将（1）的 <span class="m"><i>T</i>(<span class="up">Wang</span>,<span class="up">Li</span>)</span> 与（3）中的 <span class="m">¬ <i>T</i>(<i>z</i>,<i>x</i>)</span> 配对。第一个位置要求 <span class="m"><i>z</i></span> 取 <span class="m"><span class="up">Wang</span></span>，第二个位置要求 <span class="m"><i>x</i></span> 取 <span class="m"><span class="up">Li</span></span>，所以 <span class="m"><i>σ</i><sub>1</sub>={<span class="up">Wang</span>/<i>z</i>,<span class="up">Li</span>/<i>x</i>}</span>。代入（3）得到</p>
-<div class="mathscroll"><div class="eq">¬ <i>C</i>(<span class="up">Li</span>,<i>y</i>)∨¬ <i>T</i>(<span class="up">Wang</span>,<span class="up">Li</span>)∨ <i>T</i>(<span class="up">Wang</span>,<i>y</i>)</div></div>
-<p>与（1）消去一对 <span class="m"><i>T</i></span> 后，还不知道另一位同学是谁，先保留 <span class="m"><i>y</i></span>。</p>
-<div class="mathscroll"><div class="eq">(5)&emsp; ¬ <i>C</i>(<span class="up">Li</span>,<i>y</i>)∨ <i>T</i>(<span class="up">Wang</span>,<i>y</i>)</div></div>
-<p>第二步，将（5）的 <span class="m"><i>T</i>(<span class="up">Wang</span>,<i>y</i>)</span> 与（4）的 <span class="m">¬ <i>T</i>(<i>u</i>,<span class="up">Zhang</span>)</span> 配对。老师的位置给出 <span class="m"><i>u</i>=<span class="up">Wang</span></span>，学生的位置给出 <span class="m"><i>y</i>=<span class="up">Zhang</span></span>。应用 <span class="m"><i>σ</i><sub>2</sub>={<span class="up">Wang</span>/<i>u</i>,<span class="up">Zhang</span>/<i>y</i>}</span> 后，两条子句分别变成</p>
-<div class="mathscroll"><div class="eq">¬ <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)∨ <i>T</i>(<span class="up">Wang</span>,<span class="up">Zhang</span>)</div></div>
-<div class="mathscroll"><div class="eq">¬ <i>T</i>(<span class="up">Wang</span>,<span class="up">Zhang</span>)∨ <span class="up">ANSWER</span>(<span class="up">Wang</span>)</div></div>
-<p>消去一对 <span class="m"><i>T</i></span> 后，王先生的名字留在了答案文字里。</p>
-<div class="mathscroll"><div class="eq">(6)&emsp; ¬ <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)∨ <span class="up">ANSWER</span>(<span class="up">Wang</span>)</div></div>
-<p>第三步，（6）还带着一个条件，需要确认小李和小张确实同班。（2）正好给出 <span class="m"><i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)</span>，与（6）中的 <span class="m">¬ <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)</span> 直接互补。消去后只剩图中的绿色方框。</p>
-<div class="mathscroll"><div class="eq">(7)&emsp; <span class="up">ANSWER</span>(<span class="up">Wang</span>)</div></div>
-<p>因此王先生是小张的老师。题目没有限定每人只有一位老师，这次归结找到了一个能由前提证实的答案。</p>
+<h3 class="sub-h" id="s54-1"><span class="no">5.4.1</span>启发信息与对称性</h3>
+<p>例 5 一字棋从空棋盘开始，双方轮流在空格放一枚×或○，先在一行、一列或一条对角线上连成三子的一方获胜。×先手，有 9 个空格可选。</p>
+<figure class="lab" id="lab-09"><div class="lab-head"><span class="lab-no">实验 09</span><h3>哪几条赢线经过这一格？</h3></div><div class="lab-body sim" data-sim="lines"></div><figcaption>选择任意格子。条数衡量潜在连线机会。</figcaption></figure>
+<p>角格经过 3 条赢线，边中格经过 2 条，中心格经过 4 条。按赢线数排序时先试中心。</p>
+<p><strong>启发信息</strong>是帮助选择搜索分支的问题特征。赢线数表示连线机会，不能直接换算成获胜概率。</p>
+<figure class="lab" id="lab-10"><div class="lab-head"><span class="lab-no">实验 10</span><h3>对称开局怎样合并？</h3></div><div class="lab-body sim" data-sim="sym"></div><figcaption>先选 × 的位置，再看 ○ 的不同应对。绿色表示优先展开，虚线保留其余分支。</figcaption></figure>
+<p>把棋盘旋转或翻转，四个角能互相重合，四个边的中点也能互相重合。所以第一层只画角、边、中心三种代表。再按分数优先展开中心，红箭头往下分为两支，分别表示○下在角上或边上。对称走法只画一次不会丢掉新情况。若仅凭分低就舍弃虚线分支，则可能漏掉好走法。</p>
+<p>棋盘每格有空、×、○三种取值，九格任意填有 <span class="m">3<sup>9</sup></span> 种。若一直下满，落子次序有 <span class="m">9×8×⋯×1=9!</span> 种。前者包含双方棋子数相差过大的局面，后者把胜负已分后继续落子的次序也算进去了，两者都只能作上界。</p>
+<h3 class="sub-h" id="s54-2"><span class="no">5.4.2</span>启发函数与估价函数</h3>
+<p>启发信息可以指导状态表示、操作生成和扩展顺序。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>类别</th><th>解决的问题</th><th>一字棋中的用法</th></tr></thead><tbody><tr><td class="strong">陈述性</td><td>怎样简洁地描述状态</td><td>把对称的开局归为同一类</td></tr><tr><td class="strong">过程性</td><td>怎样构造操作算子</td><td>沿已有两子的直线找出可以补齐第三子的空位</td></tr><tr><td class="strong">控制性</td><td>怎样安排尝试顺序</td><td>开局先试参与连线最多的中心格</td></tr></tbody></table></div>
+<p>例 6 八数码每移一次算一步。怎样看一眼棋盘，就估计还要走几步？</p>
+<pre class="bitcode">初始棋局      目标棋局
+2 1 3         1 2 3
+7 6 4         8 □ 4
+□ 8 5         7 6 5</pre>
+<p>逐格对照，2、1、7、6、8 这五个数码还没到位。每一步只移动一个数码，所以至少需要 5 步。再看 8，它在第 3 行第 2 列，目标是第 2 行第 1 列。即使不管其他数码，8 也要向上、向左各走一格，至少要走 2 步。</p>
+<p>一个数码到目标位置的行差绝对值加列差绝对值，叫<strong>曼哈顿距离</strong>。其余四个错位数码各差 1 格，把所有数码的距离相加，至少要走 <span class="m">1+1+1+1+2=6</span> 步。</p>
+<p>把从结点 <span class="m"><i>n</i></span> 到目标的剩余代价估计记作 <span class="m"><i>h</i>(<i>n</i>)</span>，叫<strong>启发函数</strong>。同一盘棋按不同规则打分，结果会不同。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>估计方法</th><th>初始棋局上的计算</th><th><span class="m"><i>h</i>(<i>S</i><sub>0</sub>)</span></th></tr></thead><tbody><tr><td class="strong">① 只数错位的数码</td><td>2、1、7、6、8</td><td>5</td></tr><tr><td class="strong">② 累加各数码的曼哈顿距离</td><td><span class="m">1+1+1+1+2</span></td><td>6</td></tr><tr><td class="strong">③ 每对逆转数码计 3 分</td><td>本例标出 2 和 1 这一对，<span class="m">3×1</span></td><td>3</td></tr><tr><td class="strong">④ 把①和③相加</td><td><span class="m">5+3</span></td><td>8</td></tr><tr><td class="strong">⑤ 数所有不相同的位置</td><td>5 个错位数码再加空格</td><td>6</td></tr></tbody></table></div>
+<p>③只给出了这一对的标注，没有给出一般判定规则，不能直接套用例 1 的逆序对数。②和⑤碰巧同为 6，只有②的这套距离算法能从每步最多缩短 1 格推出下界。</p>
+<p><strong>估价函数</strong> <span class="m"><i>f</i>(<i>n</i>)</span> 估计经结点 <span class="m"><i>n</i></span> 到达目标的总代价。<span class="m"><i>g</i>(<i>n</i>)</span> 是已付代价，<span class="m"><i>h</i>(<i>n</i>)</span> 是剩余代价的估计值。</p>
+<div class="mathscroll"><div class="eq"><i>f</i>(<i>n</i>)=<i>g</i>(<i>n</i>)+<i>h</i>(<i>n</i>)</div></div>
+<p>每步代价为 1 时，<span class="m"><i>g</i>(<i>n</i>)</span> 就是结点深度。路段长短不同时，<span class="m"><i>g</i>(<i>n</i>)</span> 要累加实际里程。把 <span class="m"><i>h</i></span> 的权重调大，搜索会更偏向看起来接近目标的结点，可能少试一些分支，也可能错过代价最低的解。</p>
+<h3 class="sub-h" id="s54-3"><span class="no">5.4.3</span>A 搜索与 OPEN 排序</h3>
+<p><strong>最好优先搜索</strong>每次选择估价最好的候选。A 搜索从整张 OPEN 表取出 <span class="m"><i>f</i></span> 最小的结点。</p>
+<figure class="lab" id="lab-11"><div class="lab-head"><span class="lab-no">实验 11</span><h3>A 搜索何时停止？</h3></div><div class="lab-body sim" data-sim="flow"></div><figcaption>切换情景，观察结点取出后才执行的目标判断。</figcaption></figure>
+<ol><li>起点的 <span class="m"><i>g</i>=0</span>，算出 <span class="m"><i>f</i></span> 后放入 OPEN。若 OPEN 为空，搜索失败。</li><li>取出 <span class="m"><i>f</i></span> 最小的结点，移入 CLOSED。图中的目标判断在取出之后。若它就是目标，沿父指针还原路径。</li><li>否则扩展它。对每个后继，把父结点的 <span class="m"><i>g</i></span> 加上这一步的代价，得到新的 <span class="m"><i>g</i></span>。记下父指针，算出 <span class="m"><i>h</i></span> 和 <span class="m"><i>f</i></span>，加入 OPEN。</li><li>按 <span class="m"><i>f</i></span> 从小到大重排 OPEN，再从表头取。若没有新后继，直接取原来排在后面的候选。</li></ol>
+<p>在图中搜到重复状态时，还要比较新旧路径的 <span class="m"><i>g</i></span>。新路没有更便宜就跳过。若新路更便宜，改写父指针和代价，重新排队。即使它已在 CLOSED，也可移回 OPEN，让后面的结点用上这条更便宜的路。</p>
+<p>例 7 把 <code>2 8 3 / 1 6 4 / 7 □ 5</code> 移成 <code>1 2 3 / 8 □ 4 / 7 6 5</code>，最少要移几次？斜线分隔棋盘的三行，方向仍按空格移动来记。</p>
+<p>本例按图采用例 6 的方法⑤，连空格一起数错位。根结点记作 <span class="m"><i>S</i></span>。起点的 2、8、1、6 和空格共 5 处不符，故 <span class="m"><i>f</i>(<i>S</i>)=0+5=5</span>。</p>
+<figure class="lab" id="lab-12"><div class="lab-head"><span class="lab-no">实验 12</span><h3>逐轮重排 OPEN</h3></div><div class="lab-body sim" data-sim="astar"></div><figcaption>先比较 f，再比较 h，最后按生成次序。棋盘下方列出 g + h = f。</figcaption></figure>
+<p>空格在最下排，第一步只有三个方向。向上移到 A，6 和空格同时归位，还差 2、8、1，所以 <span class="m"><i>f</i>(<i>A</i>)=1+3=4</span>。向右到 B 或向左到 C 都会把一个已归位的数码挪开，得 <span class="m">1+6=7</span>。于是先取 A。</p>
+<p>从 A 往下走会回到 S，已经多花 2 步，跳过。向上、向右、向左分别得到 D、E、F。图中每个结点旁的加法都按下表计算。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>结点</th><th>棋局</th><th><span class="m"><i>g</i></span></th><th><span class="m"><i>h</i></span></th><th><span class="m"><i>f</i></span></th></tr></thead><tbody><tr><td><span class="m"><i>S</i></span></td><td>2 8 3 / 1 6 4 / 7 □ 5</td><td>0</td><td>5</td><td>5</td></tr><tr><td><span class="m"><i>A</i></span></td><td>2 8 3 / 1 □ 4 / 7 6 5</td><td>1</td><td>3</td><td>4</td></tr><tr><td><span class="m"><i>B</i></span></td><td>2 8 3 / 1 6 4 / 7 5 □</td><td>1</td><td>6</td><td>7</td></tr><tr><td><span class="m"><i>C</i></span></td><td>2 8 3 / 1 6 4 / □ 7 5</td><td>1</td><td>6</td><td>7</td></tr><tr><td><span class="m"><i>D</i></span></td><td>2 □ 3 / 1 8 4 / 7 6 5</td><td>2</td><td>4</td><td>6</td></tr><tr><td><span class="m"><i>E</i></span></td><td>2 8 3 / 1 4 □ / 7 6 5</td><td>2</td><td>5</td><td>7</td></tr><tr><td><span class="m"><i>F</i></span></td><td>2 8 3 / □ 1 4 / 7 6 5</td><td>2</td><td>4</td><td>6</td></tr><tr><td><span class="m"><i>G</i></span></td><td>2 3 □ / 1 8 4 / 7 6 5</td><td>3</td><td>5</td><td>8</td></tr><tr><td><span class="m"><i>H</i></span></td><td>□ 2 3 / 1 8 4 / 7 6 5</td><td>3</td><td>3</td><td>6</td></tr><tr><td><span class="m"><i>I</i></span></td><td>1 2 3 / □ 8 4 / 7 6 5</td><td>4</td><td>2</td><td>6</td></tr><tr><td><span class="m"><i>J</i></span></td><td>1 2 3 / 7 8 4 / □ 6 5</td><td>5</td><td>3</td><td>8</td></tr><tr><td><span class="m"><i>K</i></span></td><td>1 2 3 / 8 □ 4 / 7 6 5</td><td>5</td><td>0</td><td>5</td></tr></tbody></table></div>
+<p>要复现图中的次序，本例先比 <span class="m"><i>f</i></span>，相同再取 <span class="m"><i>h</i></span> 较小者，两项都相同就取先生成的结点。下表括号内只写 <span class="m"><i>f</i></span>。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>步骤</th><th>取出</th><th>生成的新结点</th><th>处理后的 OPEN（按 <span class="m"><i>f</i></span> 排序）</th></tr></thead><tbody><tr><td>1</td><td><span class="m"><i>S</i>(5)</span></td><td><span class="m"><i>A</i>(4)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span></td><td><span class="m"><i>A</i>(4)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span></td></tr><tr><td>2</td><td><span class="m"><i>A</i>(4)</span></td><td><span class="m"><i>D</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>F</i>(6)</span></td><td><span class="m"><i>D</i>(6)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span></td></tr><tr><td>3</td><td><span class="m"><i>D</i>(6)</span></td><td><span class="m"><i>G</i>(8)</span>、<span class="m"><i>H</i>(6)</span></td><td><span class="m"><i>H</i>(6)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span>、<span class="m"><i>G</i>(8)</span></td></tr><tr><td>4</td><td><span class="m"><i>H</i>(6)</span></td><td><span class="m"><i>I</i>(6)</span></td><td><span class="m"><i>I</i>(6)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span>、<span class="m"><i>G</i>(8)</span></td></tr><tr><td>5</td><td><span class="m"><i>I</i>(6)</span></td><td><span class="m"><i>J</i>(8)</span>、<span class="m"><i>K</i>(5)</span></td><td><span class="m"><i>K</i>(5)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span>、<span class="m"><i>J</i>(8)</span>、<span class="m"><i>G</i>(8)</span></td></tr><tr><td>6</td><td><span class="m"><i>K</i>(5)</span></td><td>取出目标，停止</td><td>—</td></tr></tbody></table></div>
+<p>第 2 轮结束，D 和 F 都是 <span class="m"><i>f</i>=6,<i>h</i>=4</span>，D 先生成，排在前面。E 和 B、C 虽然都是 7，但 E 的 <span class="m"><i>h</i>=5</span>，比另两个的 6 小，也要排在它们前面。第 3 轮新来的 H 与 F 同为 6，H 的 <span class="m"><i>h</i>=3</span>，于是下一轮取 H。</p>
+<p>从 K 沿父指针退回去，再反过来读，得到 <span class="m"><i>S</i>→ <i>A</i>→ <i>D</i>→ <i>H</i>→ <i>I</i>→ <i>K</i></span>。空格依次移动↑、↑、←、↓、→，共 5 步。</p>
+<p><strong>有没有可能 4 步就完成？</strong> 起点的 2 要右移 1 格，8 要左移、下移共 2 格，1 要上移 1 格，6 要下移 1 格。单算这些数码就至少需要 <span class="m">1+2+1+1=5</span> 步。已经找到一条 5 步的路，所以最少就是 5 步。</p>
+<h3 class="sub-h" id="s54-4"><span class="no">5.4.4</span>A* 搜索的最优性</h3>
+<p>在例 7 的 I，空格右移一步就能到 K。若把空格也算进去，空格和 8 都没到位，估计还要 2 步，实际只需 1 步。这次 A 搜索找到了最短路，最短性靠上面的距离下界证明。换一道题，这个评分规则就未必可靠。</p>
+<p><strong>可采纳性。</strong> 把从 <span class="m"><i>n</i></span> 到目标真正需要的最小代价记作 <span class="m"><i>h</i><sup>*</sup>(<i>n</i>)</span>。若任何结点的估计都不高于实际最小代价，且目标处估计为 0，就称启发函数可采纳。对本章的非负估计，有</p>
+<div class="mathscroll"><div class="eq">0≤ <i>h</i>(<i>n</i>)≤ <i>h</i><sup>*</sup>(<i>n</i>)</div></div>
+<p>按这样的估计做 A 搜索，就是这里讨论的 <strong>A* 搜索</strong>。只数错位数码时，一步最多让一个数码归位。累加数码的曼哈顿距离时，一步最多让总距离减少 1。两种估计都可采纳。</p>
+<p>设有一条总代价为 5 的最优路径。只要这条路还没走完，且发现更便宜的路径时会更新并按需重新扩展，OPEN 中就会有这条路上一个待处理的结点。若到这里已花 2，余下最多估为 3，它的 <span class="m"><i>f</i></span> 就不会超过 5。另一条路即使先生成了代价为 6 的目标，它的 <span class="m"><i>h</i>=0</span>、<span class="m"><i>f</i>=6</span>，也排不到这个结点前面。</p>
+<p>这就是要等目标从 OPEN 中取出才停的原因。在有限状态图、边代价非负且只在代价严格降低时更新的条件下，按上述规则执行的 A* 有解就能找到最优解。能保证找到最优解的算法称为可采纳的算法。</p>
+<p>若始终取 <span class="m"><i>h</i>=0</span>，就只按已付代价 <span class="m"><i>g</i></span> 从小到大选，称为一致代价搜索。每步代价相同且为正、同分按入队顺序取时，才和宽度优先的次序一致。</p>
+<p><strong>单调性。</strong> 例 7 从 S 到 A 只走 1 步，估计却从 5 降到 3，导致全程估计也从 5 降到 4。若要求每走一步，剩余估计的下降量不超过这一步的代价，就能避免这种情况。</p>
+<p>设从 <span class="m"><i>n</i></span> 到直接后继 <span class="m"><i>m</i></span> 的代价为 <span class="m"><i>c</i>(<i>n</i>,<i>m</i>)</span>。若目标处的估计为 0，且每条边都满足下式，就称 <span class="m"><i>h</i></span> 单调，也叫一致。</p>
+<div class="mathscroll"><div class="eq"><i>h</i>(<i>n</i>)≤ <i>c</i>(<i>n</i>,<i>m</i>)+<i>h</i>(<i>m</i>)</div></div>
+<p>沿这条路有 <span class="m"><i>g</i>(<i>m</i>)=<i>g</i>(<i>n</i>)+<i>c</i>(<i>n</i>,<i>m</i>)</span>。把 <span class="m"><i>g</i>(<i>n</i>)</span> 加到不等式两边，便得到</p>
+<div class="mathscroll"><div class="eq"><i>f</i>(<i>n</i>)≤ <i>g</i>(<i>n</i>)+<i>c</i>(<i>n</i>,<i>m</i>)+<i>h</i>(<i>m</i>)=<i>f</i>(<i>m</i>)</div></div>
+<p>所以沿路径往下走，<span class="m"><i>f</i></span> 不会减小。若另有更便宜的路通向已取出的结点，那条路上就应有一个 <span class="m"><i>f</i></span> 更小的候选先被取出。于是使用一致启发函数时，结点首次从 OPEN 取出便已得到从起点到它的最小代价 <span class="m"><i>g</i><sup>*</sup>(<i>n</i>)</span>，无需重新打开 CLOSED 中的结点。刚生成时仍可能需要改写代价。</p>
+<p><strong>信息性。</strong> 例 6 只数错位数码得 5，累加曼哈顿距离得 6。每个错位数码至少差一格，所以对任意棋局，后者都不小于前者，又都不会高估。若两个可采纳的启发函数处处满足 <span class="m"><i>h</i><sub>1</sub>(<i>n</i>)≤ <i>h</i><sub>2</sub>(<i>n</i>)</span>，就说 <span class="m"><i>h</i><sub>2</sub></span> 至少和 <span class="m"><i>h</i><sub>1</sub></span> 一样有信息。较紧的下界通常能减少扩展，但同分时的选择和每次计算 <span class="m"><i>h</i></span> 的耗时也会影响总用时。</p>
 </section>
 
-<div class="quiz" data-answer="b" data-explain="若 P 成立，就会与 ¬Q 冲突。"><div class="quiz-q"><span class="tag">自测 1</span>已知 P → Q 和 ¬Q，能推出什么？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>P</button><button class="quiz-opt" data-k="b"><span class="k">B</span>¬P</button><button class="quiz-opt" data-k="c"><span class="k">C</span>Q</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="a" data-explain="每个 x 可以对应不同的见证。"><div class="quiz-q"><span class="tag">自测 2</span>∀x ∃y R(x,y) 中，怎样保留 y 对 x 的依赖？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>用新函数 f(x)</button><button class="quiz-opt" data-k="b"><span class="k">B</span>用同一个常量 a</button><button class="quiz-opt" data-k="c"><span class="k">C</span>直接删掉 y</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="c" data-explain="不存在前提全真而结论为假的解释。"><div class="quiz-q"><span class="tag">自测 3</span>加入结论的否定后推出 NIL，说明什么？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>前提必然全假</button><button class="quiz-opt" data-k="b"><span class="k">B</span>结论永假</button><button class="quiz-opt" data-k="c"><span class="k">C</span>原前提蕴涵结论</button></div><div class="quiz-ans" aria-live="polite"></div></div>
+<div class="quiz" data-answer="b" data-explain="先进先出让浅层结点先被扩展。"><div class="quiz-q"><span class="tag">自测 1</span>同一层按生成顺序处理，BFS 把新结点放在哪里？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>队头</button><button class="quiz-opt" data-k="b"><span class="k">B</span>队尾</button><button class="quiz-opt" data-k="c"><span class="k">C</span>按 h 插入</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="a" data-explain="第 5 步到达的 S17 就是解。"><div class="quiz-q"><span class="tag">自测 2</span>在深度界限处先做什么？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>检查目标</button><button class="quiz-opt" data-k="b"><span class="k">B</span>丢弃结点</button><button class="quiz-opt" data-k="c"><span class="k">C</span>扩展全部后继</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="c" data-explain="估计 2 高于真实最小代价 1。"><div class="quiz-q"><span class="tag">自测 3</span>例 7 的 I 到 K 只要一步，连空格数错位得到 2，违反了什么条件？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>代价非负</button><button class="quiz-opt" data-k="b"><span class="k">B</span>状态唯一</button><button class="quiz-opt" data-k="c"><span class="k">C</span>可采纳性</button></div><div class="quiz-ans" aria-live="polite"></div></div>
 
 
+      <div class="quiz" id="quiz-4" data-answer="b" data-explain="按 f = g + h 计算，三个估价依次为 6、5、7。乙的估价最小，先出队。">
+      <div class="quiz-q"><span class="tag">自测 4</span><span>OPEN 中有甲、乙、丙三个结点，(g, h) 分别为 (2, 4)、(4, 1)、(1, 6)。A 搜索先取谁？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 4 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>甲</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>乙</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>丙</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
+    <div class="quiz" id="quiz-5" data-answer="c" data-explain="宽度优先搜索按深度扩展。步数和总代价的排序可能不同，所以要比较沿途各边的代价之和。">
+      <div class="quiz-q"><span class="tag">自测 5</span><span>各步代价不同，宽度优先搜索先找到一条两步路径，另有一条三步路径。能确定什么？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 5 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>两步路径总代价更低。</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>两条路径总代价相同。</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>两步路径步数更少，总代价还要逐边相加。</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
   </main>
 </div>
 
@@ -1069,29 +1035,27 @@ table.data td .tf.na{color:var(--muted)}
 <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="本章目录" hidden>
   <div class="dt"><span>本章目录</span><button type="button">关闭</button></div>
   <div class="mtoc">
-            <a href="#s31" data-t="s31"><span>3.1</span>推理的基本概念</a>
-        <a href="#s31-1" data-t="s31-1"><span>3.1.1</span>推理的定义</a>
-        <a href="#s31-2" data-t="s31-2"><span>3.1.2</span>推理方式及其分类</a>
-        <a href="#s31-3" data-t="s31-3"><span>3.1.3</span>推理的方向</a>
-        <a href="#s31-4" data-t="s31-4"><span>3.1.4</span>冲突消解策略</a>
-        <a href="#s32" data-t="s32"><span>3.2</span>自然演绎推理</a>
-        <a href="#s33" data-t="s33"><span>3.3</span>谓词公式与子句集</a>
-        <a href="#s33-1" data-t="s33-1"><span>3.3.1</span>基本定义</a>
-        <a href="#s33-2" data-t="s33-2"><span>3.3.2</span>化子句集的九个步骤</a>
-        <a href="#s34" data-t="s34"><span>3.4</span>鲁宾逊归结原理</a>
-        <a href="#s34-1" data-t="s34-1"><span>3.4.1</span>基本思想</a>
-        <a href="#s34-2" data-t="s34-2"><span>3.4.2</span>命题逻辑中的归结原理</a>
-        <a href="#s34-3" data-t="s34-3"><span>3.4.3</span>谓词逻辑中的归结原理</a>
-        <a href="#s35" data-t="s35"><span>3.5</span>归结反演</a>
-        <a href="#s35-1" data-t="s35-1"><span>3.5.1</span>归结演绎推理的思路</a>
-        <a href="#s35-2" data-t="s35-2"><span>3.5.2</span>用归结反演证明定理的步骤</a>
-        <a href="#s36" data-t="s36"><span>3.6</span>归结求解</a>
+            <a href="#s51" data-t="s51"><span>5.1</span>搜索的基本概念</a>
+        <a href="#s51-1" data-t="s51-1"><span>5.1.1</span>结点的生成与扩展</a>
+        <a href="#s51-2" data-t="s51-2"><span>5.1.2</span>搜索方向与策略</a>
+        <a href="#s52" data-t="s52"><span>5.2</span>状态空间与搜索树</a>
+        <a href="#s52-1" data-t="s52-1"><span>5.2.1</span>状态空间表示法</a>
+        <a href="#s52-2" data-t="s52-2"><span>5.2.2</span>路径与代价</a>
+        <a href="#s53" data-t="s53"><span>5.3</span>盲目搜索</a>
+        <a href="#s53-1" data-t="s53-1"><span>5.3.1</span>回溯搜索</a>
+        <a href="#s53-2" data-t="s53-2"><span>5.3.2</span>宽度优先搜索（BFS）</a>
+        <a href="#s53-3" data-t="s53-3"><span>5.3.3</span>深度优先搜索（DFS）</a>
+        <a href="#s54" data-t="s54"><span>5.4</span>启发式搜索</a>
+        <a href="#s54-1" data-t="s54-1"><span>5.4.1</span>启发信息与对称性</a>
+        <a href="#s54-2" data-t="s54-2"><span>5.4.2</span>启发函数与估价函数</a>
+        <a href="#s54-3" data-t="s54-3"><span>5.4.3</span>A 搜索与 OPEN 排序</a>
+        <a href="#s54-4" data-t="s54-4"><span>5.4.4</span>A* 搜索的最优性</a>
 
   </div>
 </div>
 
-<footer class="foot"><a href="02 知识表示与知识图谱.html">02 知识表示与知识图谱</a><a href="04 不确定性推理方法.html">04 不确定性推理方法</a>
-  <span>人工智能导论 · 03 确定性推理方法</span>
+<footer class="foot"><a href="04 不确定性推理方法.html">04 不确定性推理方法</a><a href="06 智能计算及其应用.html">06 智能计算及其应用</a>
+  <span>人工智能导论 · 05 搜索求解策略</span>
   <span><a href="#top">回到开头 ↑</a></span>
 </footer>
 
@@ -1370,7 +1334,7 @@ function h(str) {
 
 
 (() => {
-const chapter=3, range=n=>Array.from({length:n},(_,i)=>i), fmt=x=>+x.toFixed(4), min=Math.min,max=Math.max;
+const chapter=5, range=n=>Array.from({length:n},(_,i)=>i), fmt=x=>+x.toFixed(4), min=Math.min,max=Math.max;
 const tag=(s,c='part')=>`<div class="${c}">${s}</div>`, parts=a=>tag(a.map(x=>tag(x)).join(''),'parts'), bars=(a,names)=>a.map((v,i)=>`<div class="barrow">${names[i]}<span><i style="width:${v*100}%"></i></span>${fmt(v)}</div>`).join('');
 const svg=(w,h,s)=>`<div class="diagram"><svg viewBox="0 0 ${w} ${h}" style="min-width: ${w}px;max-width:${w*1.35}px">${s}</svg></div>`, txt=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`, seg=(x,y,X,Y,on=false,dash=false)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="var(--${on?'accent':'line-2'})" stroke-width="${on?3:1.6}" ${dash?'stroke-dasharray="5 4"':''}/>`;
 function tree(levels,edges,hot=[],details={},width=620,gap=78,box=52){

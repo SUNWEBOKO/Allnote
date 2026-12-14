@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>04 不确定性推理方法 | 人工智能导论</title>
-<meta name="description" content="控制器收到一组温度读数。把它们换算成五档开度的支持程度后，选支持最强的一档，还是把所有档位都考虑进去？">
+<title>03 确定性推理方法 | 人工智能导论</title>
+<meta name="description" content="小王喜欢所有容易的课。只知道 ds 属于 C 班，离证明小王喜欢 ds 还缺哪条规则？先试着换掉一个前提。">
 <style>
 /* ============================================================
    06 智能计算及其应用 · 视觉系统 v2
@@ -788,10 +788,10 @@ table.data td .tf.na{color:var(--muted)}
 <header class="topbar">
   <a class="brand" href="#top" aria-label="回到本章开头">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3v18M17.5 3v18M6.5 7h11M6.5 12h11M6.5 17h11" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15.4" y="10.5" width="4.2" height="3" fill="#1f6b53"/></svg>
-    <span>人工智能导论</span><span class="brand-sep">/</span><span class="brand-ch">04 不确定性推理方法</span>
+    <span>人工智能导论</span><span class="brand-sep">/</span><span class="brand-ch">03 确定性推理方法</span>
   </a>
   <div class="topbar-right">
-    <span class="topbar-note">可信度 · 证据理论 · 模糊推理 · 解模糊</span>
+    <span class="topbar-note">推理方向 · 自然演绎 · 子句集 · 归结反演</span>
     <span class="readout" id="readout">读到 0%</span>
   </div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -799,241 +799,283 @@ table.data td .tf.na{color:var(--muted)}
 
 <div class="layout" id="top">
   <aside class="rail" aria-label="本章目录">
-    <div class="rail-kicker">第四章 · 目录</div>
+    <div class="rail-kicker">第三章 · 目录</div>
     <nav class="toc" id="toc">
-            <a href="#s41" data-t="s41"><span class="n">4.1</span><span>不确定性的来源</span></a>
-      <a href="#s42" data-t="s42"><span class="n">4.2</span><span>可信度方法</span></a>
-      <a href="#s42-1" data-t="s42-1" class="sub"><span class="n">4.2.1</span><span>规则强度与证据可信度</span></a>
-      <a href="#s42-2" data-t="s42-2" class="sub"><span class="n">4.2.2</span><span>组合条件的可信度</span></a>
-      <a href="#s42-3" data-t="s42-3" class="sub"><span class="n">4.2.3</span><span>单条规则的可信度传递</span></a>
-      <a href="#s42-4" data-t="s42-4" class="sub"><span class="n">4.2.4</span><span>多条规则的可信度合成</span></a>
-      <a href="#s42-5" data-t="s42-5" class="sub"><span class="n">4.2.5</span><span>例 1　五条规则从哪条开始算</span></a>
-      <a href="#s43" data-t="s43"><span class="n">4.3</span><span>证据理论</span></a>
-      <a href="#s43-1" data-t="s43-1" class="sub"><span class="n">4.3.1</span><span>识别框架与基本概率分配</span></a>
-      <a href="#s43-2" data-t="s43-2" class="sub"><span class="n">4.3.2</span><span>信任函数与似然函数</span></a>
-      <a href="#s43-3" data-t="s43-3" class="sub"><span class="n">4.3.3</span><span>例 2　两份证据怎样合成</span></a>
-      <a href="#s43-4" data-t="s43-4" class="sub"><span class="n">4.3.4</span><span>例 3　从规则和观察算到信任区间</span></a>
-      <a href="#s44" data-t="s44"><span class="n">4.4</span><span>模糊推理</span></a>
-      <a href="#s44-1" data-t="s44-1" class="sub"><span class="n">4.4.1</span><span>特征函数与隶属函数</span></a>
-      <a href="#s44-2" data-t="s44-2" class="sub"><span class="n">4.4.2</span><span>模糊集合的运算</span></a>
-      <a href="#s44-3" data-t="s44-3" class="sub"><span class="n">4.4.3</span><span>模糊关系与关系矩阵</span></a>
-      <a href="#s44-4" data-t="s44-4" class="sub"><span class="n">4.4.4</span><span>模糊关系合成与模糊推理</span></a>
-      <a href="#s44-5" data-t="s44-5" class="sub"><span class="n">4.4.5</span><span>模糊决策</span></a>
-      <a href="#s44-6" data-t="s44-6" class="sub"><span class="n">4.4.6</span><span>例 10　温度较低，风门开几档</span></a>
+            <a href="#s31" data-t="s31"><span class="n">3.1</span><span>推理的基本概念</span></a>
+      <a href="#s31-1" data-t="s31-1" class="sub"><span class="n">3.1.1</span><span>推理的定义</span></a>
+      <a href="#s31-2" data-t="s31-2" class="sub"><span class="n">3.1.2</span><span>推理方式及其分类</span></a>
+      <a href="#s31-3" data-t="s31-3" class="sub"><span class="n">3.1.3</span><span>推理的方向</span></a>
+      <a href="#s31-4" data-t="s31-4" class="sub"><span class="n">3.1.4</span><span>冲突消解策略</span></a>
+      <a href="#s32" data-t="s32"><span class="n">3.2</span><span>自然演绎推理</span></a>
+      <a href="#s33" data-t="s33"><span class="n">3.3</span><span>谓词公式与子句集</span></a>
+      <a href="#s33-1" data-t="s33-1" class="sub"><span class="n">3.3.1</span><span>基本定义</span></a>
+      <a href="#s33-2" data-t="s33-2" class="sub"><span class="n">3.3.2</span><span>化子句集的九个步骤</span></a>
+      <a href="#s34" data-t="s34"><span class="n">3.4</span><span>鲁宾逊归结原理</span></a>
+      <a href="#s34-1" data-t="s34-1" class="sub"><span class="n">3.4.1</span><span>基本思想</span></a>
+      <a href="#s34-2" data-t="s34-2" class="sub"><span class="n">3.4.2</span><span>命题逻辑中的归结原理</span></a>
+      <a href="#s34-3" data-t="s34-3" class="sub"><span class="n">3.4.3</span><span>谓词逻辑中的归结原理</span></a>
+      <a href="#s35" data-t="s35"><span class="n">3.5</span><span>归结反演</span></a>
+      <a href="#s35-1" data-t="s35-1" class="sub"><span class="n">3.5.1</span><span>归结演绎推理的思路</span></a>
+      <a href="#s35-2" data-t="s35-2" class="sub"><span class="n">3.5.2</span><span>用归结反演证明定理的步骤</span></a>
+      <a href="#s36" data-t="s36"><span class="n">3.6</span><span>归结求解</span></a>
 
     </nav>
-    <div class="rail-foot">交互实验 11 个 · 自测 3 题</div>
+    <div class="rail-foot">交互实验 8 个 · 自测 5 题</div>
   </aside>
 
   <main class="sheet" id="content">
-<section class="hero"><div class="kicker"><span class="kicker-no">04</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论</span></div><h1>不确定性推理方法</h1><p class="lede">不确定性推理用于判断证据对结论的支持程度。可信度方法计算规则的贡献，证据理论处理暂时无法细分的支持，模糊推理描述对象符合某个概念的程度。</p><div class="hero-tags"><span>可信度</span><span>证据理论</span><span>模糊推理</span><span>解模糊</span></div><details class="example"><summary>交互示例 · 风门控制</summary><figure class="hero-figure"><div class="hero-top"><h2>温度较低，风门该开几档</h2></div><div class="lab-body sim" data-sim="hero4"></div></figure></details></section>
+<section class="hero"><div class="kicker"><span class="kicker-no">03</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论</span></div><h1>确定性推理方法</h1><p class="lede">确定性推理从已知事实和规则出发，按逻辑规则推出结论。自然演绎逐步推导结论，归结反演通过证明前提与结论的否定相矛盾来完成证明。</p><div class="hero-tags"><span>推理方向</span><span>自然演绎</span><span>子句集</span><span>归结反演</span></div><details class="example"><summary>交互示例 · 选课推理</summary><figure class="hero-figure"><div class="hero-top"><h2>从哪一步能推出结论</h2></div><div class="lab-body sim" data-sim="hero3"></div></figure></details></section>
     <details class="toc-mobile">
       <summary>本章目录</summary>
       <div class="mtoc">
-        <a href="#s41" data-t="s41"><span>4.1</span>不确定性的来源</a>
-        <a href="#s42" data-t="s42"><span>4.2</span>可信度方法</a>
-        <a href="#s42-1" data-t="s42-1"><span>4.2.1</span>规则强度与证据可信度</a>
-        <a href="#s42-2" data-t="s42-2"><span>4.2.2</span>组合条件的可信度</a>
-        <a href="#s42-3" data-t="s42-3"><span>4.2.3</span>单条规则的可信度传递</a>
-        <a href="#s42-4" data-t="s42-4"><span>4.2.4</span>多条规则的可信度合成</a>
-        <a href="#s42-5" data-t="s42-5"><span>4.2.5</span>例 1　五条规则从哪条开始算</a>
-        <a href="#s43" data-t="s43"><span>4.3</span>证据理论</a>
-        <a href="#s43-1" data-t="s43-1"><span>4.3.1</span>识别框架与基本概率分配</a>
-        <a href="#s43-2" data-t="s43-2"><span>4.3.2</span>信任函数与似然函数</a>
-        <a href="#s43-3" data-t="s43-3"><span>4.3.3</span>例 2　两份证据怎样合成</a>
-        <a href="#s43-4" data-t="s43-4"><span>4.3.4</span>例 3　从规则和观察算到信任区间</a>
-        <a href="#s44" data-t="s44"><span>4.4</span>模糊推理</a>
-        <a href="#s44-1" data-t="s44-1"><span>4.4.1</span>特征函数与隶属函数</a>
-        <a href="#s44-2" data-t="s44-2"><span>4.4.2</span>模糊集合的运算</a>
-        <a href="#s44-3" data-t="s44-3"><span>4.4.3</span>模糊关系与关系矩阵</a>
-        <a href="#s44-4" data-t="s44-4"><span>4.4.4</span>模糊关系合成与模糊推理</a>
-        <a href="#s44-5" data-t="s44-5"><span>4.4.5</span>模糊决策</a>
-        <a href="#s44-6" data-t="s44-6"><span>4.4.6</span>例 10　温度较低，风门开几档</a>
+        <a href="#s31" data-t="s31"><span>3.1</span>推理的基本概念</a>
+        <a href="#s31-1" data-t="s31-1"><span>3.1.1</span>推理的定义</a>
+        <a href="#s31-2" data-t="s31-2"><span>3.1.2</span>推理方式及其分类</a>
+        <a href="#s31-3" data-t="s31-3"><span>3.1.3</span>推理的方向</a>
+        <a href="#s31-4" data-t="s31-4"><span>3.1.4</span>冲突消解策略</a>
+        <a href="#s32" data-t="s32"><span>3.2</span>自然演绎推理</a>
+        <a href="#s33" data-t="s33"><span>3.3</span>谓词公式与子句集</a>
+        <a href="#s33-1" data-t="s33-1"><span>3.3.1</span>基本定义</a>
+        <a href="#s33-2" data-t="s33-2"><span>3.3.2</span>化子句集的九个步骤</a>
+        <a href="#s34" data-t="s34"><span>3.4</span>鲁宾逊归结原理</a>
+        <a href="#s34-1" data-t="s34-1"><span>3.4.1</span>基本思想</a>
+        <a href="#s34-2" data-t="s34-2"><span>3.4.2</span>命题逻辑中的归结原理</a>
+        <a href="#s34-3" data-t="s34-3"><span>3.4.3</span>谓词逻辑中的归结原理</a>
+        <a href="#s35" data-t="s35"><span>3.5</span>归结反演</a>
+        <a href="#s35-1" data-t="s35-1"><span>3.5.1</span>归结演绎推理的思路</a>
+        <a href="#s35-2" data-t="s35-2"><span>3.5.2</span>用归结反演证明定理的步骤</a>
+        <a href="#s36" data-t="s36"><span>3.6</span>归结求解</a>
       </div>
     </details>
 
-<section aria-labelledby="h41">
-<div class="sec-head" id="s41">
-<div class="sec-meta"><span class="sec-no">4.1</span><span class="sec-rule"></span></div>
-<h2 id="h41">不确定性的来源</h2>
+<section aria-labelledby="h31">
+<div class="sec-head" id="s31">
+<div class="sec-meta"><span class="sec-no">3.1</span><span class="sec-rule"></span></div>
+<h2 id="h31">推理的基本概念</h2>
 </div>
-<p>证据可能不可靠，规则也可能只在部分情况下成立。计算前要明确不确定性的来源。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>要解决的问题</th><th>本章方法</th><th>数值怎么读</th></tr></thead><tbody><tr><td class="strong">这条证据支持还是反对某个结论？</td><td>可信度方法（C-F 模型）</td><td>正值支持，负值反对，0 表示没有净支持或反对</td></tr><tr><td class="strong">只知道颜色是红或黄，暂时分不清，怎么办？</td><td>证据理论（D-S 理论）</td><td>可以把一份支持留给“红或黄”这个整体</td></tr><tr><td class="strong">温度算多低，风门该开多大？</td><td>模糊推理</td><td>用 0 到 1 的隶属度描述符合程度</td></tr></tbody></table></div>
-<p>先选定证据和规则的量度。采用相似度匹配时，还要给出触发阈值。</p>
-<p>多个条件先合成前提，多条规则支持同一结论时再合成各自的贡献。</p>
+<h3 class="sub-h" id="s31-1"><span class="no">3.1.1</span>推理的定义</h3>
+<p><strong>推理</strong>由事实、知识和控制策略共同决定。事实提供已知条件，知识提供规则，控制策略决定规则的使用顺序。</p>
+<h3 class="sub-h" id="s31-2"><span class="no">3.1.2</span>推理方式及其分类</h3>
+<p><strong>演绎推理</strong>从一般规律推出具体结论。前提为真且推理形式有效时，结论必然为真。</p>
+<p><strong>归纳推理</strong>从个别情况概括一般规律。结论的可靠程度与考察范围有关。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>检查范围</th><th>能得出什么结论</th></tr></thead><tbody><tr><td class="strong">完全归纳，逐件查完这批产品</td><td>每件都合格，就能断定整批合格</td></tr><tr><td class="strong">不完全归纳，只抽查部分产品</td><td>样品全合格，未抽到的产品仍可能不合格</td></tr></tbody></table></div>
+<p>信息不全时也可以先按通常情况推断，这叫<strong>默认推理（缺省推理）</strong>。只知道某只动物是鸟，按「鸟通常会飞」暂时推断它会飞。后来得知它是企鹅，结合「企鹅不会飞」就要撤回原结论。</p>
+<p>同一次推理还可以从三个角度分类。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>判断依据</th><th>两类推理的区别</th></tr></thead><tbody><tr><td class="strong">知识和证据是否确定</td><td>确定性推理用确定的前提和规则得出确定结论。知识或证据带有不确定性时，常需用第 4 章的不确定性推理</td></tr><tr><td class="strong">增加前提会不会使旧结论失效</td><td>单调推理保留原来能推出的结论，如经典逻辑演绎。非单调推理允许撤回旧结论，如默认推理</td></tr><tr><td class="strong">是否用领域经验安排推理次序</td><td>启发式推理借助经验挑选先查的目标或规则，非启发式推理不借助这类经验</td></tr></tbody></table></div>
+<p>启发信息可以改变检查顺序，结论仍需证据支持。</p>
+<h3 class="sub-h" id="s31-3"><span class="no">3.1.3</span>推理的方向</h3>
+<p>设 ds 是 C 班的一门课，C 班的课都容易，小王喜欢所有容易的课。目标是证明小王喜欢 ds。</p>
+<p><strong>正向推理（事实驱动）</strong> 先看现有事实能用上哪些规则。</p>
+<ol><li>把「<span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班」放进事实数据库 <span class="m"><span class="up">DB</span></span>。从知识库 <span class="m"><span class="up">KB</span></span> 中找出条件已经满足的规则，组成可适用知识集 <span class="m"><span class="up">KS</span></span>。</li><li>目前只能用「C 班的课都容易」，把推出的「<span class="m"><span class="rm"><span class="up">ds</span></span></span> 容易」加入 <span class="m"><span class="up">DB</span></span>。</li><li>重新匹配。现在能用「小王喜欢所有容易的课」，得到「小王喜欢 <span class="m"><span class="rm"><span class="up">ds</span></span></span>」。</li></ol>
+<p>每轮若有多条规则可用，就从中选一条。达到目标或再也推不出新事实时停止。正向推理容易实现，适合从一批事实寻找可能的结论，也容易推出许多与目标无关的事实。</p>
+<p><strong>逆向推理（目标驱动）</strong> 先找结论能与目标匹配的规则，再把规则的条件当成需要证明的子目标。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>当前要证什么</th><th>用哪条依据</th><th>接下来要查什么</th></tr></thead><tbody><tr><td class="strong">小王喜欢 <span class="m"><span class="rm"><span class="up">ds</span></span></span></td><td>小王喜欢所有容易的课</td><td><span class="m"><span class="rm"><span class="up">ds</span></span></span> 容易吗？</td></tr><tr><td class="strong"><span class="m"><span class="rm"><span class="up">ds</span></span></span> 容易</td><td>C 班的课都容易</td><td><span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班吗？</td></tr><tr><td class="strong"><span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班</td><td>初始事实里已有这一条</td><td>沿原路返回，两个目标都得到证明</td></tr></tbody></table></div>
+<p>一条规则有多个并列条件，每个都要证实。有多条规则能支持同一目标，一条走不通还可以换另一条。所有途径都找不到证据，只能说现有知识不足以证明目标。逆向推理便于解释每一步为什么要查，起初选错目标也可能反复尝试。</p>
+<p><strong>混合推理</strong> 分阶段使用两个方向。可以先正推得到候选结论，再倒查依据。也可以先倒查出缺少的条件，再从事实正推，看能否补齐。</p>
+<p><strong>双向推理</strong> 让两端同时向中间推进。</p>
+<figure class="lab" id="lab-01"><div class="lab-head"><span class="lab-no">实验 01</span><h3>从两头找到同一份证据</h3></div><div class="lab-body sim" data-sim="both"></div><figcaption>看正向结论怎样回答逆向提出的子目标。</figcaption></figure>
+<p>两个方向在 EASY(ds) 处会合。</p>
+<h3 class="sub-h" id="s31-4"><span class="no">3.1.4</span>冲突消解策略</h3>
+<p>推理方向决定从哪头开始。控制策略还要决定怎样搜索、怎样选规则、求几个解以及何时停止。</p>
+<p>多条规则或多组事实同时匹配时，选择先执行哪一项称为<strong>冲突消解</strong>。候选规则的结论可以彼此相容。</p>
+<p>假设 <span class="m"><i>A</i><sub>1</sub></span> 到 <span class="m"><i>A</i><sub>4</sub></span> 都已成立。规则 <span class="m"><i>r</i><sub>1</sub></span> 只要求前两个条件，<span class="m"><i>r</i><sub>2</sub></span> 要求四个条件全部成立，分别推出 <span class="m"><i>H</i><sub>1</sub></span> 和 <span class="m"><i>H</i><sub>2</sub></span>。</p>
+<div class="mathscroll"><div class="eq"><i>r</i><sub>1</sub>: <i>A</i><sub>1</sub>∧ <i>A</i><sub>2</sub>→ <i>H</i><sub>1</sub></div></div>
+<div class="mathscroll"><div class="eq"><i>r</i><sub>2</sub>: <i>A</i><sub>1</sub>∧ <i>A</i><sub>2</sub>∧ <i>A</i><sub>3</sub>∧ <i>A</i><sub>4</sub>→ <i>H</i><sub>2</sub></div></div>
+<p>按条件个数排序就先用 <span class="m"><i>r</i><sub>2</sub></span>。条件更多只能决定这次的使用顺序，不能据此断定 <span class="m"><i>H</i><sub>2</sub></span> 更可靠。其余常用策略有四种。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>策略</th><th>优先选哪一项</th></tr></thead><tbody><tr><td class="strong">针对性</td><td>条件更贴合当前情况的规则</td></tr><tr><td class="strong">事实的新鲜性</td><td>用到最新事实的规则</td></tr><tr><td class="strong">匹配度</td><td>允许部分匹配时，匹配程度更高的规则</td></tr><tr><td class="strong">随机选择</td><td>从可用项中随机选一个</td></tr></tbody></table></div>
 </section>
-<section aria-labelledby="h42">
-<div class="sec-head" id="s42">
-<div class="sec-meta"><span class="sec-no">4.2</span><span class="sec-rule"></span></div>
-<h2 id="h42">可信度方法</h2>
+<section aria-labelledby="h32">
+<div class="sec-head" id="s32">
+<div class="sec-meta"><span class="sec-no">3.2</span><span class="sec-rule"></span></div>
+<h2 id="h32">自然演绎推理</h2>
 </div>
-<h3 class="sub-h" id="s42-1"><span class="no">4.2.1</span>规则强度与证据可信度</h3>
-<p>用 <span class="m"><i>E</i></span> 表示前提，<span class="m"><i>H</i></span> 表示结论。设规则“头痛且流鼻涕支持感冒”的强度为 0.7。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>符号</th><th>回答的问题</th><th>本例取值</th></tr></thead><tbody><tr><td class="strong"><span class="m"><span class="up">CF</span>(<i>H</i>,<i>E</i>)</span></td><td>假如前提完全成立，这条规则能给结论多大支持？</td><td>0.7</td></tr><tr><td class="strong"><span class="m"><span class="up">CF</span>(<i>E</i>)</span></td><td>这一次，前提本身有多可信？</td><td>假设为 0.6</td></tr></tbody></table></div>
-<p>规则强度随知识一起给出，称为<strong>静态强度</strong>。证据可信度会随着观察和推理改变，称为<strong>动态强度</strong>。本次只得到 <span class="m">0.6</span> 的前提支持，所以这条规则的贡献为 <span class="m">0.7×0.6=0.42</span>。</p>
-<p>可信度因子 <span class="m"><span class="up">CF</span></span> 的取值范围是 <span class="m">[-1,1]</span>。对证据而言，<span class="m">1</span> 表示肯定为真，<span class="m">-1</span> 表示肯定为假，缺少相关观察时记作 0。对规则而言，正号表示前提成立时支持结论，负号表示前提成立时反对结论。不能把 <span class="m">0.42</span> 直接读成患病概率为 42%。</p>
-<h3 class="sub-h" id="s42-2"><span class="no">4.2.2</span>组合条件的可信度</h3>
-<p>设头痛的可信度为 0.8，流鼻涕的可信度为 0.6。先看连接两个条件的词。</p>
-<ul><li><strong>并且（AND）</strong> 要求两项都成立，较弱的一项限制了整体，取 <span class="m"><span class="rm">min</span>(0.8,0.6)=0.6</span>。</li><li><strong>或者（OR）</strong> 只要有一项成立就满足条件，取 <span class="m"><span class="rm">max</span>(0.8,0.6)=0.8</span>。</li></ul>
-<p>有括号就先算括号。多个条件全部用 AND 连接时取最小值，全部用 OR 连接时取最大值。这里采用 C-F 模型的最大最小法，其他模型还可能采用概率法、有界算子、Hamacher 算子或 Einstein 算子。</p>
-<figure class="lab" id="lab-01"><div class="lab-head"><span class="lab-no">实验 01</span><h3>两个条件怎样合成</h3></div><div class="lab-body sim" data-sim="and"></div><figcaption>比较同一对证据在 AND 和 OR 下的结果。</figcaption></figure>
-<h3 class="sub-h" id="s42-3"><span class="no">4.2.3</span>单条规则的可信度传递</h3>
-<p>把合成后的前提代入下式，就得到这条规则对 <span class="m"><i>H</i></span> 的贡献。</p>
-<div class="mathscroll"><div class="eq"><span class="up">CF</span><sub><i>i</i></sub>(<i>H</i>)=<span class="up">CF</span>(<i>H</i>,<i>E</i>)×<span class="rm">max</span>{0,<span class="up">CF</span>(<i>E</i>)}.</div></div>
-<p>前提可信度小于或等于 0 时，规则贡献为 0。否定前提无法推出结论为假。</p>
-<p>反过来，若前提可信度为 <span class="m">0.6</span>，规则强度为 <span class="m">-0.7</span>，则贡献是 <span class="m">-0.42</span>。<strong>负号出现在前提上，规则不触发。负号出现在规则强度上，前提成立时会产生反对意见。</strong></p>
-<figure class="lab" id="lab-02"><div class="lab-head"><span class="lab-no">实验 02</span><h3>规则怎样传递支持</h3></div><div class="lab-body sim" data-sim="cf"></div><figcaption>分别把两个滑块调成负数，比较负号的位置。</figcaption></figure>
-<h3 class="sub-h" id="s42-4"><span class="no">4.2.4</span>多条规则的可信度合成</h3>
-<p>两条规则各提供 0.8 和 0.6 的支持。第二条只补充剩余的 <span class="m">1-0.8</span> 中的 60%。</p>
-<div class="mathscroll"><div class="eq">0.8+(1-0.8)×0.6=0.92.</div></div>
-<p>把两条贡献记作 <span class="m"><i>a</i>,<i>b</i></span>，合成结果记作 <span class="m"><i>C</i>(<i>a</i>,<i>b</i>)</span>。先看正负号，再选公式。</p>
-<div class="mathscroll"><div class="eq"><i>C</i>(<i>a</i>,<i>b</i>)=<span class="mcases"><span class="mcase"><span class="ml"><i>a</i>+<i>b</i>-<span class="up">ab</span>,</span><span class="mc"><i>a</i>≥0, <i>b</i>≥0,</span></span><span class="mcase"><span class="ml"><i>a</i>+<i>b</i>+<span class="up">ab</span>,</span><span class="mc"><i>a</i>&lt;0, <i>b</i>&lt;0,</span></span><span class="mcase"><span class="ml"><span class="frac"><span><i>a</i>+<i>b</i></span><span>1-<span class="rm">min</span>(| <i>a</i>|,| <i>b</i>|)</span></span>,</span><span class="mc"><span class="up">ab</span>&lt;0.</span></span></span></div></div>
-<p>若有一项为 0，直接保留另一项。两项都是负数时，例如 <span class="m">-0.8</span> 和 <span class="m">-0.6</span>，合成结果是 <span class="m">-0.8-0.6+0.48=-0.92</span>。一正一负时先相加抵消，再除以 1 减去较小的绝对值。若恰好为 <span class="m">1</span> 和 <span class="m">-1</span>，分母为 0，两条证据完全冲突，需要回头检查来源。</p>
-<h3 class="sub-h" id="s42-5"><span class="no">4.2.5</span>例 1　五条规则从哪条开始算</h3>
-<p>题目要求 <span class="m"><span class="up">CF</span>(<i>H</i>)</span>，已知以下五条规则。先找右边能推出 <span class="m"><i>H</i></span> 的行。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>规则</th><th>前提</th><th>结论</th><th class="num">规则强度</th></tr></thead><tbody><tr><td><span class="m"><i>r</i><sub>1</sub></span></td><td><span class="m"><i>E</i><sub>1</sub></span></td><td><span class="m"><i>H</i></span></td><td class="num">0.8</td></tr><tr><td><span class="m"><i>r</i><sub>2</sub></span></td><td><span class="m"><i>E</i><sub>2</sub></span></td><td><span class="m"><i>H</i></span></td><td class="num">0.6</td></tr><tr><td><span class="m"><i>r</i><sub>3</sub></span></td><td><span class="m"><i>E</i><sub>3</sub></span></td><td><span class="m"><i>H</i></span></td><td class="num">−0.5</td></tr><tr><td><span class="m"><i>r</i><sub>4</sub></span></td><td><span class="m"><i>E</i><sub>4</sub>∧(<i>E</i><sub>5</sub>∨ <i>E</i><sub>6</sub>)</span></td><td><span class="m"><i>E</i><sub>1</sub></span></td><td class="num">0.7</td></tr><tr><td><span class="m"><i>r</i><sub>5</sub></span></td><td><span class="m"><i>E</i><sub>7</sub>∧ <i>E</i><sub>8</sub></span></td><td><span class="m"><i>E</i><sub>3</sub></span></td><td class="num">0.9</td></tr></tbody></table></div>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>已知证据</th><th class="num"><span class="m"><i>E</i><sub>2</sub></span></th><th class="num"><span class="m"><i>E</i><sub>4</sub></span></th><th class="num"><span class="m"><i>E</i><sub>5</sub></span></th><th class="num"><span class="m"><i>E</i><sub>6</sub></span></th><th class="num"><span class="m"><i>E</i><sub>7</sub></span></th><th class="num"><span class="m"><i>E</i><sub>8</sub></span></th></tr></thead><tbody><tr><td>可信度</td><td class="num">0.8</td><td class="num">0.5</td><td class="num">0.6</td><td class="num">0.7</td><td class="num">0.6</td><td class="num">0.9</td></tr></tbody></table></div>
-<p><strong>第一步，补齐缺少的前提。</strong> 前三条要用 <span class="m"><i>E</i><sub>1</sub>,<i>E</i><sub>2</sub>,<i>E</i><sub>3</sub></span>，已知表里只有 <span class="m"><i>E</i><sub>2</sub></span>。往下找，<span class="m"><i>r</i><sub>4</sub></span> 能算出 <span class="m"><i>E</i><sub>1</sub></span>，<span class="m"><i>r</i><sub>5</sub></span> 能算出 <span class="m"><i>E</i><sub>3</sub></span>。</p>
-<ol><li>在 <span class="m"><i>r</i><sub>4</sub></span> 中先算括号内的“或”，<span class="m"><span class="rm">max</span>(0.6,0.7)=0.7</span>。再与 <span class="m"><i>E</i><sub>4</sub></span> 做“且”，<span class="m"><span class="rm">min</span>(0.5,0.7)=0.5</span>。乘规则强度，得到 <span class="m"><span class="up">CF</span>(<i>E</i><sub>1</sub>)=0.7×0.5=0.35</span>。</li><li>在 <span class="m"><i>r</i><sub>5</sub></span> 中，<span class="m"><span class="up">CF</span>(<i>E</i><sub>3</sub>)=0.9×<span class="rm">min</span>(0.6,0.9)=0.54</span>。</li></ol>
-<p><strong>第二步，分别算出三条规则对 <span class="m"><i>H</i></span> 的贡献。</strong> 三个前提都为正，可以直接乘。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>规则</th><th>计算</th><th class="num">贡献</th></tr></thead><tbody><tr><td class="strong"><span class="m"><i>r</i><sub>1</sub></span></td><td><span class="m">0.8×0.35</span></td><td class="num">0.28</td></tr><tr><td class="strong"><span class="m"><i>r</i><sub>2</sub></span></td><td><span class="m">0.6×0.8</span></td><td class="num">0.48</td></tr><tr><td class="strong"><span class="m"><i>r</i><sub>3</sub></span></td><td><span class="m">-0.5×0.54</span></td><td class="num">−0.27</td></tr></tbody></table></div>
-<p><strong>第三步，先合成两个正值，再加入反对意见。</strong> 中途保留完整小数。</p>
-<div class="mathscroll"><div class="eq"><i>C</i>(0.28,0.48)=0.28+0.48-0.28×0.48=0.6256,</div></div>
-<div class="mathscroll"><div class="eq"><span class="up">CF</span>(<i>H</i>)=<i>C</i>(0.6256,-0.27)=<span class="frac"><span>0.6256-0.27</span><span>1-0.27</span></span>=<span class="frac"><span>0.3556</span><span>0.73</span></span>≈0.49.</div></div>
-<p>加入 <span class="m"><i>r</i><sub>3</sub></span> 后，可信度从 0.6256 降到约 0.49，方向仍为支持。若把三条贡献取最大值，就会丢掉另外两条规则的影响。</p>
-<figure class="lab" id="lab-03"><div class="lab-head"><span class="lab-no">实验 03</span><h3>合成两条规则的贡献</h3></div><div class="lab-body sim" data-sim="merge"></div><figcaption>试试两项同号、异号和完全冲突。</figcaption></figure>
+<p><strong>假言推理</strong>由 <span class="m"><i>P</i>→ <i>Q</i></span> 和 <span class="m"><i>P</i></span> 推出 <span class="m"><i>Q</i></span>。</p>
+<p><strong>拒取式推理</strong>由 <span class="m"><i>P</i>→ <i>Q</i></span> 和 <span class="m">¬ <i>Q</i></span> 推出 <span class="m">¬ <i>P</i></span>。设 <span class="m"><i>P</i></span> 表示下雨，<span class="m"><i>Q</i></span> 表示地面湿。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>已知规则 <span class="m"><i>P</i>→ <i>Q</i></span>，又知道</th><th>能否推出另一端</th><th>理由</th></tr></thead><tbody><tr><td class="strong"><span class="m"><i>P</i></span>，下雨</td><td>能推出 <span class="m"><i>Q</i></span></td><td>满足了规则的条件</td></tr><tr><td class="strong"><span class="m">¬ <i>Q</i></span>，地面没湿</td><td>能推出 <span class="m">¬ <i>P</i></span></td><td>若 <span class="m"><i>P</i></span> 成立，<span class="m"><i>Q</i></span> 就必须成立</td></tr><tr><td class="strong"><span class="m">¬ <i>P</i></span>，没下雨</td><td>推不出 <span class="m">¬ <i>Q</i></span></td><td>洒水车也能把地面打湿，否定前件无效</td></tr><tr><td class="strong"><span class="m"><i>Q</i></span>，地面湿了</td><td>推不出 <span class="m"><i>P</i></span></td><td>还可能有其他原因，肯定后件无效</td></tr></tbody></table></div>
+<p>肯定后件不能证明前件。</p>
+<figure class="lab" id="lab-02"><div class="lab-head"><span class="lab-no">实验 02</span><h3>下雨和地面湿的真值表</h3></div><div class="lab-body sim" data-sim="truth"></div><figcaption>P 表示下雨，Q 表示地面湿。尝试让 Q 成立而 P 不成立。</figcaption></figure>
+<p><strong>自然演绎推理</strong> 允许逐行写出前提和结论。P 规则允许引入已知前提，T 规则允许写出由前面各行按重言蕴涵推出的结论。上面的假言推理就是 T 规则的一种用法。</p>
+<p>例 1　小王喜欢所有容易的课程，C 班的课程都容易，<span class="m"><span class="rm"><span class="up">ds</span></span></span> 是 C 班的一门课。证明小王喜欢 <span class="m"><span class="rm"><span class="up">ds</span></span></span>。</p>
+<p>用 <span class="m"><i>C</i>(<i>x</i>)</span> 表示课程 <span class="m"><i>x</i></span> 属于 C 班，<span class="m"><span class="up">EASY</span>(<i>x</i>)</span> 表示课程 <span class="m"><i>x</i></span> 容易。<span class="m"><span class="up">LIKE</span>(<i>p</i>,<i>x</i>)</span> 的第一个位置放人，第二个位置放课程，表示 <span class="m"><i>p</i></span> 喜欢 <span class="m"><i>x</i></span>。小王记作 <span class="m"><span class="up">Wang</span></span>。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>前提或目标</th><th>谓词公式</th></tr></thead><tbody><tr><td class="strong">小王喜欢所有容易的课</td><td><span class="m">(∀ <i>x</i>)(<span class="up">EASY</span>(<i>x</i>)→ <span class="up">LIKE</span>(<span class="up">Wang</span>,<i>x</i>))</span></td></tr><tr><td class="strong">C 班的课都容易</td><td><span class="m">(∀ <i>x</i>)(<i>C</i>(<i>x</i>)→ <span class="up">EASY</span>(<i>x</i>))</span></td></tr><tr><td class="strong"><span class="m"><span class="rm"><span class="up">ds</span></span></span> 属于 C 班</td><td><span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)</span></td></tr><tr><td class="strong">待证</td><td><span class="m"><span class="up">LIKE</span>(<span class="up">Wang</span>,<span class="rm"><span class="up">ds</span></span>)</span></td></tr></tbody></table></div>
+<p>「所有课程」当然包括 <span class="m"><span class="rm"><span class="up">ds</span></span></span>。把全称量词约束的 <span class="m"><i>x</i></span> 在同一条规则里全部换成 <span class="m"><span class="rm"><span class="up">ds</span></span></span>，这一步叫<strong>全称固化</strong>。</p>
+<ol><li>对第二条前提做全称固化，得到 <span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)→ <span class="up">EASY</span>(<span class="rm"><span class="up">ds</span></span>)</span>。</li><li>第三条前提正好给出 <span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)</span>，用假言推理得到 <span class="m"><span class="up">EASY</span>(<span class="rm"><span class="up">ds</span></span>)</span>。</li><li>对第一条前提做全称固化，得到 <span class="m"><span class="up">EASY</span>(<span class="rm"><span class="up">ds</span></span>)→ <span class="up">LIKE</span>(<span class="up">Wang</span>,<span class="rm"><span class="up">ds</span></span>)</span>。</li><li>第 2 步已经证实了第 3 步的条件，再用一次假言推理，得到 <span class="m"><span class="up">LIKE</span>(<span class="up">Wang</span>,<span class="rm"><span class="up">ds</span></span>)</span>。</li></ol>
+<p>自然演绎便于解释每一步。规则较多时，中间结论可能随推理深度呈指数增长。</p>
 </section>
-<section aria-labelledby="h43">
-<div class="sec-head" id="s43">
-<div class="sec-meta"><span class="sec-no">4.3</span><span class="sec-rule"></span></div>
-<h2 id="h43">证据理论</h2>
+<section aria-labelledby="h33">
+<div class="sec-head" id="s33">
+<div class="sec-meta"><span class="sec-no">3.3</span><span class="sec-rule"></span></div>
+<h2 id="h33">谓词公式与子句集</h2>
 </div>
-<h3 class="sub-h" id="s43-1"><span class="no">4.3.1</span>识别框架与基本概率分配</h3>
-<p><strong>D-S 证据理论</strong>允许把支持直接分配给一个集合。</p>
-<p>若灯只可能显示红、黄、蓝，排除蓝色后仍无法区分红黄，就把支持分给 <span class="m">{<i>红</i>,<i>黄</i>}</span>。</p>
-<p>所有互斥且覆盖全部可能的结果组成<strong>识别框架</strong>，本例为 <span class="m"><i>D</i>={<i>红</i>,<i>黄</i>,<i>蓝</i>}</span>，也称样本空间。每个子集代表一个命题，例如 <span class="m"><i>A</i>={<i>红</i>,<i>黄</i>}</span> 表示“灯是红色或黄色”。全部子集组成的集合记作 <span class="m">2<sup><i>D</i></sup></span>。这里有 3 种颜色，每种都可选或不选，所以有 <span class="m">2<sup>3</sup>=8</span> 个子集。</p>
-<p><strong>基本概率分配函数</strong> <span class="m"><i>M</i></span> 把总量 1 分给这些子集。<span class="m"><i>M</i>(<i>A</i>)</span> 表示直接分给 <span class="m"><i>A</i></span> 整体的份额。空集没有可能结果，分到 0。</p>
-<div class="mathscroll"><div class="eq"><i>M</i>(∅)=0,&emsp;&emsp; <i>M</i>(<i>A</i>)∈[0,1],&emsp;&emsp; <span class="bigop">Σ</span><sub><i>A</i>⊆ <i>D</i></sub><i>M</i>(<i>A</i>)=1.</div></div>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>子集</th><th class="num"><span class="m">{<i>红</i>}</span></th><th class="num"><span class="m">{<i>黄</i>}</span></th><th class="num"><span class="m">{<i>蓝</i>}</span></th><th class="num"><span class="m">{<i>红</i>,<i>黄</i>}</span></th><th class="num"><span class="m">{<i>红</i>,<i>蓝</i>}</span></th><th class="num"><span class="m">{<i>黄</i>,<i>蓝</i>}</span></th><th class="num"><span class="m"><i>D</i></span></th><th class="num"><span class="m">∅</span></th></tr></thead><tbody><tr><td><span class="m"><i>M</i></span></td><td class="num">0.3</td><td class="num">0</td><td class="num">0.1</td><td class="num">0.2</td><td class="num">0.2</td><td class="num">0.1</td><td class="num">0.1</td><td class="num">0</td></tr></tbody></table></div>
-<p>能明确到单一颜色的份额只有 <span class="m">0.3+0+0.1=0.4</span>。余下 0.6 只能确定一个范围。其中 <span class="m"><i>M</i>(<i>D</i>)=0.1</span> 说明有 0.1 的份额连一种颜色也排除不了。</p>
-<h3 class="sub-h" id="s43-2"><span class="no">4.3.2</span>信任函数与似然函数</h3>
-<p>现在只问“灯是蓝色吗？”把上表每一列分成三类。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>判断</th><th>哪些列符合</th><th class="num">份额</th></tr></thead><tbody><tr><td class="strong">一定支持蓝色</td><td>只有蓝</td><td class="num">0.1</td></tr><tr><td class="strong">一定排除蓝色</td><td>红、黄、红或黄</td><td class="num"><span class="m">0.3+0+0.2=0.5</span></td></tr><tr><td class="strong">可能是蓝色，也可能不是</td><td>红或蓝、黄或蓝、全部颜色</td><td class="num"><span class="m">0.2+0.1+0.1=0.4</span></td></tr></tbody></table></div>
-<p><strong>信任函数 <span class="m"><span class="up">Bel</span></span> 算下限。</strong> 只加那些完全落在命题 <span class="m"><i>A</i></span> 内的份额。对蓝色而言，<span class="m"><span class="up">Bel</span>({<i>蓝</i>})=0.1</span>。</p>
-<p><strong>似然函数 <span class="m"><span class="up">Pl</span></span> 算上限。</strong> 把还没排除蓝色的份额全算上，得到 <span class="m">0.1+0.4=0.5</span>。也可以从 1 中扣掉确定排除蓝色的 0.5。</p>
-<div class="mathscroll"><div class="eq"><span class="up">Bel</span>(<i>A</i>)=<span class="bigop">Σ</span><sub><i>B</i>⊆ <i>A</i></sub><i>M</i>(<i>B</i>),&emsp;&emsp; <span class="up">Pl</span>(<i>A</i>)=1-<span class="up">Bel</span>(<i>D</i>∖ <i>A</i>).</div></div>
-<p>所以蓝色的信任区间为 <span class="m">[0.1,0.5]</span>，两端相差的 0.4 就是暂时无法判定的份额。换成“红或黄”时，<span class="m"><i>M</i>({<i>红</i>,<i>黄</i>})</span> 只有 0.2，但明确支持红、明确支持黄的份额也算在内，故 <span class="m"><span class="up">Bel</span>({<i>红</i>,<i>黄</i>})=0.3+0+0.2=0.5</span>。</p>
-<figure class="lab" id="lab-04"><div class="lab-head"><span class="lab-no">实验 04</span><h3>哪些支持可以算进区间？</h3></div><div class="lab-body sim" data-sim="bel"></div><figcaption>下界只计完全包含在事件里的集合，上界计所有相交的集合。</figcaption></figure>
-<h3 class="sub-h" id="s43-3"><span class="no">4.3.3</span>例 2　两份证据怎样合成</h3>
-<p>假设颜色只有黑白两种，<span class="m"><i>D</i>={<i>黑</i>,<i>白</i>}</span>。两份相互独立的证据分别给出以下分配。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>来源</th><th class="num">仅黑</th><th class="num">仅白</th><th class="num">黑白暂时分不清</th></tr></thead><tbody><tr><td><span class="m"><i>M</i><sub>1</sub></span></td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.2</td></tr><tr><td><span class="m"><i>M</i><sub>2</sub></span></td><td class="num">0.6</td><td class="num">0.3</td><td class="num">0.1</td></tr></tbody></table></div>
-<p>把第一份证据排成行，第二份排成列。每格做两件事，<strong>用交集决定归到哪一类，用乘积决定这一格有多少</strong>。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th><span class="m"><i>M</i><sub>1</sub></span> 与 <span class="m"><i>M</i><sub>2</sub></span></th><th>黑 0.6</th><th>白 0.3</th><th><span class="m"><i>D</i></span> 0.1</th></tr></thead><tbody><tr><td>黑 0.3</td><td>黑 0.18</td><td>冲突 0.09</td><td>黑 0.03</td></tr><tr><td>白 0.5</td><td>冲突 0.30</td><td>白 0.15</td><td>白 0.05</td></tr><tr><td><span class="m"><i>D</i></span> 0.2</td><td>黑 0.12</td><td>白 0.06</td><td><span class="m"><i>D</i></span> 0.02</td></tr></tbody></table></div>
-<p>第一行第三格，一方确定是黑，另一方只说黑白都有可能。共同允许的结果只剩黑，所以 <span class="m">0.3×0.1=0.03</span> 归到黑。第一行第二格，一方只认黑，另一方只认白，交集为空，所以 <span class="m">0.3×0.3=0.09</span> 算冲突。</p>
-<p>两格冲突共 <span class="m">0.09+0.30=0.39</span>。本章统一用 <span class="m"><i>K</i></span> 表示<strong>扣除冲突后剩下的总量</strong>，本例 <span class="m"><i>K</i>=1-0.39=0.61</span>。把同类格子加起来，再各自除以 0.61，就能让总和恢复为 1。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>归类</th><th>同类相加</th><th class="num">除以 <span class="m"><i>K</i></span> 后</th></tr></thead><tbody><tr><td class="strong">黑</td><td><span class="m">0.18+0.03+0.12=0.33</span></td><td class="num"><span class="m">0.33/0.61≈0.541</span></td></tr><tr><td class="strong">白</td><td><span class="m">0.15+0.05+0.06=0.26</span></td><td class="num"><span class="m">0.26/0.61≈0.426</span></td></tr><tr><td class="strong"><span class="m"><i>D</i></span></td><td><span class="m">0.02</span></td><td class="num"><span class="m">0.02/0.61≈0.033</span></td></tr></tbody></table></div>
-<p>这就是两个基本概率分配函数的<strong>正交和</strong> <span class="m"><i>M</i>=<i>M</i><sub>1</sub>⊕ <i>M</i><sub>2</sub></span>。公式中的 <span class="m"><i>X</i>,<i>Y</i></span> 分别代表行和列的集合。</p>
-<div class="mathscroll"><div class="eq"><i>K</i>=1-<span class="bigop">Σ</span><sub><i>X</i>∩ <i>Y</i>=∅</sub><i>M</i><sub>1</sub>(<i>X</i>)<i>M</i><sub>2</sub>(<i>Y</i>),&emsp;&emsp;
-<i>M</i>(<i>A</i>)=<span class="frac"><span><span class="bigop">Σ</span><sub><i>X</i>∩ <i>Y</i>=<i>A</i></sub><i>M</i><sub>1</sub>(<i>X</i>)<i>M</i><sub>2</sub>(<i>Y</i>)</span><span><i>K</i></span></span>&emsp;(<i>A</i>≠∅).</div></div>
-<p>合成后仍有 <span class="m"><i>M</i>(∅)=0</span>。若 <span class="m"><i>K</i>=0</span>，两份证据完全冲突，不能用这个公式合成。重复抄录同一份观察也不会产生独立的新证据。</p>
-<figure class="lab" id="lab-05"><div class="lab-head"><span class="lab-no">实验 05</span><h3>九格证据合成</h3></div><div class="lab-body sim" data-sim="ds"></div><figcaption>选择一格，检查交集和乘积。冲突的两格不参与归一化。</figcaption></figure>
-<h3 class="sub-h" id="s43-4"><span class="no">4.3.4</span>例 3　从规则和观察算到信任区间</h3>
-<p>沿用原题的简化假设，小王至少有感冒和过敏性鼻炎中的一种。<span class="m"><i>h</i><sub>1</sub></span> 表示只有感冒，<span class="m"><i>h</i><sub>2</sub></span> 表示只有过敏性鼻炎，<span class="m"><i>h</i><sub>3</sub></span> 表示两种都有。取 <span class="m"><i>D</i>={<i>h</i><sub>1</sub>,<i>h</i><sub>2</sub>,<i>h</i><sub>3</sub>}</span>。题中系数用于演示计算。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>观察</th><th class="num">观察强度</th><th class="num">规则给 <span class="m"><i>h</i><sub>1</sub></span> 的系数</th><th class="num">规则给 <span class="m"><i>h</i><sub>2</sub></span> 的系数</th></tr></thead><tbody><tr><td>流鼻涕</td><td class="num">0.9</td><td class="num">0.9</td><td class="num">0.1</td></tr><tr><td>眼发炎</td><td class="num">0.4</td><td class="num">0.8</td><td class="num">0.05</td></tr></tbody></table></div>
-<p><strong>第一步，把每行变成一份分配。</strong> 观察强度乘以规则系数，余量留给全集 <span class="m"><i>D</i></span>。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>来源</th><th><span class="m">{<i>h</i><sub>1</sub>}</span></th><th><span class="m">{<i>h</i><sub>2</sub>}</span></th><th><span class="m"><i>D</i></span></th></tr></thead><tbody><tr><td><span class="m"><i>M</i><sub>1</sub></span></td><td><span class="m">0.9×0.9=0.81</span></td><td><span class="m">0.9×0.1=0.09</span></td><td><span class="m">1-0.81-0.09=0.10</span></td></tr><tr><td><span class="m"><i>M</i><sub>2</sub></span></td><td><span class="m">0.4×0.8=0.32</span></td><td><span class="m">0.4×0.05=0.02</span></td><td><span class="m">1-0.32-0.02=0.66</span></td></tr></tbody></table></div>
-<p>为什么余量不给 <span class="m"><i>h</i><sub>3</sub></span>？“两种都有”是一个明确的判断。证据不足时，三种结果都还可能，应该留给 <span class="m"><i>D</i></span>。</p>
-<p><strong>第二步，按例 2 的九格表合成。</strong> 相互排斥的两格仍是第一行第二列和第二行第一列。</p>
-<div class="mathscroll"><div class="eq"><i>K</i>=1-(0.81×0.02+0.09×0.32)=0.955.</div></div>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>归类</th><th>合并同类格子</th><th class="num">除以 0.955 后</th></tr></thead><tbody><tr><td class="strong"><span class="m">{<i>h</i><sub>1</sub>}</span></td><td><span class="m">0.81×0.32+0.81×0.66+0.10×0.32=0.8258</span></td><td class="num">0.8647</td></tr><tr><td class="strong"><span class="m">{<i>h</i><sub>2</sub>}</span></td><td><span class="m">0.09×0.02+0.09×0.66+0.10×0.02=0.0632</span></td><td class="num">0.0662</td></tr><tr><td class="strong"><span class="m"><i>D</i></span></td><td><span class="m">0.10×0.66=0.066</span></td><td class="num">0.0691</td></tr></tbody></table></div>
-<p><strong>第三步，算上下限。</strong> 这里只有 <span class="m"><i>D</i></span> 里的份额悬而未决。对每个单独的结果，下限取直接分给它的份额，上限再加 0.0691。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>命题</th><th class="num"><span class="m"><span class="up">Bel</span></span></th><th class="num"><span class="m"><span class="up">Pl</span></span></th></tr></thead><tbody><tr><td class="strong">只有感冒 <span class="m"><i>h</i><sub>1</sub></span></td><td class="num">0.8647</td><td class="num">0.9338</td></tr><tr><td class="strong">只有过敏性鼻炎 <span class="m"><i>h</i><sub>2</sub></span></td><td class="num">0.0662</td><td class="num">0.1353</td></tr><tr><td class="strong">两种都有 <span class="m"><i>h</i><sub>3</sub></span></td><td class="num">0</td><td class="num">0.0691</td></tr></tbody></table></div>
-<p>按题设，只有感冒得到的支持最强。<span class="m"><i>h</i><sub>3</sub></span> 虽然没有得到直接支持，上限仍大于 0，说明尚未排除这种可能。</p>
+<h3 class="sub-h" id="s33-1"><span class="no">3.3.1</span>基本定义</h3>
+<p>化子句集时，先把蕴含式 <span class="m"><i>P</i>→ <i>Q</i></span> 改写为 <span class="m">¬ <i>P</i>∨ <i>Q</i></span>。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>术语</th><th>在公式里怎样认</th></tr></thead><tbody><tr><td class="strong">原子公式</td><td><span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span> 或 <span class="m"><i>C</i>(<span class="rm"><span class="up">ds</span></span>)</span> 这样的基本判断</td></tr><tr><td class="strong">文字</td><td>原子公式本身是正文字，如 <span class="m"><i>P</i></span>。在前面加否定号得到负文字，如 <span class="m">¬ <i>P</i></span></td></tr><tr><td class="strong">子句</td><td>用「或」连接文字，如 <span class="m">¬ <i>P</i>∨ <i>Q</i></span>。单个文字也能构成子句</td></tr><tr><td class="strong">子句集</td><td>把要同时成立的子句放在一起，如 <span class="m">{<i>P</i>,¬ <i>P</i>∨ <i>Q</i>}</span></td></tr></tbody></table></div>
+<p><strong>子句内是「或」，子句之间是「且」。</strong> 要让上面的子句集成立，第一条要求 <span class="m"><i>P</i></span> 为真，第二条里的 <span class="m">¬ <i>P</i></span> 就为假，只能靠 <span class="m"><i>Q</i></span> 为真。</p>
+<p>如果找不到任何一种解释能让所有子句同时为真，子句集就<strong>不可满足</strong>。例如 <span class="m">{<i>P</i>,¬ <i>P</i>}</span> 中的两条要求互相矛盾。后面把这对文字消去，什么也没剩下，就得到<strong>空子句</strong> <span class="m"><span class="up">NIL</span></span>。一个子句至少要有一个文字为真才成立，空子句没有这样的文字，所以永假。</p>
+<h3 class="sub-h" id="s33-2"><span class="no">3.3.2</span>化子句集的九个步骤</h3>
+<p>例 2　把下面的公式化成子句集。最外层的 <span class="m">∀ <i>x</i></span> 管整个括号，箭头两边的 <span class="m">∀ <i>y</i></span> 各管一边。</p>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(∀ <i>y</i>)<i>P</i>(<i>x</i>,<i>y</i>)→ ¬(∀ <i>y</i>)(<i>Q</i>(<i>x</i>,<i>y</i>)→ <i>R</i>(<i>x</i>,<i>y</i>))<span class="big">)</span></div></div>
+<ol start="1"><li>消去蕴含。外层箭头把左边整体取反，再与右边相「或」。内层的 <span class="m"><i>Q</i>→ <i>R</i></span> 同样改成 <span class="m">¬ <i>Q</i>∨ <i>R</i></span>。若遇到 <span class="m"><i>P</i>↔ <i>Q</i></span>，先拆成 <span class="m">(<i>P</i>→ <i>Q</i>)∧(<i>Q</i>→ <i>P</i>)</span>。</li></ol>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>¬(∀ <i>y</i>)<i>P</i>(<i>x</i>,<i>y</i>)∨ ¬(∀ <i>y</i>)(¬ <i>Q</i>(<i>x</i>,<i>y</i>)∨ <i>R</i>(<i>x</i>,<i>y</i>))<span class="big">)</span></div></div>
+<ol start="2"><li>把否定号移到原子公式前。「并非所有对象都满足」就是「至少有一个不满足」，所以 <span class="m">¬∀ <i>y</i></span> 变为 <span class="m">∃ <i>y</i>¬</span>。右边再用德·摩根律和双重否定律，<span class="m">¬(¬ <i>Q</i>∨ <i>R</i>)</span> 变成 <span class="m"><i>Q</i>∧¬ <i>R</i></span>。</li></ol>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(∃ <i>y</i>)¬ <i>P</i>(<i>x</i>,<i>y</i>)∨(∃ <i>y</i>)(<i>Q</i>(<i>x</i>,<i>y</i>)∧¬ <i>R</i>(<i>x</i>,<i>y</i>))<span class="big">)</span></div></div>
+<ol start="3"><li>变量标准化。左边使 <span class="m"><i>P</i></span> 不成立的对象和右边使 <span class="m"><i>Q</i></span> 成立、<span class="m"><i>R</i></span> 不成立的对象可以不同。把右边的 <span class="m"><i>y</i></span> 连同量词一起改名为 <span class="m"><i>z</i></span>。</li></ol>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(∃ <i>y</i>)¬ <i>P</i>(<i>x</i>,<i>y</i>)∨(∃ <i>z</i>)(<i>Q</i>(<i>x</i>,<i>z</i>)∧¬ <i>R</i>(<i>x</i>,<i>z</i>))<span class="big">)</span></div></div>
+<ol start="4"><li>消去存在量词。先选定 <span class="m"><i>x</i></span>，才需要为它找相应的 <span class="m"><i>y</i></span> 和 <span class="m"><i>z</i></span>。换一个 <span class="m"><i>x</i></span>，找到的对象也可能跟着变。用两个新函数 <span class="m"><i>f</i>(<i>x</i>)</span> 和 <span class="m"><i>g</i>(<i>x</i>)</span> 分别表示这两个对象。右边的 <span class="m"><i>Q</i></span> 和 <span class="m"><i>R</i></span> 用的是同一个 <span class="m"><i>z</i></span>，两处都要换成 <span class="m"><i>g</i>(<i>x</i>)</span>。</li></ol>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨(<i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>))∧¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>)))<span class="big">)</span></div></div>
+<p>这种替换叫 <strong>Skolem 化</strong>。若存在量词外面有 <span class="m">∀ <i>x</i><sub>1</sub>,…,∀ <i>x</i><sub><i>n</i></sub></span> 管着它，就用新的 Skolem 函数 <span class="m"><i>f</i>(<i>x</i><sub>1</sub>,…,<i>x</i><sub><i>n</i></sub>)</span>。外面没有全称量词时，用一个新常量即可。例 3 会同时用到这两种情况。</p>
+<ol start="5"><li>化为前束形。把剩下的全称量词移至公式最前面，后面不含量词的部分叫母式。本题只剩最外层的 <span class="m">∀ <i>x</i></span>，位置已经合适。</li></ol>
+<ol start="6"><li>化为 Skolem 标准形。母式形如 <span class="m"><i>A</i>∨(<i>B</i>∧ <i>C</i>)</span>。当 <span class="m"><i>A</i></span> 为假，<span class="m"><i>B</i></span> 和 <span class="m"><i>C</i></span> 必须都真，所以要把 <span class="m"><i>A</i></span> 分别与它们相「或」，得到 <span class="m">(<i>A</i>∨ <i>B</i>)∧(<i>A</i>∨ <i>C</i>)</span>。这里被分配到两边的是 <span class="m">¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))</span>。</li></ol>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)<span class="big">(</span>(¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>)))∧(¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>)))<span class="big">)</span></div></div>
+<ol start="7"><li>略去全称量词。子句中的变量默认对所有取值成立。</li></ol>
+<div class="mathscroll"><div class="eq"><span class="big">(</span>¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>))<span class="big">)</span>∧<span class="big">(</span>¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>))<span class="big">)</span></div></div>
+<ol start="8"><li>沿最外层的 <span class="m">∧</span> 拆开，每一部分是一个子句。子句内部的 <span class="m">∨</span> 保留。</li></ol>
+<div class="mathscroll"><div class="eq">{¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>)),&emsp; ¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨¬ <i>R</i>(<i>x</i>,<i>g</i>(<i>x</i>))}</div></div>
+<ol start="9"><li>子句变量标准化。每条子句的变量各自受全称量词约束。把第二条的 <span class="m"><i>x</i></span> 全换成 <span class="m"><i>y</i></span>，函数括号里的也一起换，函数名 <span class="m"><i>f</i>,<i>g</i></span> 保持不变。</li></ol>
+<div class="mathscroll"><div class="eq">{¬ <i>P</i>(<i>x</i>,<i>f</i>(<i>x</i>))∨ <i>Q</i>(<i>x</i>,<i>g</i>(<i>x</i>)),&emsp; ¬ <i>P</i>(<i>y</i>,<i>f</i>(<i>y</i>))∨¬ <i>R</i>(<i>y</i>,<i>g</i>(<i>y</i>))}</div></div>
+<p>第 3 步区分原式里不同量词管的变量，第 9 步区分拆开后不同子句里的变量。两次改名都要保证同一范围内的同一个变量始终同名。</p>
+<figure class="lab" id="lab-03"><div class="lab-head"><span class="lab-no">实验 03</span><h3>九步化成子句集</h3></div><div class="lab-body sim" data-sim="clauses"></div><figcaption>用上一步对照变换前后的量词、括号和变量。</figcaption></figure>
+<p>例 3　把下式化为不含存在量词的前束形。这里要求量词集中到最前面，做到这一步就可以停。</p>
+<div class="mathscroll"><div class="eq">(∃ <i>x</i>)(∀ <i>y</i>)<span class="big">(</span>(∀ <i>z</i>)(<i>P</i>(<i>z</i>)∧¬ <i>Q</i>(<i>x</i>,<i>z</i>))→ <i>R</i>(<i>x</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
+<p>最外层的 <span class="m">∃ <i>x</i></span> 要求先选一个 <span class="m"><i>x</i></span>，再让它对所有 <span class="m"><i>y</i></span> 都适用。用新常量 <span class="m"><i>b</i></span> 代表这个固定对象，原式已有的 <span class="m"><i>a</i></span> 保持不动。</p>
+<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>(∀ <i>z</i>)(<i>P</i>(<i>z</i>)∧¬ <i>Q</i>(<i>b</i>,<i>z</i>))→ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
+<p>消去箭头时，左边整个全称判断都要取反。</p>
+<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>¬(∀ <i>z</i>)(<i>P</i>(<i>z</i>)∧¬ <i>Q</i>(<i>b</i>,<i>z</i>))∨ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
+<p>否定号越过 <span class="m">∀ <i>z</i></span> 后，量词变为 <span class="m">∃ <i>z</i></span>。括号内的 <span class="m">∧</span> 变成 <span class="m">∨</span>，原来的 <span class="m">¬ <i>Q</i></span> 再取反变回 <span class="m"><i>Q</i></span>。</p>
+<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>(∃ <i>z</i>)(¬ <i>P</i>(<i>z</i>)∨ <i>Q</i>(<i>b</i>,<i>z</i>))∨ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
+<p>这次 <span class="m">∃ <i>z</i></span> 在 <span class="m">∀ <i>y</i></span> 的范围内，用新函数 <span class="m"><i>g</i>(<i>y</i>)</span> 替换 <span class="m"><i>z</i></span>。原有的 <span class="m"><i>f</i>(<i>a</i>)</span> 不含 <span class="m"><i>z</i></span>，无需改动。</p>
+<div class="mathscroll"><div class="eq">(∀ <i>y</i>)<span class="big">(</span>¬ <i>P</i>(<i>g</i>(<i>y</i>))∨ <i>Q</i>(<i>b</i>,<i>g</i>(<i>y</i>))∨ <i>R</i>(<i>b</i>,<i>y</i>,<i>f</i>(<i>a</i>))<span class="big">)</span></div></div>
+<p>引入新常量或函数会改变公式中使用的符号。Skolem 化保留的是可满足性，不能把每一步都当作逻辑等价变换。</p>
+<p><strong>定理 3.1</strong> 谓词公式不可满足的充要条件是其子句集不可满足。</p>
 </section>
-<section aria-labelledby="h44">
-<div class="sec-head" id="s44">
-<div class="sec-meta"><span class="sec-no">4.4</span><span class="sec-rule"></span></div>
-<h2 id="h44">模糊推理</h2>
+<section aria-labelledby="h34">
+<div class="sec-head" id="s34">
+<div class="sec-meta"><span class="sec-no">3.4</span><span class="sec-rule"></span></div>
+<h2 id="h34">鲁宾逊归结原理</h2>
 </div>
-<h3 class="sub-h" id="s44-1"><span class="no">4.4.1</span>特征函数与隶属函数</h3>
-<p><strong>隶属度</strong>是 <span class="m">[0,1]</span> 内的数，表示对象符合某个概念的程度。</p>
-<p><strong>特征函数</strong>只取 0 或 1。例如未满 18 岁取 0，从 18 岁起取 1。</p>
-<figure class="lab" id="lab-06"><div class="lab-head"><span class="lab-no">实验 06</span><h3>满 18 岁的分界</h3></div><div class="lab-body sim" data-sim="adult"></div><figcaption>年龄从 17 调到 18，观察函数的跳变。</figcaption></figure>
-<p><strong>隶属函数</strong>允许连续过渡。图中 10 岁、18 岁、25 岁的示意值分别约为 0.1、0.5、1，仅用于说明模糊概念。</p>
-<figure class="lab" id="lab-07"><div class="lab-head"><span class="lab-no">实验 07</span><h3>逐渐成熟的示意曲线</h3></div><div class="lab-body sim" data-sim="fuzzy"></div><figcaption>按讲义的近似读数分段线性插值，仅用于说明隶属程度。</figcaption></figure>
-<p>所有讨论对象组成<strong>论域</strong> <span class="m"><i>U</i></span>。模糊集合 <span class="m"><i>A</i></span> 给每个对象 <span class="m"><i>x</i></span> 指定一个隶属度 <span class="m"><i>μ</i><sub><i>A</i></sub>(<i>x</i>)</span>，这条对应规则叫<strong>隶属函数</strong>。同一个对象可以同时符合多个描述，各个隶属度之和无须等于 1。</p>
-<p>假设温度只有 5 个等级，数字越小越冷。把“温度低”记为 <span class="m"><i>A</i></span>，三种写法记录的是同一组对应关系。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>表示法</th><th>写法</th></tr></thead><tbody><tr><td class="strong">Zadeh 表示法</td><td><span class="m"><i>A</i>=1/1+0.6/2+0.3/3+0/4+0/5</span></td></tr><tr><td class="strong">序偶表示法，按（等级，隶属度）排列</td><td><span class="m"><i>A</i>={(1,1),(2,0.6),(3,0.3),(4,0),(5,0)}</span></td></tr><tr><td class="strong">向量表示法，按等级 1 到 5 排列</td><td><span class="m"><i>A</i>=(1,0.6,0.3,0,0)</span></td></tr></tbody></table></div>
-<p>这里 <span class="m">0.6/2</span> 读作“等级 2 对低温的隶属度为 0.6”。斜杠用来配对，加号用来列举。连续论域也可写作 <span class="m"><span class="bigop">∫</span><sub><i>x</i>∈ <i>U</i></sub><i>μ</i><sub><i>A</i></sub>(<i>x</i>)/<i>x</i></span>，积分号同样只表示汇集所有对应关系。</p>
-<p>隶属函数可根据统计、专家经验、两两比较或已有概念确定，常见形状有三角形、梯形和正态曲线。看到分段函数，先用输入选分支，再代数值。</p>
-<p>例如在年龄论域 <span class="m">[0,200]</span> 上，原题给出“年老” <span class="m"><i>O</i></span> 与“年轻” <span class="m"><i>Y</i></span> 的两条示例曲线。</p>
-<div class="mathscroll"><div class="eq"><i>μ</i><sub><i>O</i></sub>(<i>u</i>)=<span class="mcases"><span class="mcase"><span class="ml">0,</span><span class="mc"><i>u</i>≤50,</span></span><span class="mcase"><span class="ml"><span class="frac"><span>1</span><span>1+(5/(<i>u</i>-50))<sup>2</sup></span></span>,</span><span class="mc"><i>u</i>&gt;50,</span></span></span>&emsp;&emsp;
-<i>μ</i><sub><i>Y</i></sub>(<i>u</i>)=<span class="mcases"><span class="mcase"><span class="ml">1,</span><span class="mc"><i>u</i>≤25,</span></span><span class="mcase"><span class="ml"><span class="frac"><span>1</span><span>1+((<i>u</i>-25)/5)<sup>2</sup></span></span>,</span><span class="mc"><i>u</i>&gt;25.</span></span></span></div></div>
-<p>取 <span class="m"><i>u</i>=30</span>，第一条取上行，<span class="m"><i>μ</i><sub><i>O</i></sub>(30)=0</span>。第二条取下行，<span class="m"><i>μ</i><sub><i>Y</i></sub>(30)=1/(1+1<sup>2</sup>)=0.5</span>。可见“年轻”和“年老”在这里并非互补，不能用 <span class="m">1-<i>μ</i><sub><i>Y</i></sub></span> 代替 <span class="m"><i>μ</i><sub><i>O</i></sub></span>。</p>
-<h3 class="sub-h" id="s44-2"><span class="no">4.4.2</span>模糊集合的运算</h3>
-<p>两个模糊集放在同一论域上，先对齐元素，再逐列算。只有对所有 <span class="m"><i>x</i></span> 都有 <span class="m"><i>μ</i><sub><i>A</i></sub>(<i>x</i>)≤<i>μ</i><sub><i>B</i></sub>(<i>x</i>)</span>，才能说 <span class="m"><i>A</i>⊆ <i>B</i></span>。所有位置都相等，才有 <span class="m"><i>A</i>=<i>B</i></span>。</p>
-<p><strong>例 4　交、并、补。</strong> 已知 <span class="m"><i>A</i>=0.3/<i>x</i><sub>1</sub>+0.5/<i>x</i><sub>2</sub>+0.7/<i>x</i><sub>3</sub>+0.4/<i>x</i><sub>4</sub></span>，<span class="m"><i>B</i>=0.5/<i>x</i><sub>1</sub>+1/<i>x</i><sub>2</sub>+0.8/<i>x</i><sub>3</sub></span>。<span class="m"><i>B</i></span> 没写 <span class="m"><i>x</i><sub>4</sub></span>，在对应位置补 0。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>集合或操作</th><th class="num"><span class="m"><i>x</i><sub>1</sub></span></th><th class="num"><span class="m"><i>x</i><sub>2</sub></span></th><th class="num"><span class="m"><i>x</i><sub>3</sub></span></th><th class="num"><span class="m"><i>x</i><sub>4</sub></span></th></tr></thead><tbody><tr><td><span class="m"><i>A</i></span></td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.7</td><td class="num">0.4</td></tr><tr><td><span class="m"><i>B</i></span></td><td class="num">0.5</td><td class="num">1</td><td class="num">0.8</td><td class="num">0</td></tr><tr><td><span class="m"><span class="bar"><i>A</i></span></span>，用 1 减去 <span class="m"><i>A</i></span></td><td class="num">0.7</td><td class="num">0.5</td><td class="num">0.3</td><td class="num">0.6</td></tr><tr><td><span class="m"><span class="bar"><i>B</i></span></span>，用 1 减去 <span class="m"><i>B</i></span></td><td class="num">0.5</td><td class="num">0</td><td class="num">0.2</td><td class="num">1</td></tr><tr><td><span class="m"><i>A</i>∩ <i>B</i></span>，取小</td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.7</td><td class="num">0</td></tr><tr><td><span class="m"><i>A</i>∪ <i>B</i></span>，取大</td><td class="num">0.5</td><td class="num">1</td><td class="num">0.8</td><td class="num">0.4</td></tr></tbody></table></div>
-<p>看最后一列就能检查有没有补错位。<span class="m"><i>x</i><sub>4</sub></span> 对 <span class="m"><i>A</i></span> 的隶属度为 0.4，对 <span class="m"><i>B</i></span> 为 0，同时符合两者的程度为 0，至少符合一个的程度为 0.4。</p>
-<p><strong>例 5　代数运算与有界运算。</strong> 换一组数据。记同一列中 <span class="m"><i>A</i>,<i>B</i></span> 的隶属度为 <span class="m"><i>a</i>,<i>b</i></span>。</p>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>集合或操作</th><th class="num"><span class="m"><i>x</i><sub>1</sub></span></th><th class="num"><span class="m"><i>x</i><sub>2</sub></span></th><th class="num"><span class="m"><i>x</i><sub>3</sub></span></th><th class="num"><span class="m"><i>x</i><sub>4</sub></span></th><th class="num"><span class="m"><i>x</i><sub>5</sub></span></th></tr></thead><tbody><tr><td><span class="m"><i>A</i></span></td><td class="num">0.2</td><td class="num">0.4</td><td class="num">0.9</td><td class="num">0</td><td class="num">0.5</td></tr><tr><td><span class="m"><i>B</i></span></td><td class="num">0.1</td><td class="num">0</td><td class="num">0.7</td><td class="num">1</td><td class="num">0.3</td></tr><tr><td>代数积 <span class="m"><span class="up">ab</span></span></td><td class="num">0.02</td><td class="num">0</td><td class="num">0.63</td><td class="num">0</td><td class="num">0.15</td></tr><tr><td>代数和 <span class="m"><i>a</i>+<i>b</i>-<span class="up">ab</span></span></td><td class="num">0.28</td><td class="num">0.4</td><td class="num">0.97</td><td class="num">1</td><td class="num">0.65</td></tr><tr><td>有界和 <span class="m"><span class="rm">min</span>(1,<i>a</i>+<i>b</i>)</span></td><td class="num">0.3</td><td class="num">0.4</td><td class="num">1</td><td class="num">1</td><td class="num">0.8</td></tr><tr><td>有界积 <span class="m"><span class="rm">max</span>(0,<i>a</i>+<i>b</i>-1)</span></td><td class="num">0</td><td class="num">0</td><td class="num">0.6</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
-<p>以 <span class="m"><i>x</i><sub>3</sub></span> 为例，先算乘积 <span class="m">0.9×0.7=0.63</span> 和普通和 <span class="m">0.9+0.7=1.6</span>。代数和为 <span class="m">1.6-0.63=0.97</span>。有界和最多取 1，有界积取超过 1 的部分，即 0.6。</p>
-<figure class="lab" id="lab-08"><div class="lab-head"><span class="lab-no">实验 08</span><h3>同一对隶属度的不同运算</h3></div><div class="lab-body sim" data-sim="set"></div><figcaption>试着让两项的和超过 1。</figcaption></figure>
-<h3 class="sub-h" id="s44-3"><span class="no">4.4.3</span>模糊关系与关系矩阵</h3>
-<p>模糊集合描述一个对象有多符合某个概念，<strong>模糊关系</strong>描述一对对象的关联程度。给定两个论域 <span class="m"><i>X</i>,<i>Y</i></span>，关系 <span class="m"><i>R</i></span> 为每一对 <span class="m">(<i>x</i>,<i>y</i>)</span> 指定一个 <span class="m">[0,1]</span> 内的数。离散情况下可以用矩阵记录，行对应 <span class="m"><i>X</i></span>，列对应 <span class="m"><i>Y</i></span>。</p>
-<p><strong>例 6　读矩阵。</strong> 下表的行依次对应身高 140、150、160、170、180 cm，列依次对应体重 40、50、60、70、80 kg。</p>
-<div class="mathscroll"><div class="eq"><i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">1</span><span class="mcell">0.8</span><span class="mcell">0.2</span><span class="mcell">0.1</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.8</span><span class="mcell">1</span><span class="mcell">0.8</span><span class="mcell">0.2</span><span class="mcell">0.1</span></span><span class="mrow"><span class="mcell">0.2</span><span class="mcell">0.8</span><span class="mcell">1</span><span class="mcell">0.8</span><span class="mcell">0.2</span></span><span class="mrow"><span class="mcell">0.1</span><span class="mcell">0.2</span><span class="mcell">0.8</span><span class="mcell">1</span><span class="mcell">0.8</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0.1</span><span class="mcell">0.2</span><span class="mcell">0.8</span><span class="mcell">1</span></span></span><span class="mbr r"></span></span>.</div></div>
-<p>查 170 cm 和 60 kg，先找第 4 行，再找第 3 列，读到 <span class="m"><i>R</i><sub>43</sub>=0.8</span>。同一行第 4 列为 1，说明按题设关系，170 cm 与 70 kg 的关联更强。</p>
-<p><strong>例 7　建矩阵。</strong> 给定 <span class="m"><i>A</i>=(1,0.8,0.5,0.2,0)</span> 和 <span class="m"><i>B</i>=(0.7,1,0.6,0)</span>。按最小算子构造模糊笛卡尔积 <span class="m"><i>R</i>=<i>A</i>× <i>B</i></span>，每格取对应两个数中较小的一个。</p>
-<div class="mathscroll"><div class="eq"><i>R</i><sub><span class="rm">ij</span></sub>=<span class="rm">min</span>(<i>A</i><sub><i>i</i></sub>,<i>B</i><sub><i>j</i></sub>).</div></div>
-<p><span class="m"><i>A</i></span> 有 5 项，<span class="m"><i>B</i></span> 有 4 项，所以先画 5 行 4 列。第 2 行固定用 <span class="m"><i>A</i><sub>2</sub>=0.8</span>，让它依次和 <span class="m"><i>B</i></span> 的四个数比较，得到 <span class="m">0.7,0.8,0.6,0</span>。其余行同理。</p>
-<div class="mathscroll"><div class="eq"><i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.7</span><span class="mcell">1</span><span class="mcell">0.6</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.7</span><span class="mcell">0.8</span><span class="mcell">0.6</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.5</span><span class="mcell">0.5</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.2</span><span class="mcell">0.2</span><span class="mcell">0.2</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span></span></span><span class="mbr r"></span></span>.</div></div>
-<p>第一行的 1 不会压低 <span class="m"><i>B</i></span> 中的任何数，所以第一行正好等于 <span class="m"><i>B</i></span>。最后一行拿 0 比，结果全为 0。</p>
-<figure class="lab" id="lab-09"><div class="lab-head"><span class="lab-no">实验 09</span><h3>逐格构造模糊关系</h3></div><div class="lab-body sim" data-sim="product"></div><figcaption>选择任一格，核对对应行和列的较小值。</figcaption></figure>
-<h3 class="sub-h" id="s44-4"><span class="no">4.4.4</span>模糊关系合成与模糊推理</h3>
-<p><strong>例 8　从 <span class="m"><i>X</i></span> 经过 <span class="m"><i>Y</i></span> 到 <span class="m"><i>Z</i></span>。</strong> 已知 <span class="m"><i>Q</i></span> 描述 <span class="m"><i>X</i></span> 到 <span class="m"><i>Y</i></span> 的关系，<span class="m"><i>R</i></span> 描述 <span class="m"><i>Y</i></span> 到 <span class="m"><i>Z</i></span> 的关系。要求 <span class="m"><i>S</i>=<i>Q</i>∘ <i>R</i></span>，也就是跨过中间的 <span class="m"><i>Y</i></span>，直接描述 <span class="m"><i>X</i></span> 与 <span class="m"><i>Z</i></span> 的关系。</p>
-<div class="mathscroll"><div class="eq"><i>Q</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.6</span><span class="mcell">0.3</span></span><span class="mrow"><span class="mcell">0.7</span><span class="mcell">0.4</span><span class="mcell">1</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0.8</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">1</span><span class="mcell">0.2</span><span class="mcell">0.9</span></span></span><span class="mbr r"></span></span>,&emsp;&emsp;
-<i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.2</span><span class="mcell">1</span></span><span class="mrow"><span class="mcell">0.8</span><span class="mcell">0.4</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.3</span></span></span><span class="mbr r"></span></span>.</div></div>
-<p>先求左上角 <span class="m"><i>S</i><sub>11</sub></span>。从 <span class="m"><i>x</i><sub>1</sub></span> 到 <span class="m"><i>z</i><sub>1</sub></span> 可以经过三个中间点。沿每条路线，两段都要成立，所以取小。三条路线任选一条就行，所以最后取大。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>中间点</th><th class="num"><span class="m"><i>Q</i></span> 第 1 行</th><th class="num"><span class="m"><i>R</i></span> 第 1 列</th><th class="num">两段取小</th></tr></thead><tbody><tr><td><span class="m"><i>y</i><sub>1</sub></span></td><td class="num">0.5</td><td class="num">0.2</td><td class="num">0.2</td></tr><tr><td><span class="m"><i>y</i><sub>2</sub></span></td><td class="num">0.6</td><td class="num">0.8</td><td class="num">0.6</td></tr><tr><td><span class="m"><i>y</i><sub>3</sub></span></td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.3</td></tr></tbody></table></div>
-<p>所以 <span class="m"><i>S</i><sub>11</sub>=<span class="rm">max</span>(0.2,0.6,0.3)=0.6</span>。算右边一格 <span class="m"><i>S</i><sub>12</sub></span>，保留 <span class="m"><i>Q</i></span> 第一行，换成 <span class="m"><i>R</i></span> 第二列，得到 <span class="m"><span class="rm">max</span>(0.5,0.4,0.3)=0.5</span>。</p>
-<p>这叫<strong>最大最小合成</strong>。和普通矩阵乘法一样取一行、一列，逐项运算时把乘法换成取小，把求和换成取大。<span class="m">4×3</span> 与 <span class="m">3×2</span> 合成，结果为 <span class="m">4×2</span>。</p>
-<div class="mathscroll"><div class="eq"><i>S</i><sub><span class="rm">ij</span></sub>=<span class="rm">max</span><sub><i>k</i></sub><span class="rm">min</span>(<i>Q</i><sub><span class="rm">ik</span></sub>,<i>R</i><sub><span class="rm">kj</span></sub>),&emsp;&emsp;
-<i>S</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.6</span><span class="mcell">0.5</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.7</span></span><span class="mrow"><span class="mcell">0.8</span><span class="mcell">0.4</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">1</span></span></span><span class="mbr r"></span></span>.</div></div>
-<p><strong>例 9　给一条规则，换一个输入。</strong> 规则为“如果是 <span class="m"><i>A</i></span>，就推出 <span class="m"><i>B</i></span>”。例 7 已经用规则中的 <span class="m"><i>A</i>,<i>B</i></span> 建好了矩阵 <span class="m"><i>R</i></span>。现在实际观测为 <span class="m"><i>A</i>'=(0.4,0.7,1,0.6,0)</span>，要求实际输出 <span class="m"><i>B</i>'</span>。</p>
-<p>用输入行向量与矩阵合成，<span class="m"><i>B</i>'=<i>A</i>'∘ <i>R</i></span>。输入是 <span class="m">1×5</span>，矩阵是 <span class="m">5×4</span>，输出应有 4 项。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>取例 7 的哪一列</th><th>与 <span class="m"><i>A</i>'</span> 逐项取小</th><th class="num">再取最大</th></tr></thead><tbody><tr><td class="strong">第 1 列</td><td><span class="m">0.4,0.7,0.5,0.2,0</span></td><td class="num">0.7</td></tr><tr><td class="strong">第 2 列</td><td><span class="m">0.4,0.7,0.5,0.2,0</span></td><td class="num">0.7</td></tr><tr><td class="strong">第 3 列</td><td><span class="m">0.4,0.6,0.5,0.2,0</span></td><td class="num">0.6</td></tr><tr><td class="strong">第 4 列</td><td><span class="m">0,0,0,0,0</span></td><td class="num">0</td></tr></tbody></table></div>
-<p>因此 <span class="m"><i>B</i>'=(0.7,0.7,0.6,0)</span>。若有多条规则且输入、输出论域相同，可以先各自建矩阵，再取并集 <span class="m"><i>R</i>=<span class="bigop">⋃</span><sub><i>i</i></sub> <i>R</i><sub><i>i</i></sub></span>，即每个位置保留各矩阵中的最大值。</p>
-<figure class="lab" id="lab-10"><div class="lab-head"><span class="lab-no">实验 10</span><h3>从 X 经 Y 到 Z</h3></div><div class="lab-body sim" data-sim="compose"></div><figcaption>选择结果矩阵的一格，查看例 8 中三条路径的贡献。</figcaption></figure>
-<h3 class="sub-h" id="s44-5"><span class="no">4.4.5</span>模糊决策</h3>
-<p>风门最终要收到一个开度。把一组隶属度转换成一个确定的输出，叫<strong>模糊决策</strong>，也叫解模糊或清晰化。</p>
-<p><strong>最大隶属度法</strong>只看最高处。若 <span class="m">-3,-2,-1</span> 的隶属度都是 0.5，其他位置都为 0，按并列最大值取平均的约定，结果为 <span class="m">(-3-2-1)/3=-2</span>。平均的是三个位置。</p>
-<p><strong>加权平均法</strong>让每个位置按自己的隶属度参与。设候选输出为 <span class="m"><i>u</i><sub><i>i</i></sub></span>，权重为 <span class="m"><i>μ</i><sub><i>i</i></sub></span>，权重之和大于 0 时，取 <span class="m"><i>U</i>=<span class="bigop">Σ</span><sub><i>i</i></sub><i>μ</i><sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub>/<span class="bigop">Σ</span><sub><i>i</i></sub><i>μ</i><sub><i>i</i></sub></span>。</p>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>候选值 <span class="m"><i>u</i><sub><i>i</i></sub></span></th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">合计</th></tr></thead><tbody><tr><td>隶属度 <span class="m"><i>μ</i><sub><i>i</i></sub></span></td><td class="num">0.1</td><td class="num">0.6</td><td class="num">0.5</td><td class="num">0.4</td><td class="num">0.2</td><td class="num">1.8</td></tr><tr><td>乘积 <span class="m"><i>μ</i><sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub></span></td><td class="num">0.2</td><td class="num">1.8</td><td class="num">2</td><td class="num">2</td><td class="num">1.2</td><td class="num">7.2</td></tr></tbody></table></div>
-<p>所以 <span class="m"><i>U</i>=7.2/1.8=4</span>。若全部权重为 0，说明没有得到有效输出，不能直接做除法。</p>
-<p><strong>中位数法</strong>先把候选值从小到大排好，沿着横轴累加隶属度，找累计值达到总量一半的位置。</p>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>候选值</th><th class="num">−4</th><th class="num">−3</th><th class="num">−2</th><th class="num">−1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody><tr><td>第一组</td><td class="num">0.1</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">0</td><td class="num">0.1</td><td class="num">0.2</td><td class="num">0.4</td><td class="num">0.5</td><td class="num">0.1</td></tr><tr><td>第二组</td><td class="num">0.1</td><td class="num">0.5</td><td class="num">0.3</td><td class="num">0.1</td><td class="num">0.1</td><td class="num">0.4</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">0.2</td></tr></tbody></table></div>
-<p>第一组总量为 2，累加到位置 1 时恰好为 1，所以取 1。</p>
-<p>第二组总量为 2.3，一半为 1.15。累加到位置 0 得 1.1，累加到位置 1 得 1.5。按原题的线性插值约定，还差的 0.05 占这段增量 0.4 的八分之一，所以</p>
-<div class="mathscroll"><div class="eq"><i>U</i>=0+<span class="frac"><span>1.15-1.1</span><span>1.5-1.1</span></span>×(1-0)=0.125.</div></div>
-<p>如果题目要求直接选离散位置，取累计值首次达到或超过一半的位置，此时会选 1。计算前要看清是否允许插值。</p>
-<h3 class="sub-h" id="s44-6"><span class="no">4.4.6</span>例 10　温度较低，风门开几档</h3>
-<p>规则是“如果温度低，就把风门开大”。温度和开度各分 5 级。已知实际情况是“温度较低”，先把规则里的“低”和观测到的“较低”分开写。</p>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>等级</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr></thead><tbody><tr><td>规则前提 <span class="m"><i>A</i></span>，温度低</td><td class="num">1</td><td class="num">0.6</td><td class="num">0.3</td><td class="num">0</td><td class="num">0</td></tr><tr><td>规则结论 <span class="m"><i>B</i></span>，风门大</td><td class="num">0</td><td class="num">0</td><td class="num">0.3</td><td class="num">0.6</td><td class="num">1</td></tr><tr><td>实际输入 <span class="m"><i>A</i>'</span>，温度较低</td><td class="num">0.8</td><td class="num">1</td><td class="num">0.6</td><td class="num">0.3</td><td class="num">0</td></tr></tbody></table></div>
-<p><strong>第一步，用规则建矩阵。</strong> 只用前两行，按例 7 逐格取小。例如第 2 行第 5 列为 <span class="m"><span class="rm">min</span>(0.6,1)=0.6</span>。</p>
-<div class="mathscroll"><div class="eq"><i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0.3</span><span class="mcell">0.6</span><span class="mcell">1</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0.3</span><span class="mcell">0.6</span><span class="mcell">0.6</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0.3</span><span class="mcell">0.3</span><span class="mcell">0.3</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span></span></span><span class="mbr r"></span></span>.</div></div>
-<p><strong>第二步，代入实际温度。</strong> 拿第三行 <span class="m"><i>A</i>'</span> 与矩阵每一列做最大最小合成。以第 5 档为例，先和最后一列逐项取小，再取最大。</p>
-<div class="mathscroll"><div class="eq"><i>B</i>'<sub>5</sub>=<span class="rm">max</span>{<span class="rm">min</span>(0.8,1),<span class="rm">min</span>(1,0.6),<span class="rm">min</span>(0.6,0.3),0,0}=0.8.</div></div>
-<p>前两列全为 0，第 3、4 列分别得到 0.3、0.6。于是 <span class="m"><i>B</i>'=(0,0,0.3,0.6,0.8)</span>。</p>
-<p><strong>第三步，确定开度。</strong> 同一个输出向量，按三种方法分别计算。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>判决方法</th><th>计算过程</th><th>结果</th></tr></thead><tbody><tr><td class="strong">最大隶属度</td><td>最高值 0.8 出现在第 5 档</td><td>5 档</td></tr><tr><td class="strong">加权平均</td><td><span class="m">(3×0.3+4×0.6+5×0.8)/(0.3+0.6+0.8)=7.3/1.7</span></td><td>约 4.29，四舍五入取 4 档</td></tr><tr><td class="strong">中位数</td><td>总量的一半为 0.85，第 3 档累计 0.3，第 4 档累计 0.9</td><td>离散取 4 档</td></tr></tbody></table></div>
-<p>中位数法若允许插值，得到 <span class="m">3+(0.85-0.3)/0.6≈3.92</span>，取最近的整档仍为 4。</p>
-<figure class="lab" id="lab-11"><div class="lab-head"><span class="lab-no">实验 11</span><h3>温度怎样决定风门开度</h3></div><div class="lab-body sim" data-sim="fan"></div><figcaption>只改变输入第一级的隶属度，观察五档输出与加权平均值。</figcaption></figure>
+<h3 class="sub-h" id="s34-1"><span class="no">3.4.1</span>基本思想</h3>
+<p><strong>归结</strong>从两个子句中各消去一对互补文字中的一个，再把剩余文字用“或”连接。</p>
+<p>这就是<strong>鲁宾逊归结原理（消解原理）</strong> 的基本思路。先检查子句集中有没有空子句。如果没有，就尝试从已有子句推出新子句。一旦出现空子句，就证明原来的要求无法同时满足。</p>
+<h3 class="sub-h" id="s34-2"><span class="no">3.4.2</span>命题逻辑中的归结原理</h3>
+<p>现在把两条规则连起来。已知 <span class="m"><i>P</i></span> 能推出 <span class="m"><i>Q</i></span>，<span class="m"><i>Q</i></span> 能推出 <span class="m"><i>R</i></span>，还知道 <span class="m"><i>P</i></span> 成立。把它们写成图中的三个子句。</p>
+<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub>=¬ <i>P</i>∨ <i>Q</i>,&emsp;&emsp; <i>C</i><sub>2</sub>=¬ <i>Q</i>∨ <i>R</i>,&emsp;&emsp; <i>C</i><sub>3</sub>=<i>P</i></div></div>
+<figure class="lab" id="lab-04"><div class="lab-head"><span class="lab-no">实验 04</span><h3>消去互补文字</h3></div><div class="lab-body sim" data-sim="resolve"></div><figcaption>每个红色分支对应一对亲本。先消 Q，再消 P。</figcaption></figure>
+<p>沿红线从上往下算。图中 <span class="m"><i>P</i></span> 和 <span class="m"><i>Q</i></span> 左侧贴着字母的短横表示否定。</p>
+<ol><li><span class="m"><i>C</i><sub>1</sub></span> 和 <span class="m"><i>C</i><sub>2</sub></span> 中有 <span class="m"><i>Q</i></span> 和 <span class="m">¬ <i>Q</i></span>。划掉这两个文字，把剩下的 <span class="m">¬ <i>P</i></span> 和 <span class="m"><i>R</i></span> 用「或」连起来，得到 <span class="m"><i>C</i><sub>12</sub>=¬ <i>P</i>∨ <i>R</i></span>。</li><li><span class="m"><i>C</i><sub>12</sub></span> 和 <span class="m"><i>C</i><sub>3</sub></span> 中有 <span class="m">¬ <i>P</i></span> 和 <span class="m"><i>P</i></span>。划掉这一对，<span class="m"><i>C</i><sub>3</sub></span> 没有剩余文字，<span class="m"><i>C</i><sub>12</sub></span> 还剩 <span class="m"><i>R</i></span>，所以 <span class="m"><i>C</i><sub>123</sub>=<i>R</i></span>。</li></ol>
+<p>为什么第一步可以消去 <span class="m"><i>Q</i></span>？若 <span class="m"><i>Q</i></span> 为真，<span class="m"><i>C</i><sub>2</sub></span> 要成立就必须有 <span class="m"><i>R</i></span>。若 <span class="m"><i>Q</i></span> 为假，<span class="m"><i>C</i><sub>1</sub></span> 要成立就必须有 <span class="m">¬ <i>P</i></span>。无论哪种情况，<span class="m">¬ <i>P</i>∨ <i>R</i></span> 都成立。</p>
+<p><strong>定义 3.1（归结）</strong> 同一个原子公式一正一负，称为一对互补文字。从两个亲本子句中各消去这对文字中的一个，把剩余文字用「或」连接，得到的子句叫归结式。用 <span class="m"><i>A</i>,<i>B</i></span> 表示剩余部分，<span class="m"><i>L</i></span> 表示要消去的文字，就有</p>
+<div class="mathscroll"><div class="eq"><i>A</i>∨ <i>L</i>,&emsp;&emsp; ¬ <i>L</i>∨ <i>B</i>&emsp;⟹&emsp; <i>A</i>∨ <i>B</i></div></div>
+<p>一次只消去一对。图中第一步的两个亲本各有两个文字，归结式也有两个文字。只有两边都没剩下文字时才得到 <span class="m"><span class="up">NIL</span></span>。</p>
+<p><strong>定理 3.2</strong> 归结式是两个亲本子句的逻辑结论。凡能让两个亲本同时为真的解释，也一定能让归结式为真。</p>
+<p>得到新子句后，是否保留亲本会影响后续推理。设原子句集为 <span class="m"><i>S</i></span>，处理后为 <span class="m"><i>S</i><sub>1</sub></span>。</p>
+<ul><li><strong>推论 1</strong> 用归结式替换两个亲本，若 <span class="m"><i>S</i><sub>1</sub></span> 不可满足，则 <span class="m"><i>S</i></span> 也不可满足。删除亲本可能丢掉约束，反过来未必成立。</li><li><strong>推论 2</strong> 保留亲本，把归结式加入 <span class="m"><i>S</i></span>，则 <span class="m"><i>S</i><sub>1</sub></span> 与 <span class="m"><i>S</i></span> 同时可满足或同时不可满足。后面做证明时，新子句都追加到原集合里。</li></ul>
+<h3 class="sub-h" id="s34-3"><span class="no">3.4.3</span>谓词逻辑中的归结原理</h3>
+<p>现在一边写着 <span class="m"><i>P</i>(<i>x</i>)</span>，另一边写着 <span class="m">¬ <i>P</i>(<i>a</i>)</span>。它们的正负号相反，但还要确认说的是同一个对象。设 <span class="m"><i>x</i>,<i>y</i></span> 是变量，<span class="m"><i>a</i>,<i>b</i></span> 是常量，来看两个子句。</p>
+<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub>=<i>P</i>(<i>x</i>)∨ <i>Q</i>(<i>x</i>),&emsp;&emsp; <i>C</i><sub>2</sub>=¬ <i>P</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</div></div>
+<p>先暂时放下否定号，比较 <span class="m"><i>P</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>a</i>)</span>。谓词相同，唯一不同的位置是 <span class="m"><i>x</i></span> 和 <span class="m"><i>a</i></span>。用 <span class="m"><i>a</i></span> 替换 <span class="m"><i>x</i></span>，两个原子公式就完全一样了。</p>
+<p>用项替换变量叫<strong>置换</strong>，记作 <span class="m"><i>σ</i>={<i>a</i>/<i>x</i>}</span>，斜线右边是要换掉的变量，左边是换进去的项。使两个表达式变得相同的过程叫<strong>合一</strong>，能做到这一点的置换叫合一置换。</p>
+<p><span class="m">{<i>a</i>/<i>x</i>,<i>b</i>/<i>y</i>}</span> 也能让 <span class="m"><i>P</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>a</i>)</span> 相同，但匹配这两个原子公式根本用不到 <span class="m"><i>y</i></span>。只取 <span class="m">{<i>a</i>/<i>x</i>}</span> 就够了，后续还可以让 <span class="m"><i>y</i></span> 取任意值。其他合一置换都能在它的基础上继续置换得到，这样的置换叫<strong>最一般合一（MGU）</strong>。</p>
+<p>把 <span class="m"><i>σ</i></span> 作用到两个<strong>完整子句</strong>，结果分别记作 <span class="m"><i>C</i><sub>1</sub><i>σ</i></span> 和 <span class="m"><i>C</i><sub>2</sub><i>σ</i></span>。</p>
+<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub><i>σ</i>=<i>P</i>(<i>a</i>)∨ <i>Q</i>(<i>a</i>),&emsp;&emsp; <i>C</i><sub>2</sub><i>σ</i>=¬ <i>P</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</div></div>
+<p><span class="m"><i>Q</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>x</i>)</span> 用的是同一个 <span class="m"><i>x</i></span>，所以也变成了 <span class="m"><i>Q</i>(<i>a</i>)</span>。消去 <span class="m"><i>P</i>(<i>a</i>)</span> 和 <span class="m">¬ <i>P</i>(<i>a</i>)</span> 后得到 <span class="m"><i>Q</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</span>。</p>
+<p><strong>定义 3.2（二元归结式）</strong> 先把两个子句的变量分开命名。若 <span class="m"><i>C</i><sub>1</sub>=<i>A</i>∨ <i>L</i><sub>1</sub></span>，<span class="m"><i>C</i><sub>2</sub>=<i>B</i>∨ <i>L</i><sub>2</sub></span>，且 <span class="m"><i>L</i><sub>1</sub></span> 和 <span class="m">¬ <i>L</i><sub>2</sub></span> 的最一般合一为 <span class="m"><i>σ</i></span>，则二元归结式为</p>
+<div class="mathscroll"><div class="eq"><i>C</i><sub>12</sub>=<i>A</i><i>σ</i>∨ <i>B</i><i>σ</i></div></div>
+<p>这里的 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 代表各自剩下的部分。若两个原子公式的谓词不同，或同一位置出现两个不同的常量符号，就无法通过替换变量使它们相同，需要另选文字。</p>
+<p>例 4　求下面两个子句的二元归结式。这次两个子句里都写了 <span class="m"><i>x</i></span>。</p>
+<div class="mathscroll"><div class="eq"><i>C</i><sub>1</sub>=<i>P</i>(<i>x</i>)∨ <i>Q</i>(<i>a</i>),&emsp;&emsp; <i>C</i><sub>2</sub>=¬ <i>P</i>(<i>b</i>)∨ <i>R</i>(<i>x</i>)</div></div>
+<ol><li>先改名。两条子句各自省略了全称量词，第二条的 <span class="m"><i>x</i></span> 可以独立取值。把它改成 <span class="m"><i>y</i></span>，得到 <span class="m"><i>C</i><sub>2</sub>=¬ <i>P</i>(<i>b</i>)∨ <i>R</i>(<i>y</i>)</span>。</li><li>找一正一负的 <span class="m"><i>P</i></span>，比较 <span class="m"><i>P</i>(<i>x</i>)</span> 和 <span class="m"><i>P</i>(<i>b</i>)</span>，得到 <span class="m"><i>σ</i>={<i>b</i>/<i>x</i>}</span>。</li><li>整句替换后，<span class="m"><i>C</i><sub>1</sub><i>σ</i>=<i>P</i>(<i>b</i>)∨ <i>Q</i>(<i>a</i>)</span>，<span class="m"><i>C</i><sub>2</sub><i>σ</i>=¬ <i>P</i>(<i>b</i>)∨ <i>R</i>(<i>y</i>)</span>。</li><li>消去 <span class="m"><i>P</i>(<i>b</i>)</span> 和 <span class="m">¬ <i>P</i>(<i>b</i>)</span>，把两边剩下的文字连起来。</li></ol>
+<div class="mathscroll"><div class="eq"><i>C</i><sub>12</sub>=<i>Q</i>(<i>a</i>)∨ <i>R</i>(<i>y</i>)</div></div>
+<p>如果跳过改名，把第二条里的 <span class="m"><i>x</i></span> 也换成 <span class="m"><i>b</i></span>，结果就只剩 <span class="m"><i>Q</i>(<i>a</i>)∨ <i>R</i>(<i>b</i>)</span> 这个特例。原本能对任意 <span class="m"><i>y</i></span> 成立的结论被限制住了。</p>
+<figure class="lab" id="lab-05"><div class="lab-head"><span class="lab-no">实验 05</span><h3>两个 x 一定指同一个对象吗？</h3></div><div class="lab-body sim" data-sim="subst"></div><figcaption>比较保留变量独立性和误把同名变量绑定在一起的结果。</figcaption></figure>
+</section>
+<section aria-labelledby="h35">
+<div class="sec-head" id="s35">
+<div class="sec-meta"><span class="sec-no">3.5</span><span class="sec-rule"></span></div>
+<h2 id="h35">归结反演</h2>
+</div>
+<h3 class="sub-h" id="s35-1"><span class="no">3.5.1</span>归结演绎推理的思路</h3>
+<p><strong>归结反演</strong>把待证结论的否定加入前提。若能归结出空子句，说明前提与该否定不能同时成立。</p>
+<p>把全部前提的合取记作 <span class="m"><i>F</i>=<i>P</i><sub>1</sub>∧⋯∧ <i>P</i><sub><i>n</i></sub></span>，目标记作 <span class="m"><i>Q</i></span>。第 2 章的反证法给出了<strong>归结反演</strong>的依据。符号 <span class="m">⊨</span> 表示逻辑蕴涵。</p>
+<div class="mathscroll"><div class="eq"><i>F</i>⊨ <i>Q</i>&emsp;⟺&emsp; <i>F</i>∧¬ <i>Q</i><span class="rm"> 不可满足</span></div></div>
+<p>由定理 3.1，可以把右边的公式化成子句集 <span class="m"><i>S</i></span>，再检查能否推出空子句。含变量的子句可以代入很多不同对象，为什么证明矛盾只需要有限步？</p>
+<p>假设子句里有常量 <span class="m"><i>a</i></span> 和一元函数 <span class="m"><i>f</i></span>，不断把已有的项代入 <span class="m"><i>f</i></span>，就能得到 <span class="m"><i>a</i>,<i>f</i>(<i>a</i>),<i>f</i>(<i>f</i>(<i>a</i>)),…</span>。从全部常量出发，用全部函数符号这样构造出的无变量项组成<strong>海伯伦域</strong>。若原来没有常量，就先引入一个新常量。</p>
+<p>把子句里的变量都换成域中的项，同一变量各处取值一致，就得到<strong>基例子句</strong>。例如 <span class="m"><i>P</i>(<i>x</i>)∨ <i>Q</i>(<i>x</i>)</span> 的一个基例是 <span class="m"><i>P</i>(<i>f</i>(<i>a</i>))∨ <i>Q</i>(<i>f</i>(<i>a</i>))</span>。</p>
+<p><strong>海伯伦定理</strong> 子句集不可满足，当且仅当它的全部基例中有有限个已经无法同时成立。</p>
+<figure class="lab" id="lab-06"><div class="lab-head"><span class="lab-no">实验 06</span><h3>给全称变量代入具体的项</h3></div><div class="lab-body sim" data-sim="ground"></div><figcaption>以 P(x) 和 ¬P(f(a)) 为例，寻找一对相互矛盾的基例。</figcaption></figure>
+<p>一阶逻辑中，采用完备的归结演绎（必要时合并同一子句内可合一的同号文字），子句集不可满足当且仅当存在推出空子句的有限证明。合一可以按需要确定变量的取值。搜索可能一直进行下去，暂时没找到空子句，还不能判定子句集可满足。</p>
+<h3 class="sub-h" id="s35-2"><span class="no">3.5.2</span>用归结反演证明定理的步骤</h3>
+<p>例 5　公司面试了 <span class="m"><i>A</i>,<i>B</i>,<i>C</i></span> 三人，至少录取一人。如果录取 <span class="m"><i>A</i></span> 且不录取 <span class="m"><i>B</i></span>，就一定录取 <span class="m"><i>C</i></span>。如果录取 <span class="m"><i>B</i></span>，也一定录取 <span class="m"><i>C</i></span>。证明公司一定录取 <span class="m"><i>C</i></span>。</p>
+<p>先分两种情况想。录取 <span class="m"><i>B</i></span> 就得录取 <span class="m"><i>C</i></span>。不录取 <span class="m"><i>B</i></span> 时，至少要录取 <span class="m"><i>A</i></span> 或 <span class="m"><i>C</i></span>，其中录取 <span class="m"><i>A</i></span> 又会要求录取 <span class="m"><i>C</i></span>。下面用归结把这两种情况合在一起处理。</p>
+<p>第一步，用 <span class="m"><i>P</i>(<i>x</i>)</span> 表示录取 <span class="m"><i>x</i></span>，按题意写出前提。</p>
+<div class="mathscroll"><div class="eq">(1)&emsp; <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
+<div class="mathscroll"><div class="eq">(2)&emsp; (<i>P</i>(<i>A</i>)∧¬ <i>P</i>(<i>B</i>))→ <i>P</i>(<i>C</i>)</div></div>
+<div class="mathscroll"><div class="eq">(3)&emsp; <i>P</i>(<i>B</i>)→ <i>P</i>(<i>C</i>)</div></div>
+<p>第二步，保留全部前提，只把待证的 <span class="m"><i>P</i>(<i>C</i>)</span> 取反。</p>
+<div class="mathscroll"><div class="eq">(4)&emsp; ¬ <i>P</i>(<i>C</i>)</div></div>
+<p>第三步，把四条公式化为子句。（2）的前件有两个条件，消去箭头时要把整个括号取反。<span class="m">¬(<i>P</i>(<i>A</i>)∧¬ <i>P</i>(<i>B</i>))</span> 展开后是 <span class="m">¬ <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)</span>，所以 <span class="m"><i>P</i>(<i>B</i>)</span> 前面是正号。</p>
+<div class="mathscroll"><div class="eq">(1)&emsp; <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
+<div class="mathscroll"><div class="eq">(2)&emsp; ¬ <i>P</i>(<i>A</i>)∨ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
+<div class="mathscroll"><div class="eq">(3)&emsp; ¬ <i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</div></div>
+<div class="mathscroll"><div class="eq">(4)&emsp; ¬ <i>P</i>(<i>C</i>)</div></div>
+<p>第四步，每得到一条归结式就给它编号，加入子句集，直到出现空子句。</p>
+<figure class="lab" id="lab-07"><div class="lab-head"><span class="lab-no">实验 07</span><h3>反设不录取 C，会发生什么？</h3></div><div class="lab-body sim" data-sim="hire"></div><figcaption>依次消去 A、B、C。相同的文字只保留一份。</figcaption></figure>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>亲本</th><th>消去哪一对</th><th>合并重复文字后的结果</th></tr></thead><tbody><tr><td class="strong">（1）与（2）</td><td><span class="m"><i>P</i>(<i>A</i>)</span> 与 <span class="m">¬ <i>P</i>(<i>A</i>)</span></td><td>（5）<span class="m"><i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</span></td></tr><tr><td class="strong">（5）与（3）</td><td><span class="m"><i>P</i>(<i>B</i>)</span> 与 <span class="m">¬ <i>P</i>(<i>B</i>)</span></td><td>（6）<span class="m"><i>P</i>(<i>C</i>)</span></td></tr><tr><td class="strong">（6）与（4）</td><td><span class="m"><i>P</i>(<i>C</i>)</span> 与 <span class="m">¬ <i>P</i>(<i>C</i>)</span></td><td>（7）<span class="m"><span class="up">NIL</span></span></td></tr></tbody></table></div>
+<p>第一行划掉与 <span class="m"><i>A</i></span> 有关的文字后，两边各剩一份 <span class="m"><i>P</i>(<i>B</i>)∨ <i>P</i>(<i>C</i>)</span>。同一句话用「或」重复两遍，真假不变，所以只写一份。第二行同理，两份 <span class="m"><i>P</i>(<i>C</i>)</span> 合成一份。最后一行两边都没有剩余文字，说明「不录取 <span class="m"><i>C</i></span>」与前提矛盾，公司一定录取 <span class="m"><i>C</i></span>。</p>
+</section>
+<section aria-labelledby="h36">
+<div class="sec-head" id="s36">
+<div class="sec-meta"><span class="sec-no">3.6</span><span class="sec-rule"></span></div>
+<h2 id="h36">归结求解</h2>
+</div>
+<p>例 6　王先生是小李的老师，小李与小张是同班同学。已知同班同学中，一人的老师也是另一人的老师。小张的老师是谁？</p>
+<p>用 <span class="m"><i>T</i>(<i>x</i>,<i>y</i>)</span> 表示 <span class="m"><i>x</i></span> 是 <span class="m"><i>y</i></span> 的老师，用 <span class="m"><i>C</i>(<i>x</i>,<i>y</i>)</span> 表示两人是同班同学。</p>
+<p>先把两条事实写出来。老师放在 <span class="m"><i>T</i></span> 的第一个位置，学生放在第二个位置。</p>
+<div class="mathscroll"><div class="eq">(1)&emsp; <i>T</i>(<span class="up">Wang</span>,<span class="up">Li</span>)</div></div>
+<div class="mathscroll"><div class="eq">(2)&emsp; <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)</div></div>
+<p>同班规则里有三个人。<span class="m"><i>x</i>,<i>y</i></span> 是同学，<span class="m"><i>z</i></span> 是 <span class="m"><i>x</i></span> 的老师，要推出 <span class="m"><i>z</i></span> 也是 <span class="m"><i>y</i></span> 的老师。</p>
+<div class="mathscroll"><div class="eq">(∀ <i>x</i>)(∀ <i>y</i>)(∀ <i>z</i>)<span class="big">(</span>(<i>C</i>(<i>x</i>,<i>y</i>)∧ <i>T</i>(<i>z</i>,<i>x</i>))→ <i>T</i>(<i>z</i>,<i>y</i>)<span class="big">)</span></div></div>
+<p>消去箭头，两个条件分别取反，结论保留正号，得到子句（3）。</p>
+<div class="mathscroll"><div class="eq">(3)&emsp; ¬ <i>C</i>(<i>x</i>,<i>y</i>)∨¬ <i>T</i>(<i>z</i>,<i>x</i>)∨ <i>T</i>(<i>z</i>,<i>y</i>)</div></div>
+<p>要问「谁是小张的老师」，就把未知的名字放在 <span class="m"><i>T</i></span> 的第一个位置，写成 <span class="m"><i>T</i>(<i>u</i>,<span class="up">Zhang</span>)</span>。如果只加入 <span class="m">¬ <i>T</i>(<i>u</i>,<span class="up">Zhang</span>)</span>，最后消去这对文字时，老师的名字也跟着消失了。</p>
+<p>把同一个 <span class="m"><i>u</i></span> 再写进一个新的答案文字 <span class="m"><span class="up">ANSWER</span>(<i>u</i>)</span>，就能保留名字。子句（4）省略了全称量词 <span class="m">∀ <i>u</i></span>。</p>
+<div class="mathscroll"><div class="eq">(4)&emsp; ¬ <i>T</i>(<i>u</i>, <span class="up">Zhang</span>)∨ <span class="up">ANSWER</span>(<i>u</i>)</div></div>
+<figure class="lab" id="lab-08"><div class="lab-head"><span class="lab-no">实验 08</span><h3>让答案文字带出老师的名字</h3></div><div class="lab-body sim" data-sim="teacher"></div><figcaption>红线连接本步亲本。置换必须应用到完整子句。</figcaption></figure>
+<p>沿图中的红线算三次。每次先按参数位置确定置换，再把置换应用到两个完整子句。</p>
+<p>第一步，将（1）的 <span class="m"><i>T</i>(<span class="up">Wang</span>,<span class="up">Li</span>)</span> 与（3）中的 <span class="m">¬ <i>T</i>(<i>z</i>,<i>x</i>)</span> 配对。第一个位置要求 <span class="m"><i>z</i></span> 取 <span class="m"><span class="up">Wang</span></span>，第二个位置要求 <span class="m"><i>x</i></span> 取 <span class="m"><span class="up">Li</span></span>，所以 <span class="m"><i>σ</i><sub>1</sub>={<span class="up">Wang</span>/<i>z</i>,<span class="up">Li</span>/<i>x</i>}</span>。代入（3）得到</p>
+<div class="mathscroll"><div class="eq">¬ <i>C</i>(<span class="up">Li</span>,<i>y</i>)∨¬ <i>T</i>(<span class="up">Wang</span>,<span class="up">Li</span>)∨ <i>T</i>(<span class="up">Wang</span>,<i>y</i>)</div></div>
+<p>与（1）消去一对 <span class="m"><i>T</i></span> 后，还不知道另一位同学是谁，先保留 <span class="m"><i>y</i></span>。</p>
+<div class="mathscroll"><div class="eq">(5)&emsp; ¬ <i>C</i>(<span class="up">Li</span>,<i>y</i>)∨ <i>T</i>(<span class="up">Wang</span>,<i>y</i>)</div></div>
+<p>第二步，将（5）的 <span class="m"><i>T</i>(<span class="up">Wang</span>,<i>y</i>)</span> 与（4）的 <span class="m">¬ <i>T</i>(<i>u</i>,<span class="up">Zhang</span>)</span> 配对。老师的位置给出 <span class="m"><i>u</i>=<span class="up">Wang</span></span>，学生的位置给出 <span class="m"><i>y</i>=<span class="up">Zhang</span></span>。应用 <span class="m"><i>σ</i><sub>2</sub>={<span class="up">Wang</span>/<i>u</i>,<span class="up">Zhang</span>/<i>y</i>}</span> 后，两条子句分别变成</p>
+<div class="mathscroll"><div class="eq">¬ <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)∨ <i>T</i>(<span class="up">Wang</span>,<span class="up">Zhang</span>)</div></div>
+<div class="mathscroll"><div class="eq">¬ <i>T</i>(<span class="up">Wang</span>,<span class="up">Zhang</span>)∨ <span class="up">ANSWER</span>(<span class="up">Wang</span>)</div></div>
+<p>消去一对 <span class="m"><i>T</i></span> 后，王先生的名字留在了答案文字里。</p>
+<div class="mathscroll"><div class="eq">(6)&emsp; ¬ <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)∨ <span class="up">ANSWER</span>(<span class="up">Wang</span>)</div></div>
+<p>第三步，（6）还带着一个条件，需要确认小李和小张确实同班。（2）正好给出 <span class="m"><i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)</span>，与（6）中的 <span class="m">¬ <i>C</i>(<span class="up">Li</span>,<span class="up">Zhang</span>)</span> 直接互补。消去后只剩图中的绿色方框。</p>
+<div class="mathscroll"><div class="eq">(7)&emsp; <span class="up">ANSWER</span>(<span class="up">Wang</span>)</div></div>
+<p>因此王先生是小张的老师。题目没有限定每人只有一位老师，这次归结找到了一个能由前提证实的答案。</p>
 </section>
 
-<div class="quiz" data-answer="b" data-explain="先取 max(0, −0.6)，再乘规则强度。"><div class="quiz-q"><span class="tag">自测 1</span>证据可信度为 −0.6，强度为 0.8，这条规则贡献多少？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>−0.48</button><button class="quiz-opt" data-k="b"><span class="k">B</span>0</button><button class="quiz-opt" data-k="c"><span class="k">C</span>0.48</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="a" data-explain="没有额外证据，不能指定集合内的比例。"><div class="quiz-q"><span class="tag">自测 2</span>只知道灯是红或黄，支持应当分给谁？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>集合 {红, 黄}</button><button class="quiz-opt" data-k="b"><span class="k">B</span>全部给红</button><button class="quiz-opt" data-k="c"><span class="k">C</span>红黄平分</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="c" data-explain="取三个候选值的最大值。"><div class="quiz-q"><span class="tag">自测 3</span>最大最小合成中，某格的三条路径取小后是 0.2、0.5、0.3，结果是多少？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>0.2</button><button class="quiz-opt" data-k="b"><span class="k">B</span>1</button><button class="quiz-opt" data-k="c"><span class="k">C</span>0.5</button></div><div class="quiz-ans" aria-live="polite"></div></div>
+<div class="quiz" data-answer="b" data-explain="若 P 成立，就会与 ¬Q 冲突。"><div class="quiz-q"><span class="tag">自测 1</span>已知 P → Q 和 ¬Q，能推出什么？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>P</button><button class="quiz-opt" data-k="b"><span class="k">B</span>¬P</button><button class="quiz-opt" data-k="c"><span class="k">C</span>Q</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="a" data-explain="每个 x 可以对应不同的见证。"><div class="quiz-q"><span class="tag">自测 2</span>∀x ∃y R(x,y) 中，怎样保留 y 对 x 的依赖？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>用新函数 f(x)</button><button class="quiz-opt" data-k="b"><span class="k">B</span>用同一个常量 a</button><button class="quiz-opt" data-k="c"><span class="k">C</span>直接删掉 y</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="c" data-explain="不存在前提全真而结论为假的解释。"><div class="quiz-q"><span class="tag">自测 3</span>加入结论的否定后推出 NIL，说明什么？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>前提必然全假</button><button class="quiz-opt" data-k="b"><span class="k">B</span>结论永假</button><button class="quiz-opt" data-k="c"><span class="k">C</span>原前提蕴涵结论</button></div><div class="quiz-ans" aria-live="polite"></div></div>
 
 
+      <div class="quiz" id="quiz-4" data-answer="c" data-explain="消去 Q 和 ¬Q 后，剩下的 ¬P 与 R 用析取连接。两边仍有剩余文字，所以得不到空子句。">
+      <div class="quiz-q"><span class="tag">自测 4</span><span>把 ¬P ∨ Q 与 ¬Q ∨ R 中的互补文字消去，得到哪个子句？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 4 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>¬P ∧ R</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>NIL</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>¬P ∨ R</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
+    <div class="quiz" id="quiz-5" data-answer="a" data-explain="从目标 Q 出发，把规则的前件 P 作为待证子目标，属于目标驱动的逆向推理。">
+      <div class="quiz-q"><span class="tag">自测 5</span><span>要证明 Q，先找出规则 P → Q，再检查 P 能否成立。这是哪种推理方向？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 5 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>逆向推理</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>正向推理</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>双向推理</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
   </main>
 </div>
 
@@ -1045,31 +1087,29 @@ table.data td .tf.na{color:var(--muted)}
 <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="本章目录" hidden>
   <div class="dt"><span>本章目录</span><button type="button">关闭</button></div>
   <div class="mtoc">
-            <a href="#s41" data-t="s41"><span>4.1</span>不确定性的来源</a>
-        <a href="#s42" data-t="s42"><span>4.2</span>可信度方法</a>
-        <a href="#s42-1" data-t="s42-1"><span>4.2.1</span>规则强度与证据可信度</a>
-        <a href="#s42-2" data-t="s42-2"><span>4.2.2</span>组合条件的可信度</a>
-        <a href="#s42-3" data-t="s42-3"><span>4.2.3</span>单条规则的可信度传递</a>
-        <a href="#s42-4" data-t="s42-4"><span>4.2.4</span>多条规则的可信度合成</a>
-        <a href="#s42-5" data-t="s42-5"><span>4.2.5</span>例 1　五条规则从哪条开始算</a>
-        <a href="#s43" data-t="s43"><span>4.3</span>证据理论</a>
-        <a href="#s43-1" data-t="s43-1"><span>4.3.1</span>识别框架与基本概率分配</a>
-        <a href="#s43-2" data-t="s43-2"><span>4.3.2</span>信任函数与似然函数</a>
-        <a href="#s43-3" data-t="s43-3"><span>4.3.3</span>例 2　两份证据怎样合成</a>
-        <a href="#s43-4" data-t="s43-4"><span>4.3.4</span>例 3　从规则和观察算到信任区间</a>
-        <a href="#s44" data-t="s44"><span>4.4</span>模糊推理</a>
-        <a href="#s44-1" data-t="s44-1"><span>4.4.1</span>特征函数与隶属函数</a>
-        <a href="#s44-2" data-t="s44-2"><span>4.4.2</span>模糊集合的运算</a>
-        <a href="#s44-3" data-t="s44-3"><span>4.4.3</span>模糊关系与关系矩阵</a>
-        <a href="#s44-4" data-t="s44-4"><span>4.4.4</span>模糊关系合成与模糊推理</a>
-        <a href="#s44-5" data-t="s44-5"><span>4.4.5</span>模糊决策</a>
-        <a href="#s44-6" data-t="s44-6"><span>4.4.6</span>例 10　温度较低，风门开几档</a>
+            <a href="#s31" data-t="s31"><span>3.1</span>推理的基本概念</a>
+        <a href="#s31-1" data-t="s31-1"><span>3.1.1</span>推理的定义</a>
+        <a href="#s31-2" data-t="s31-2"><span>3.1.2</span>推理方式及其分类</a>
+        <a href="#s31-3" data-t="s31-3"><span>3.1.3</span>推理的方向</a>
+        <a href="#s31-4" data-t="s31-4"><span>3.1.4</span>冲突消解策略</a>
+        <a href="#s32" data-t="s32"><span>3.2</span>自然演绎推理</a>
+        <a href="#s33" data-t="s33"><span>3.3</span>谓词公式与子句集</a>
+        <a href="#s33-1" data-t="s33-1"><span>3.3.1</span>基本定义</a>
+        <a href="#s33-2" data-t="s33-2"><span>3.3.2</span>化子句集的九个步骤</a>
+        <a href="#s34" data-t="s34"><span>3.4</span>鲁宾逊归结原理</a>
+        <a href="#s34-1" data-t="s34-1"><span>3.4.1</span>基本思想</a>
+        <a href="#s34-2" data-t="s34-2"><span>3.4.2</span>命题逻辑中的归结原理</a>
+        <a href="#s34-3" data-t="s34-3"><span>3.4.3</span>谓词逻辑中的归结原理</a>
+        <a href="#s35" data-t="s35"><span>3.5</span>归结反演</a>
+        <a href="#s35-1" data-t="s35-1"><span>3.5.1</span>归结演绎推理的思路</a>
+        <a href="#s35-2" data-t="s35-2"><span>3.5.2</span>用归结反演证明定理的步骤</a>
+        <a href="#s36" data-t="s36"><span>3.6</span>归结求解</a>
 
   </div>
 </div>
 
-<footer class="foot"><a href="03 确定性推理方法.html">03 确定性推理方法</a><a href="05 搜索求解策略.html">05 搜索求解策略</a>
-  <span>人工智能导论 · 04 不确定性推理方法</span>
+<footer class="foot"><a href="02 知识表示与知识图谱.html">02 知识表示与知识图谱</a><a href="04 不确定性推理方法.html">04 不确定性推理方法</a>
+  <span>人工智能导论 · 03 确定性推理方法</span>
   <span><a href="#top">回到开头 ↑</a></span>
 </footer>
 
@@ -1348,7 +1388,7 @@ function h(str) {
 
 
 (() => {
-const chapter=4, range=n=>Array.from({length:n},(_,i)=>i), fmt=x=>+x.toFixed(4), min=Math.min,max=Math.max;
+const chapter=3, range=n=>Array.from({length:n},(_,i)=>i), fmt=x=>+x.toFixed(4), min=Math.min,max=Math.max;
 const tag=(s,c='part')=>`<div class="${c}">${s}</div>`, parts=a=>tag(a.map(x=>tag(x)).join(''),'parts'), bars=(a,names)=>a.map((v,i)=>`<div class="barrow">${names[i]}<span><i style="width:${v*100}%"></i></span>${fmt(v)}</div>`).join('');
 const svg=(w,h,s)=>`<div class="diagram"><svg viewBox="0 0 ${w} ${h}" style="min-width: ${w}px;max-width:${w*1.35}px">${s}</svg></div>`, txt=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`, seg=(x,y,X,Y,on=false,dash=false)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="var(--${on?'accent':'line-2'})" stroke-width="${on?3:1.6}" ${dash?'stroke-dasharray="5 4"':''}/>`;
 function tree(levels,edges,hot=[],details={},width=620,gap=78,box=52){

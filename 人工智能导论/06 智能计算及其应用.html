@@ -607,6 +607,8 @@ table.fsp .rowhead .nb{display:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+.example{margin-top:22px}.example summary{color:var(--accent-2);cursor:pointer;font-weight:600;font-size:15px;padding:10px 0;border-block:1px solid var(--line)}.example .hero-figure{margin-top:12px}.sec-head{margin-top:56px}.hero+.toc-mobile+section .sec-head{margin-top:36px}.toc a,.toc a.sub{line-height:1.55}.quiz-opt{overflow-wrap:anywhere}
+@media(max-width:1023px){.toc-fab{top:8px;bottom:auto;right:16px;box-shadow:none;padding:6px 13px;min-height:40px}.topbar-right{padding-right:94px}.topbar{gap:4px}.brand-ch,.brand-sep{display:none}}
 </style>
 </head>
 <body>
@@ -644,9 +646,8 @@ table.fsp .rowhead .nb{display:none}
       <a href="#s64" data-t="s64"><span class="n">6.4</span><span>流水车间调度</span></a>
       <a class="sub" href="#s64-1" data-t="s64-1"><span class="n">6.4.1</span><span>算完工时间</span></a>
       <a class="sub" href="#s64-2" data-t="s64-2"><span class="n">6.4.2</span><span>交给遗传算法</span></a>
-      <a href="#recap" data-t="recap"><span class="n">小结</span><span>本章回顾</span></a>
     </nav>
-    <div class="rail-foot">全部数字均可手算复核<br>交互实验 17 个 · 自测 3 题</div>
+      <div class="rail-foot">交互实验 17 个 · 自测 5 题</div>
   </aside>
 
   <main class="sheet" id="content">
@@ -655,12 +656,13 @@ table.fsp .rowhead .nb{display:none}
         <span class="kicker-no">06</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论 · 进化计算</span>
       </div>
       <h1 id="hero-title">智能计算及其应用</h1>
-      <p class="lede">五件工件、四台机器，每道工序的用时一点没变。只是把排队顺序从 <code>1 2 3 4 5</code> 换成 <code>4 2 5 1 3</code>，整批活就从 286 缩到 213。省下的 73 不在机器上，而在“等”上。这一章从这个 73 讲起：怎样把一种排法写成一串符号，怎样让好方案留下后代，又怎样在 120 种排法里找到最短的那一个。</p>
+      <p class="lede">智能计算利用搜索和优化方法求解复杂问题。本章介绍遗传算法如何表示候选解、评价适应度，并通过选择、交叉和变异改进种群。</p>
       <div class="hero-tags" aria-label="本章关键词"><span>进化算法</span><span>遗传算法</span><span>流水车间调度</span></div>
 
+      <details class="example"><summary>交互示例 · 工件顺序与总工期</summary>
       <figure class="hero-figure" aria-labelledby="hero-fig-title">
         <div class="hero-top">
-          <h2 id="hero-fig-title">同一批活 · 两种排队</h2>
+          <h2 id="hero-fig-title">两种加工顺序的甘特图</h2>
           <div class="seg" role="group" aria-label="选择排队顺序">
             <button type="button" data-hero-order="12345" aria-pressed="false">按编号 1→5</button>
             <button type="button" data-hero-order="42513" aria-pressed="true">4→2→5→1→3</button>
@@ -673,8 +675,8 @@ table.fsp .rowhead .nb{display:none}
             <div class="ro-delta" id="hero-delta">比 <b>286</b> 少 <b>73</b> 个时间单位</div>
           </div>
         </div>
-        <figcaption>四行是四台机器，色块上的数字是工件编号，横向长度是加工用时，空白斜纹是机器在等。点上面的按钮换一种排队，看色块怎样挪动、空白怎样变多或变少。</figcaption>
-      </figure>
+      <figcaption>每行代表一台机器，色块长度表示加工时间，斜纹表示空闲时间。切换排列，比较总工期。</figcaption>
+      </figure></details>
     </section>
 
     <details class="toc-mobile">
@@ -697,7 +699,6 @@ table.fsp .rowhead .nb{display:none}
         <a href="#s64"><span>6.4</span>流水车间调度</a>
         <a href="#s64-1"><span>6.4.1</span>算完工时间</a>
         <a href="#s64-2"><span>6.4.2</span>交给遗传算法</a>
-        <a href="#recap"><span>小结</span>本章回顾</a>
       </div>
     </details>
 
@@ -705,26 +706,13 @@ table.fsp .rowhead .nb{display:none}
     <section aria-labelledby="h61">
       <div class="sec-head" id="s61">
         <div class="sec-meta"><span class="sec-no">6.1</span><span class="sec-tag">Evolutionary algorithm</span><span class="sec-rule"></span></div>
-        <h2 id="h61">进化算法怎样找出好方案</h2>
-        <p class="sec-why">先看懂要解决什么问题：为什么“换个顺序就能省 73”，以及为什么不能把每种顺序都试一遍。</p>
+        <h2 id="h61">进化算法与优化问题</h2>
       </div>
 
-      <div class="goal">
-        <span class="label">这一节要弄懂</span>
-        <p>① 排队顺序为什么影响总工期；② 120 种排法能不能全试；③ 试不完时，进化算法打算怎么办。</p>
-      </div>
+      <p><strong>进化算法（EA）</strong>维护一组候选解，称为种群。每轮根据适应度选择个体，再生成并评价新个体。种群更新一次称为一代。</p>
+      <p><strong>优化</strong>是在满足全部约束的可行解中，寻找使目标函数达到最小值或最大值的解。</p>
 
-      <p>车间里有 5 个工件，每个都要依次经过 4 台机器。三条规矩不能破：</p>
-      <ul>
-        <li>一台机器同一时刻只能做一个工件；</li>
-        <li>一道工序开始后要连续做完，不能中途插队；</li>
-        <li>每个工件都要做，且只做一次。</li>
-      </ul>
-      <p>我们能改的只有一件事：<strong>这 5 个工件排队的先后</strong>。目标是让最后一件完工得尽量早。</p>
-
-      <p>按 <code>1 2 3 4 5</code> 做，全部完成要 286 个时间单位；按 <code>4 2 5 1 3</code> 做，只要 213。每道工序的用时一点没变，省下的 73 来自“等”：工件走到下一台机器时，机器可能还在忙；换一个顺序，机器和工件相互等待的时间就变了。</p>
-
-      <aside class="mnote"><b>先把四个词分清</b>优化是“挑最好的”；约束是“必须守的规矩”；可行解是“守规矩的一种排法”；目标函数是“给排法算分的规则”。四个词后面会反复出现。</aside>
+      <p>以流水车间为例，5 个工件都要依次经过 4 台机器。各台机器按相同顺序加工，每次只能加工一个工件，工序开始后不能中断。目标是使最后一个工件尽早完工。</p>
 
       <div class="defs">
         <div class="def"><h3>优化</h3><p>在所有满足要求的方案里，挑一个目标值最好的。这里的“最好”是总工期最短。</p></div>
@@ -733,11 +721,10 @@ table.fsp .rowhead .nb{display:none}
         <div class="def"><h3>目标函数</h3><p>给一种排法算出一个数。这里是从时刻 0 起逐台机器累加，最后得到整批活的总工期 <i>C</i><sub>max</sub>。</p></div>
       </div>
 
-      <p>5 个工件排队：第一个位置有 5 种选法，第二个只剩 4 种，一直乘下去，共 <span class="nowrap">5 × 4 × 3 × 2 × 1 = 120</span> 种排法。120 种还能一一试完；换成 10 个工件就是 <span class="nowrap">3 628 800</span> 种，一个个试太慢。</p>
-      <p>那能不能先试一小批，看哪些排法工期短，再根据结果决定下一批试哪里？这就是<strong>进化算法</strong>的基本想法。</p>
+      <p>5 个工件有 5! = 120 种排列，10 个工件有 10! = 3 628 800 种。规模增大时，进化算法可以在有限的评价次数内搜索较优排列。</p>
 
-      <h3 class="sub-h"><span class="no">6.1.1</span>先看清“好”和“坏”差多少</h3>
-      <p>下面把 120 种排法全部算出来。每一格是一种排法，底部色条越绿，工期越短。</p>
+      <h3 class="sub-h"><span class="no">6.1.1</span>排列空间与目标函数</h3>
+      <p>比较所有排列的总工期，可以检验遗传算法找到的解与最优解相差多少。</p>
 
       <figure class="lab" id="lab-01" aria-labelledby="lab01-title">
         <div class="lab-head">
@@ -758,10 +745,10 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>色条只表示工期长短；同样长度的色条可能对应不同排法。<b>键盘</b>：左右移动一格，上下移动十格，<kbd>Home</kbd> / <kbd>End</kbd> 到首尾。</figcaption>
       </figure>
 
-      <p>120 种里最短 213，最长 294，最慢的比最快的多花 81 个时间单位，接近四成。差距不来自哪台机器特别慢，而来自排队：一个工件在机器前多等一会儿，后面所有工件都可能跟着等。</p>
+      <p>本例最短工期为 213，最长为 294，相差 81。加工时间相同，排列顺序改变了工件和机器的等待时间。</p>
 
-      <h3 class="sub-h"><span class="no">6.1.2</span>进化算法的主意</h3>
-      <p><strong>进化算法（EA）</strong>模仿生物的自然选择和遗传，循环做五件事。点下面的任意一步，看它在做什么。</p>
+      <h3 class="sub-h"><span class="no">6.1.2</span>进化算法的基本流程</h3>
+      <p>初始化只执行一次。随后重复评价、选择、交叉和变异，直到满足终止条件。</p>
 
       <figure class="lab" id="lab-cycle" aria-labelledby="cycle-title">
         <div class="lab-head">
@@ -776,14 +763,9 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>循环中没有“终点”这一步：什么时候停由你决定（达到代数上限，或连续多代没有改进）。</figcaption>
       </figure>
 
-      <p><strong>遗传算法（GA）</strong>是进化算法里最常用的一种：它把方案写成一串符号，靠选择、交换片段和随机改动产生下一代。遗传规划（GP）、进化策略（ES）、进化规划（EP）也属于进化算法，区别主要在“方案怎样编码”和“怎样改动”。</p>
+      <p>遗传算法（GA）、遗传规划（GP）、进化策略（ES）和进化规划（EP）都属于进化算法，主要区别在解的表示和更新方式。</p>
 
-      <div class="why">
-        <span class="label">为什么不是“每次只留最好的一个”</span>
-        <p>只留一个最好的，很容易钻进一个局部的小圈子里出不来。留一群、让它们互相交换片段，才能一边利用已有的好方案，一边继续试别的地方。6.2.2 会用一张地形图把这件事讲透。</p>
-      </div>
-
-      <p>评价一个进化算法好不好，不只看它某一次跑出了什么结果。拿车间问题问下面五个问题：</p>
+      <p>评价进化算法时，常考察以下五个方面。</p>
       <div class="tbl-wrap">
         <table class="data">
           <thead><tr><th style="width:96px">原则</th><th>在车间问题里看什么</th></tr></thead>
@@ -796,9 +778,7 @@ table.fsp .rowhead .nb{display:none}
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">这五条不是背名词，而是拿到一个算法时可以逐条追问的检查表。</p>
 
-      <p>下一节用一个只有 4 个开关的小题，把“选择、交叉、变异”完整走一遍。先看清一代怎样产生，再回到车间。</p>
     </section>
 
     <!-- ================= 6.2 ================= -->
@@ -806,17 +786,13 @@ table.fsp .rowhead .nb{display:none}
       <div class="sec-head" id="s62">
         <div class="sec-meta"><span class="sec-no">6.2</span><span class="sec-tag">Genetic algorithm</span><span class="sec-rule"></span></div>
         <h2 id="h62">基本遗传算法</h2>
-        <p class="sec-why">把“方案”写成一串符号，再反复做四件事：打分、挑选、交换、随机改动。这一节用一道 4 个开关的小题把一代算到底。</p>
       </div>
 
-      <div class="goal">
-        <span class="label">这一节要弄懂</span>
-        <p>① 一代是怎么产生的；② 每个名词（个体、染色体、种群、适应度）指什么；③ 为什么编码方式决定后面能怎么改。</p>
-      </div>
+      <p><strong>遗传算法（GA）</strong>把候选解编码为染色体。选择决定哪些个体参与繁殖，交叉重组父代的基因，变异随机改变部分基因。</p>
 
-      <h3 class="sub-h" id="s62-1"><span class="no">6.2.1</span>手算一代，看看新方案从哪来</h3>
+      <h3 class="sub-h" id="s62-1"><span class="no">6.2.1</span>一代遗传运算</h3>
 
-      <p>给定 4 个开关，开记作 <code>1</code>，关记作 <code>0</code>。希望打开的越多越好，每开一个得 1 分，所以 <code>1111</code> 得满分 4 分。先试 4 种开关状态，分别叫 A、B、C、D。拿 A 来说，前两个开、后两个关，写成 <code>1100</code>，得 2 分。</p>
+      <p>例题中有 4 个开关，1 表示开，0 表示关。适应度等于打开的开关数，最优解为 <code>1111</code>，适应度为 4。</p>
 
       <div class="tbl-wrap">
         <table class="data compact">
@@ -830,7 +806,6 @@ table.fsp .rowhead .nb{display:none}
         </table>
       </div>
 
-      <p>先看前四列。最后两列决定谁有机会产生后代。</p>
       <div class="tbl-wrap">
         <table class="data">
           <thead><tr><th>个体</th><th>染色体</th><th class="num">适应度 F</th><th class="num">抽中概率</th><th class="num">在轮盘上占的区间</th></tr></thead>
@@ -844,21 +819,17 @@ table.fsp .rowhead .nb{display:none}
       </div>
 
       <ol class="steps">
-        <li><b>选择</b><p>四个个体一共得 <span class="nowrap">2 + 2 + 1 + 3 = 8</span> 分。把长度为 1 的线段分成 8 等份，谁得几分就占几份。A 占前两份；B 紧接着再占两份，所以 B 的右端点是 <span class="nowrap">2/8 + 2/8 = 0.50</span>。每次在 <span class="nowrap">[0, 1)</span> 内随机取一个数，看它落在哪一段。依次取到 <code>0.10</code>、<code>0.40</code>、<code>0.70</code>、<code>0.20</code>：落在 A、B、D、A，于是参与繁殖的顺序是 <strong>A、B、D、A</strong>。</p></li>
-        <li><b>交叉</b><p>按抽中的顺序两两配对：第一对 A 和 B，第二对 D 和 A。第一对在第 2 位后切开、交换右半段；A 开了前两个，B 开了后两个，交换后一个子代 4 分，另一个 0 分。第二对没有抽中交叉，原样复制。</p></li>
-        <li><b>变异</b><p>只有第一对的第二个子代发生翻转：第 3 位由 <code>0</code> 变 <code>1</code>，<code>0000</code> 变成 <code>0010</code>。其余位置不变。</p></li>
-        <li><b>重新打分</b><p>新一代是 <code>1111</code>、<code>0010</code>、<code>1110</code>、<code>1100</code>，得分 4、1、3、2。最高分从 3 变成 4，四个开关最多 4 分，这道题可以停了。</p></li>
+      <li><b>选择</b><p>总适应度为 8。按表中区间，随机数 0.10、0.40、0.70、0.20 依次选中 A、B、D、A。</p></li>
+      <li><b>交叉</b><p>A 和 B 在第 2 位后交换片段，<code>11|00</code> 与 <code>00|11</code> 生成 <code>1111</code> 和 <code>0000</code>。D 和 A 原样复制。</p></li>
+      <li><b>变异</b><p>第二个子代的第 3 位翻转，<code>0000</code> 变为 <code>0010</code>。</p></li>
+      <li><b>评价</b><p>四个子代的适应度依次为 4、1、3、2。最高分从 3 升到 4，已达到理论上限。</p></li>
       </ol>
 
-      <div class="why">
-        <span class="label">两个要点</span>
-        <p><strong>适应度高只是“机会更大”，不是“一定选中”。</strong>D 得了最高的 3 分，这次却只抽到一次；A 只有 2 分，却抽到两次。</p>
-        <p><strong>交叉能拼出新组合，也可能拆散原来的好组合。</strong>同一刀下去，一个子代满分，另一个 0 分。</p>
-      </div>
+      <p>适应度较高的个体被选中的概率较大，但仍可能落选。交叉既能产生更优组合，也可能破坏已有组合。</p>
 
       <div class="why warn">
-        <span class="label">为什么停得下来</span>
-        <p>实际问题往往不知道满分。通常记录“至今找到的最好方案”，达到代数上限，或连续多代没有明显改进时停止。<strong>停下来只说明搜索结束，未必已经找到全局最优解。</strong></p>
+      <span class="label">终止条件</span>
+      <p>达到代数上限或连续多代没有明显改进时可以停止。<strong>满足终止条件不能保证已找到全局最优解。</strong></p>
       </div>
 
       <figure class="lab" id="lab-02" aria-labelledby="lab02-title">
@@ -885,49 +856,46 @@ table.fsp .rowhead .nb{display:none}
     <section aria-labelledby="h621">
       <div class="sec-head" id="s62-2">
         <div class="sec-meta"><span class="sec-no">6.2.2</span><span class="sec-tag">Why a population</span><span class="sec-rule"></span></div>
-        <h2 id="h621">为什么要同时试多个解</h2>
-        <p class="sec-why">只往低处走会卡在第一个坑里。这一节用一张地形图说明：多个起点为什么比一个起点更有希望。</p>
+        <h2 id="h621">种群多样性与局部最优</h2>
       </div>
 
-      <p>把目标函数想成一片凹凸不平的地形，高度就是函数值。站在一个坑底，往附近任何方向走都要上坡，这个坑底叫<strong>局部最小点</strong>；整片地形中最低的位置才叫<strong>全局最小点</strong>。只允许往低处走，最后停在哪，取决于从哪里出发。</p>
+      <p>若一个点的函数值不大于其邻域内所有点的函数值，它就是<strong>局部最小点</strong>。若比较范围扩展到整个可行域，它就是<strong>全局最小点</strong>。多个分散的起点有助于探索不同区域。</p>
 
-      <p>看一个经典地形。先只看一个方向：<span class="nowrap"><i>x</i>²</span> 像一个碗，在它上面加一项周期起伏，得到</p>
+      <p>一维 Rastrigin 函数由平方项与周期项组成。</p>
       <div class="eq"><span class="tag">式 6.1</span><i>h</i>(<i>x</i>) = <i>x</i>² + 10(1 − cos 2π<i>x</i>)</div>
-      <p>从 0 走到 1，起点和终点的余弦都是 1，中间的余弦却是 −1。所以 <span class="nowrap"><i>h</i>(0) = 0</span>，<span class="nowrap"><i>h</i>(0.5) = 0.25 + 20 = 20.25</span>，<span class="nowrap"><i>h</i>(1) = 1</span>。相距只有 1 的两个低处，中间隔着一道 20 多的高坡——只往低处走是过不去的。</p>
+      <p>代入可得 h(0) = 0、h(0.5) = 20.25、h(1) = 1。只接受函数值下降的小步搜索，可能在 1 附近停止，无法到达原点。</p>
 
       <figure class="lab" id="lab-03" aria-labelledby="lab03-title">
         <div class="lab-head">
           <span class="lab-no">实验 03</span>
-          <h3 id="lab03-title">只往低处走，会停在哪里</h3>
+          <h3 id="lab03-title">一维局部搜索</h3>
           <span class="lab-tag">1 维剖面</span>
         </div>
         <div class="lab-body">
           <div class="controls">
-            <button type="button" class="btn go" id="r1-auto">自动降到坑底</button>
+            <button type="button" class="btn go" id="r1-auto">自动下降</button>
             <button type="button" class="btn" id="r1-step">走一步</button>
-            <button type="button" class="btn" id="r1-peak">放回坡顶 x = 0.5</button>
+            <button type="button" class="btn" id="r1-peak">回到起点 x = 0.5</button>
             <button type="button" class="btn sm" id="r1-reset">重置</button>
           </div>
           <canvas class="r1-canvas" id="r1-canvas" width="680" height="250" role="img" aria-label="一维 Rastrigin 函数曲线，当前小球位于 x 等于 0.5 的坡顶"></canvas>
           <div class="readouts">
             <div class="readout-box"><span class="k">当前位置 x</span><span class="v" id="r1-x">0.50</span></div>
             <div class="readout-box"><span class="k">函数值 h(x)</span><span class="v" id="r1-h">20.25</span></div>
-            <div class="readout-box"><span class="k">状态</span><span class="v" id="r1-status">在坡顶</span></div>
+            <div class="readout-box"><span class="k">状态</span><span class="v" id="r1-status">在起点</span></div>
           </div>
         </div>
         <figcaption>“走一步”会比较左右各一小步，走到更低的那边；两边一样低时规定向右。看它最后停在哪个坑，以及为什么不再往原点走。</figcaption>
       </figure>
 
-      <p>一维图只能看见一条剖面。把两个方向都画出来，地形才完整。二维 Rastrigin 函数就是两个方向的结果相加：</p>
+      <p>二维 Rastrigin 函数等于两个坐标方向的一维函数之和。</p>
       <div class="eq"><span class="tag">式 6.2</span><i>f</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = <i>h</i>(<i>x</i><sub>1</sub>) + <i>h</i>(<i>x</i><sub>2</sub>) = <span style="font-size:1.25em">Σ</span><sub><i>i</i>=1</sub><sup>2</sup> [<i>x<sub>i</sub></i>² + 10(1 − cos 2π<i>x<sub>i</sub></i>)],&nbsp;&nbsp; −5 ≤ <i>x<sub>i</sub></i> ≤ 5</div>
-      <p>为什么能确定原点最低？平方项最小为 0，余弦最大为 1，括号里两项都不会小于 0。令两个坐标都取 0，两项恰好都为 0，所以全局最小值是 0。但地形上有很多局部坑：两个坐标都取整数时余弦项为 0，函数值就是 <span class="nowrap"><i>n</i><sub>1</sub>² + <i>n</i><sub>2</sub>²</span>。例如 (1, 1) 处 <i>f</i> = 2，是局部极小，却不是全局最小。</p>
-
-      <aside class="mnote"><b>“局部”与“全局”只差一个字</b>局部最小是“附近没有更低的”；全局最小是“整片地形没有更低的”。只往低处走，只能保证前者。</aside>
+      <p>平方项和周期项均非负，且只有在原点同时为零，所以全局最小值为 0。非零整数格点附近也存在局部极小点。例如 f(1, 1) = 2，附近的极小点略偏向原点。</p>
 
       <figure class="lab lab--bleed" id="lab-04" aria-labelledby="lab04-title">
         <div class="lab-head">
           <span class="lab-no">实验 04</span>
-          <h3 id="lab04-title">20 个起点，能不能碰到最深的坑</h3>
+          <h3 id="lab04-title">多起点局部搜索</h3>
           <span class="lab-tag">2 维 · 20 个体</span>
         </div>
         <div class="lab-body">
@@ -946,28 +914,23 @@ table.fsp .rowhead .nb{display:none}
             </div>
           </div>
         </div>
-        <figcaption>每个白点只按“附近哪里更低”移动，不会翻过高坡。20 个点最后各停在一个坑里；<b>起点分布决定了有没有一个点碰上原点</b>。想更可靠，可以增加个体、换初始化，或让个体之间交换信息。</figcaption>
+      <figcaption>每个白点只向函数值更小的邻近位置移动。重新生成起点，比较各次搜索得到的最小值。</figcaption>
       </figure>
 
-      <p>如果所有个体过早挤进同一个浅坑，后面就很难再找到更深的坑，这叫<strong>早熟收敛</strong>。个体多一点、初始化分散一点，都是在拖慢这件事。</p>
+      <p>种群过早失去多样性，搜索集中在局部最优解附近，称为<strong>早熟收敛</strong>。分散初始化和适当变异有助于维持多样性。</p>
 
-      <div class="why">
-        <span class="label">这跟遗传算法有什么关系</span>
-        <p>遗传算法保留的是一群方案，不是一条路。选择让低处的方案多留后代，交叉让不同坑里的片段有机会组合，变异则可能把个体推回坡上、再去试别的坑。三件事合起来，才可能在“利用当前最好的”与“继续探索别处”之间来回。</p>
-      </div>
     </section>
 
     <!-- ================= 6.2.3 ================= -->
     <section aria-labelledby="h622">
       <div class="sec-head" id="s62-3">
         <div class="sec-meta"><span class="sec-no">6.2.3</span><span class="sec-tag">Encoding</span><span class="sec-rule"></span></div>
-        <h2 id="h622">编码，怎样把一个解写下来</h2>
-        <p class="sec-why">编码不只是换个写法：它决定了后面交叉、变异能改动什么，也决定了相邻两个数在串上隔多远。</p>
+        <h2 id="h622">编码与解码</h2>
       </div>
 
-      <p>把开关状态写成 <code>1100</code> 叫<strong>编码</strong>；按约定把 <code>1100</code> 读成“前两个开，后两个关”叫<strong>解码</strong>。</p>
-      <p>在这种编码里，一个<strong>基因</strong>记录一个开关的状态；它在串里的位置叫<strong>基因座</strong>。从左往右数第 3 位，A 的 <code>1100</code> 在这里取 <code>0</code>，B 的 <code>0011</code> 在这里取 <code>1</code>。同一位置上可供选择的不同取值 <code>0</code> 和 <code>1</code>，叫<strong>等位基因</strong>。</p>
-      <p>同一串 <code>1100</code> 如果表示二进制整数，就要读成 <span class="nowrap">8 + 4 = 12</span>。所以先要约定每一位代表什么，才能算适应度。</p>
+      <p><strong>编码</strong>把候选解转换为染色体，<strong>解码</strong>按约定把染色体还原为候选解。</p>
+      <p>染色体上表示某个特征的单元叫<strong>基因</strong>，所在位置叫<strong>基因座</strong>。同一基因座上可选的不同形式叫<strong>等位基因</strong>。二进制编码的每一位可取 0 或 1。</p>
+      <p><code>1100</code> 可以表示前两个开关打开，也可以表示二进制整数 12，具体含义取决于编码规则。</p>
 
       <div class="tbl-wrap">
         <table class="data">
@@ -981,16 +944,16 @@ table.fsp .rowhead .nb{display:none}
         </table>
       </div>
 
-      <h3 class="sub-h"><span class="no">二进制</span>要用几位</h3>
-      <p>要用二进制表示 <span class="nowrap">[0, 1]</span> 里的数，两个端点都要能取到，相邻数的间隔不能超过 0.1。先试 2 位：<code>00</code>、<code>01</code>、<code>10</code>、<code>11</code> 依次对应 0、1/3、2/3、1。从第一个点走到最后一个点只走了 3 步——<strong>4 个点之间有 3 段，这就是分母要减 1 的原因。</strong></p>
-      <p>每多一位，每种写法后面都能接 <code>0</code> 或 <code>1</code>，写法翻一倍。于是 <i>l</i> 位有 <span class="nowrap">2<sup><i>l</i></sup></span> 种写法，均匀排在长度为 1 的区间上，每段长 <span class="nowrap">1 / (2<sup><i>l</i></sup> − 1)</span>：</p>
+      <h3 class="sub-h"><span class="no">二进制</span>编码位数与精度</h3>
+      <p>用 <i>l</i> 位二进制均匀表示区间 [0, 1]，含两个端点时共有 2<sup>l</sup> 个点、2<sup>l</sup> − 1 个间隔。</p>
+      <p>相邻点的间隔为 1 / (2<sup>l</sup> − 1)。若要求间隔不超过 0.1，可比较以下两种位数。</p>
       <ul>
         <li>3 位有 8 个点，间隔 <span class="nowrap">1/7 ≈ 0.143</span>，太粗；</li>
         <li>4 位有 16 个点，间隔 <span class="nowrap">1/15 ≈ 0.067</span>，够用。此时 <code>1100</code> 是整数 12，对应 <span class="nowrap">12/15 = 0.8</span>。</li>
       </ul>
-      <p>换成区间 <span class="nowrap">[<i>L</i>, <i>U</i>]</span>，总长度为 <span class="nowrap"><i>U</i> − <i>L</i></span>。把二进制串读成整数 <i>D</i>，就知道要从左端点往右走几步；每步长 Δ，解码得到的数为 <i>x</i>：</p>
+      <p>对一般区间 [L, U]，设二进制串对应的整数为 D，均匀解码公式为</p>
       <div class="eq"><span class="tag">式 6.3</span>Δ = <span class="frac"><span><i>U</i> − <i>L</i></span><span>2<sup><i>l</i></sup> − 1</span></span>,&nbsp;&nbsp;&nbsp; <i>x</i> = <i>L</i> + <i>D</i>Δ</div>
-      <p>代入最小的 <i>D</i> = 0 得到 <i>L</i>，代入最大的 <span class="nowrap"><i>D</i> = 2<sup><i>l</i></sup> − 1</span> 正好得到 <i>U</i>。两个端点都取得到，中间的间隔又一样，这就是“均匀解码”。</p>
+      <p>D = 0 对应下端点 L，D = 2<sup>l</sup> − 1 对应上端点 U。</p>
 
       <figure class="lab" id="lab-05" aria-labelledby="lab05-title">
         <div class="lab-head">
@@ -1016,14 +979,14 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>刻度是 2<sup>l</sup> 个等距的点，整条线段长 <i>U</i> − <i>L</i>。切换位数时看刻度变密还是变疏；切换区间时看同一个 <i>D</i> 读出什么。</figcaption>
       </figure>
 
-      <h3 class="sub-h"><span class="no">格雷码</span>解决什么问题</h3>
-      <p>15 加 1 就是 16，二进制却从 <code>01111</code> 变成 <code>10000</code>，5 位全变了。两个等长串中不同位置的个数叫<strong>汉明距离</strong>，这里是 5。只翻转一位无法从 15 走到 16。</p>
+      <h3 class="sub-h"><span class="no">格雷码</span>与汉明距离</h3>
+      <p>两个等长编码中对应位不同的个数称为<strong>汉明距离</strong>。15 和 16 的二进制表示分别是 <code>01111</code>、<code>10000</code>，汉明距离为 5。相邻整数的格雷码只有一位不同。</p>
       <p>转成格雷码时，首位照抄，之后每一位都比较原二进制中相邻的两位：相同写 0，不同写 1。这个运算叫异或，记作 ⊕。</p>
       <pre class="bitcode">二进制     <b>0</b>     <b>1</b>     <b>1</b>     <b>1</b>     <b>1</b>
 计算       0    0⊕1   1⊕1   1⊕1   1⊕1
 格雷码     <b>0</b>     <b>1</b>     <b>0</b>     <b>0</b>     <b>0</b></pre>
       <p>同理，16 的格雷码是 <code>11000</code>，与 15 的 <code>01000</code> 只差首位。相邻整数的格雷码只差一位，但随便翻一位，数值仍可能跳很远。</p>
-      <p><strong>怎样把 <code>01000</code> 还原？</strong>首位照抄，得到 0。第二位的 1 表示原来的前两位不同，所以第二位是 1。后面三个 0 都表示“和上一位相同”，于是连续写三个 1，还原出 <code>01111</code>。写成运算，就是用刚还原的二进制上一位与当前格雷码位异或。</p>
+      <p>格雷码解码时，首位不变，其余各位依次用已解出的前一位与当前格雷码位异或。例如 <code>01000</code> 还原为 <code>01111</code>。</p>
 
       <figure class="lab" id="lab-06" aria-labelledby="lab06-title">
         <div class="lab-head">
@@ -1047,37 +1010,34 @@ table.fsp .rowhead .nb{display:none}
     <section aria-labelledby="h623">
       <div class="sec-head" id="s62-4">
         <div class="sec-meta"><span class="sec-no">6.2.4</span><span class="sec-tag">Initial population</span><span class="sec-rule"></span></div>
-        <h2 id="h623">初始种群怎么选</h2>
-        <p class="sec-why">第一代从哪里来、摆多少个，决定了搜索能覆盖多大一片区域。</p>
+        <h2 id="h623">初始种群与种群规模</h2>
       </div>
 
-      <p>第一代可以完全随机生成，也可以用已有经验安排其中一部分，或者先多生成一些、再择优选入。常用的种群规模是 20～100。个体太少，可能只试到很小一片区域；个体越多，每一代要打分的次数也越多。</p>
+      <p>初始种群可随机生成、按经验生成，或从较大的候选集中择优选取。常用规模为 20～100 个个体，具体取值取决于问题规模和计算预算。</p>
 
       <div class="pop-compare" aria-label="种群规模示意">
         <div>
           <div class="pop-cap">8 个个体</div>
           <div class="pop-dots" data-pop="8" aria-hidden="true"></div>
-          <p>只覆盖一小片，容易漏掉远处的坑；每代打分便宜。</p>
+      <p>个体少，每代评价次数少，覆盖范围有限。</p>
         </div>
         <div>
           <div class="pop-cap">48 个个体</div>
           <div class="pop-dots" data-pop="48" aria-hidden="true"></div>
-          <p>起点更分散，碰到好坑的机会更大；每代计算量也上去了。</p>
+      <p>个体多，通常能覆盖更多区域，每代计算量也更大。</p>
         </div>
       </div>
 
-      <p>这不是“越多越好”的选择题，而是计算预算和搜索覆盖之间的取舍。工件只有 5 个时，20 个个体已经能覆盖不少排列；工件上百时，同样的 20 个个体就显得稀疏。</p>
     </section>
 
     <!-- ================= 6.2.5 ================= -->
     <section aria-labelledby="h624">
       <div class="sec-head" id="s62-5">
         <div class="sec-meta"><span class="sec-no">6.2.5</span><span class="sec-tag">Fitness</span><span class="sec-rule"></span></div>
-        <h2 id="h624">适应度，工期越短怎样让得分越高</h2>
-        <p class="sec-why">选择这一步只认“分数越高越好”。工期却是越短越好，所以必须先换算一次。</p>
+        <h2 id="h624">适应度函数与定标</h2>
       </div>
 
-      <p><strong>目标函数</strong>算的是题目关心的量，比如工期；<strong>适应度函数</strong>把它换成选择时用的分数。开关题里开得越多越好，可以直接用打开的个数。车间希望工期越短越好，如果直接按工期比例抽签，反而会多抽到慢的方案。</p>
+      <p><strong>目标函数</strong>衡量解的质量，<strong>适应度函数</strong>给出选择所用的分数。按适应度比例选择时，最小化问题需要让目标值较小的解得到较高分数。</p>
 
       <p>设两种排法的工期分别为 10 和 20。取倒数后得分为 <span class="nowrap">1/10</span> 和 <span class="nowrap">1/20</span>，两者相加是 <span class="nowrap">3/20</span>，于是第一种排法被抽中的概率为</p>
       <div class="eq"><span class="tag">式 6.4</span><span class="frac"><span>1/10</span><span>1/10 + 1/20</span></span> = <span class="frac"><span>2</span><span>3</span></span></div>
@@ -1107,7 +1067,7 @@ table.fsp .rowhead .nb{display:none}
       </figure>
 
       <h3 class="sub-h"><span class="no">适应度定标</span>把差距调大或调小</h3>
-      <p>把已有分数再换算一次，调整高分个体在抽签时占多大优势，叫<strong>适应度定标</strong>。例如 4 个个体得分为 20、0、0、0，平均分是 5。按原分数抽，不管抽几次都只能抽到第一个。</p>
+      <p><strong>适应度定标</strong>通过调整分数差距改变选择压力。若四个个体得分为 20、0、0、0，平均分为 5，按比例选择只会选中第一个个体。</p>
       <p>希望最高分从平均分的 4 倍降到 2 倍，同时保持平均分为 5，就要把 20 分变成 10 分。试着把每个分数都乘同一个数 <i>a</i>，再加同一个数 <i>b</i>，得到新分数 <span class="nowrap"><i>F</i><sub>新</sub> = <i>aF</i> + <i>b</i></span>。这叫<strong>线性定标</strong>。每个人都这样换算，平均分也会跟着乘 <i>a</i> 再加 <i>b</i>。</p>
       <div class="eq"><span class="tag">式 6.5</span>5<i>a</i> + <i>b</i> = 5,&nbsp;&nbsp;&nbsp;&nbsp; 20<i>a</i> + <i>b</i> = 10</div>
       <p>第二式减第一式，得 <span class="nowrap">15<i>a</i> = 5</span>，所以 <span class="nowrap"><i>a</i> = 1/3</span>；代回第一式得 <span class="nowrap"><i>b</i> = 10/3</span>。新分数依次为 <span class="nowrap">10, 10/3, 10/3, 10/3</span>，总分仍为 20。第一个个体被抽中的概率从 1 降到 <span class="nowrap">10/20 = 1/2</span>，其余三个各有 <span class="nowrap">1/6</span>。如果换算后出现负分，可以改用“最低分变为 0，平均分不变”重新列式。</p>
@@ -1162,17 +1122,16 @@ table.fsp .rowhead .nb{display:none}
     <section aria-labelledby="h625">
       <div class="sec-head" id="s62-6">
         <div class="sec-meta"><span class="sec-no">6.2.6</span><span class="sec-tag">Selection</span><span class="sec-rule"></span></div>
-        <h2 id="h625">选择，拿到随机数后查哪一列</h2>
-        <p class="sec-why">轮盘赌最容易错的地方只有一处：查到的是“累计概率”，不是“这一段自己的概率”。</p>
+        <h2 id="h625">选择与累计概率</h2>
       </div>
 
-      <p>6.2.1 的抽签方法叫<strong>轮盘赌选择</strong>。把轮盘转一圈看作长度 1，某个个体占的长度就是它被抽中的概率。把各段首尾接起来，每段的右端点就是到这里为止的<strong>累计概率</strong>。</p>
-      <p>设种群有 <i>M</i> 个个体，第 <i>i</i> 个得分为 <i>F<sub>i</sub></i>。把所有人的分数加起来作分母，就能把分数换成总和为 1 的概率，这叫<strong>归一化</strong>。</p>
+      <p><strong>轮盘赌选择</strong>按个体适应度占总适应度的比例分配选择概率。</p>
+      <p>设种群规模为 M，第 i 个个体的适应度为 F<sub>i</sub>，选择概率为 p<sub>i</sub>，累计概率为 S<sub>i</sub>。</p>
       <div class="eq"><span class="tag">式 6.6</span><i>p<sub>i</sub></i> = <span class="frac"><span><i>F<sub>i</sub></i></span><span><span style="font-size:1.15em">Σ</span><sub><i>j</i>=1</sub><sup><i>M</i></sup> <i>F<sub>j</sub></i></span></span>,&nbsp;&nbsp;&nbsp;&nbsp; <i>S<sub>i</sub></i> = <i>p</i><sub>1</sub> + ⋯ + <i>p<sub>i</sub></i></div>
-      <p><i>p<sub>i</sub></i> 表示第 <i>i</i> 段有多长，<i>S<sub>i</sub></i> 表示这段到哪里结束。取到随机数 <span class="nowrap"><i>r</i> ∈ [0, 1)</span> 后，从前往后找<strong>第一个大于 <i>r</i> 的累计概率</strong>。注意不是找“<i>p<sub>i</sub></i> 大于 <i>r</i>”的那一段：开关题里 B 只占 0.25，随机数 0.40 却仍落在 B，因为 B 的累计概率到 0.50 才结束。</p>
+      <p>对随机数 r ∈ [0, 1)，选择第一个满足 S<sub>i</sub> &gt; r 的个体。例如 B 的区间是 [0.25, 0.50)，所以 r = 0.40 时选中 B。</p>
       <p>按比例抽要求分数非负且总分大于 0。若全为 0，可以等概率抽取。</p>
 
-      <p>原课件给出两个随机数 0.81 和 0.32。十个分数从 2.0 每次减 0.2 到 0.2，总分为 11。</p>
+      <p>例题中十个适应度从 2.0 递减到 0.2，步长为 0.2，总和为 11。取随机数 0.81 和 0.32。</p>
       <div class="tbl-wrap">
         <table class="data">
           <thead><tr><th>随机数</th><th>前一个累计值</th><th>下一个累计值</th><th>抽中</th></tr></thead>
@@ -1182,7 +1141,6 @@ table.fsp .rowhead .nb{display:none}
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">原表最后一个适应度写作 0.1，概率却写作 0。若按 0.1 重算，总分为 11.1，前 6 个累计为 9/11.1 ≈ 0.81081，仍略大于 0.81，所以结果仍是 6 号和 2 号。<strong>先用未舍入的值判断区间，最后再保留小数。</strong></p>
 
       <figure class="lab" id="lab-10" aria-labelledby="lab10-title">
         <div class="lab-head">
@@ -1204,7 +1162,7 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>每段宽度与分数成正比，总和为 11。红色竖线是随机数 <i>r</i>；它落在哪一段，就抽中哪一段。多转几次，看高分段是否真的更容易被抽中。</figcaption>
       </figure>
 
-      <p><strong>还有哪些办法能让好方案留下来？</strong></p>
+      <h3 class="sub-h">其他选择方法</h3>
       <ul>
         <li><strong>排序选择</strong>先排名再分概率。前三名按 3 : 2 : 1 分，概率就是 3/6、2/6、1/6。这是线性排序，名次每降一位，概率减少同一个数；非线性排序可以每次分掉剩余概率的一定比例，最后一名拿余量。</li>
         <li><strong>锦标赛选择</strong>随机抽几人比赛，只取分数最高的。若抽到 A 和 D，D 以 3 分胜出。原课件的随机竞争法先用轮盘抽两人，再让两人比赛。</li>
@@ -1216,11 +1174,10 @@ table.fsp .rowhead .nb{display:none}
     <section aria-labelledby="h626">
       <div class="sec-head" id="s62-7">
         <div class="sec-meta"><span class="sec-no">6.2.7</span><span class="sec-tag">Crossover</span><span class="sec-rule"></span></div>
-        <h2 id="h626">交叉，工件编号重复了怎么办</h2>
-        <p class="sec-why">开关题里 1 可以重复出现，排工件却不行。PMX 就是为“排列”这种编码准备的交叉办法。</p>
+        <h2 id="h626">交叉与排列约束</h2>
       </div>
 
-      <p>一点交叉切一次，交换后半段；两点交叉切两次，交换中间段。开关题允许重复出现 <code>1</code>，排工件时每个编号却必须恰好出现一次。直接交换片段，子代很容易出现两个 4、却少了 7。</p>
+      <p><strong>一点交叉</strong>交换切口后的片段，<strong>两点交叉</strong>交换两个切口之间的片段。排列编码要求编号不重不漏，直接交换片段可能破坏这一条件。</p>
       <p>用两条排列试一次<strong>部分匹配交叉（PMX）</strong>。竖线标出切口，中段是要交换的部分。</p>
       <pre class="bitcode">父代 A      <b>9 8 4</b> | <b>5 6 7</b> | <b>1 3 2</b>
 父代 B      <b>8 7 1</b> | <b>2 3 9</b> | <b>5 4 6</b>
@@ -1235,7 +1192,7 @@ table.fsp .rowhead .nb{display:none}
       <p>外面的 9 换成 7，3 换成 6，2 换成 5。若替换后仍与中段重复，就沿着对应关系继续换。另一个子代反向查表：5 换成 2，6 换成 3，7 换成 9。</p>
       <pre class="bitcode">子代 A      <b>7 8 4</b> | <b>2 3 9</b> | <b>1 6 5</b>
 子代 B      <b>8 9 1</b> | <b>5 6 7</b> | <b>2 4 3</b></pre>
-      <p>两行都包含 1 到 9 各一次，现在才能拿去计算工期。PMX 做的事可以概括成一句话：<strong>先整段搬过来，再把重复的编号按“谁换了谁”一路查回去。</strong></p>
+      <p>两个子代均包含 1～9 各一次，满足排列约束。</p>
 
       <figure class="lab" id="lab-11" aria-labelledby="lab11-title">
         <div class="lab-head">
@@ -1254,7 +1211,7 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>绿色是中段，赭色是外面重复的编号。第 3 步同时给出两个子代；可以逐个点回去，看每一步多出了什么、换掉了什么。</figcaption>
       </figure>
 
-      <h3 class="sub-h" id="s62-8"><span class="no">6.2.8</span>变异，怎样改动一个方案</h3>
+      <h3 class="sub-h" id="s62-8"><span class="no">6.2.8</span>变异算子</h3>
       <p>如果所有个体的某一位都是 0，只靠交换相同位置的片段，这一位永远是 0。位点变异可以把它翻成 1。排列编码则要保留全部编号，不能随便把一个数改成另一个数；常用的改动有四种。</p>
       <div class="tbl-wrap">
         <table class="data">
@@ -1308,13 +1265,12 @@ table.fsp .rowhead .nb{display:none}
       <div class="sec-head" id="s63">
         <div class="sec-meta"><span class="sec-no">6.3</span><span class="sec-tag">Three variants</span><span class="sec-rule"></span></div>
         <h2 id="h63">遗传算法的三种改进</h2>
-        <p class="sec-why">如果种群里全是同一种串，再怎么选择交叉也变不出新东西。三种改法分别从“多带一套信息”“分成两群”“按分数调概率”入手。</p>
       </div>
 
-      <p>如果种群里全是 <code>1100</code>，反复选择再交叉，得到的仍是 <code>1100</code>。没有新的 0/1 组合，搜索就停在一个小圈子里。</p>
+      <p>种群中所有染色体相同时，单靠选择和交换对应片段无法产生新组合。以下三种方法分别改进遗传信息的保存、种群间的交流和操作概率的分配。</p>
 
-      <h3 class="sub-h" id="s63-1"><span class="no">6.3.1</span>双倍体：多带一套用不上的信息</h3>
-      <p>开关题里，每个个体用一条染色体记录方案。<strong>双倍体</strong>让同一个个体带着两套信息。两套信息在某一位不同时，表现出来的叫<strong>显性</strong>，暂时没有表现出来的叫<strong>隐性</strong>。</p>
+      <h3 class="sub-h" id="s63-1"><span class="no">6.3.1</span>双倍体遗传算法</h3>
+      <p>双倍体编码为每个个体保留两套染色体。在完全显性的模型中，同一基因座存在显性等位基因时，表现型由显性等位基因决定。</p>
       <p>用大写字母表示显性，小写字母表示隐性。把 <code>AbCDe</code> 和 <code>ABcDe</code> 上下对齐，逐位看：第 2 位的 <code>b</code> 和 <code>B</code> 表现为 <code>B</code>，第 3 位的 <code>C</code> 和 <code>c</code> 表现为 <code>C</code>，第 5 位都是 <code>e</code>，只能表现为 <code>e</code>。合起来是 <code>ABCDe</code>。没表现出来的 <code>b</code> 和 <code>c</code> 仍保留着。</p>
 
       <figure class="lab" id="lab-13" aria-labelledby="lab13-title">
@@ -1337,14 +1293,14 @@ table.fsp .rowhead .nb{display:none}
 
       <p>原课件还给出一种按整条染色体决定显隐性的做法：按显性染色体的得分选择个体，两套染色体分别交叉，隐性染色体采用较高的变异概率；重新评分后，把较好的一套设为显性。这样以前没用上的信息还有机会重新参与搜索。</p>
 
-      <h3 class="sub-h" id="s63-2"><span class="no">6.3.2</span>双种群：分成两群，定期交换</h3>
-      <p>把方案分为两群，各自选择、交叉、变异。每代结束后，互换两群的优秀个体和若干随机个体。假如一群主要保留了 <code>1100</code>，另一群主要保留了 <code>0011</code>，交换后就有机会像开关题那样拼出 <code>1111</code>。</p>
-      <p>两群各自演化可以保留不同的“风格”，定期交换又避免两边都钻进同一个死角。交换太少，两群各自早熟；交换太多，又等于一群——这是多样性维护里的一个参数。</p>
+      <h3 class="sub-h" id="s63-2"><span class="no">6.3.2</span>双种群遗传算法</h3>
+      <p>两个种群独立进行选择、交叉和变异，定期交换优秀个体或随机个体，使遗传信息在种群间传播。</p>
+      <p>交换过少会限制信息共享，交换过多会使两个种群趋同。</p>
 
       <figure class="lab" id="lab-14" aria-labelledby="lab14-title">
         <div class="lab-head">
           <span class="lab-no">实验 14</span>
-          <h3 id="lab14-title">两座岛，交换一条染色体</h3>
+          <h3 id="lab14-title">种群间的个体交换</h3>
           <span class="lab-tag">双种群</span>
         </div>
         <div class="lab-body">
@@ -1359,15 +1315,15 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>左边一群擅长“开前两个”，右边一群擅长“开后两个”。只在自己的群里交叉，很难同时开四个；交换最优个体后再交叉，就能拼出 <code>1111</code>。</figcaption>
       </figure>
 
-      <h3 class="sub-h" id="s63-3"><span class="no">6.3.3</span>自适应：按分数调概率</h3>
-      <p>固定概率时，得分最高和最低的个体可能以相同概率发生变异。自适应算法根据得分调整概率，给高分方案多一些保留原样的机会。</p>
-      <p>先看变异概率。规则是：得分不超过平均分时用固定概率；超过平均分后，得分越高，变异概率越低。怎样让概率逐渐降到 0？设本代平均分为 <i>F̄</i>，最高分为 <i>F</i><sub>max</sub>，当前个体得分为 <i>F</i>。假设平均分是 6，最高分是 10，某个个体得了 9 分：</p>
+      <h3 class="sub-h" id="s63-3"><span class="no">6.3.3</span>自适应遗传算法</h3>
+      <p>自适应遗传算法根据适应度调整交叉概率和变异概率，以减少对高适应度个体的破坏。</p>
+      <p>本例中，适应度不超过平均值时采用固定变异概率，超过平均值后变异概率线性下降。设平均适应度为 6，最高为 10，当前个体为 9。</p>
       <ul>
         <li>从平均分到最高分，整个区间长 <span class="nowrap">10 − 6 = 4</span>；</li>
         <li>从 9 分到最高分，还差 <span class="nowrap">10 − 9 = 1</span>；</li>
         <li>剩下的距离占全长的 <span class="nowrap">1/4</span>。如果让变异概率也按这个比例缩小，就得到 <span class="nowrap"><i>p<sub>m</sub></i> = <i>k</i><sub>3</sub>/4</span>，其中 <i>k</i><sub>3</sub> 是预先给定的概率系数。</li>
       </ul>
-      <p>把这三个数换回符号，剩余比例就是 <span class="nowrap">(<i>F</i><sub>max</sub> − <i>F</i>) / (<i>F</i><sub>max</sub> − <i>F̄</i>)</span>。交叉涉及两个父代，用两者中较高的分数 <i>F</i>′ 代替 <i>F</i>。下面的 <i>k</i><sub>1</sub>～<i>k</i><sub>4</sub> 都是预先设定的参数，<strong>先看右边的条件，再选对应的一行计算</strong>。</p>
+      <p>记平均适应度为 F̄，最高为 F<sub>max</sub>，当前个体为 F，两个父代中较高的适应度为 F′。k<sub>1</sub>～k<sub>4</sub> 为给定的概率系数。</p>
 
       <div class="cases">
         <div class="case"><b><i>p<sub>c</sub></i> = <i>k</i><sub>1</sub> · (<i>F</i><sub>max</sub> − <i>F</i>′) / (<i>F</i><sub>max</sub> − <i>F̄</i>)</b><span class="cond">当 <i>F</i>′ &gt; <i>F̄</i></span></div>
@@ -1379,7 +1335,7 @@ table.fsp .rowhead .nb{display:none}
       <p>沿用开关题第一代，最高分 3，平均分 2。拿 A 和 D 配对，较高分是 3，所以 <span class="nowrap"><i>p<sub>c</sub></i> = <i>k</i><sub>1</sub>(3 − 3)/(3 − 2) = 0</span>。单独看 A，得分恰好等于平均分，走第二行，<span class="nowrap"><i>p<sub>m</sub></i> = <i>k</i><sub>4</sub></span>。如果所有个体同分，也都走第二行，无须计算分母为 0 的分式。</p>
 
       <div class="why warn">
-        <span class="label">还要补一手</span>
+        <span class="label">精英保留</span>
         <p>这套规则让含最高分个体的配对跳过交叉，最高分个体自身也不变异。但它仍可能在选择时落选。要确保它留下来，可以先原样保存一份，再允许它的副本参与交叉和变异。</p>
       </div>
 
@@ -1407,7 +1363,7 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>演示统一取四个系数 <i>k</i> = 1，好让数值直接落在 0～1。把 <i>F</i> 推到最高分，变异概率降到 0；推到平均分以下，回到固定值。实际使用时四个 <i>k</i> 分别设定。</figcaption>
       </figure>
 
-      <p>三种改进并不互斥：可以既用双倍体，又分两群，再叠加自适应概率。但每加一层，参数和计算量也会增加；先弄清它解决的是“多样性不足”还是“概率分配不合理”，再决定加不加。</p>
+      <p>三种方法可以组合使用。组合时需要权衡多样性、选择压力和计算开销。</p>
     </section>
 
     <!-- ================= 6.4 ================= -->
@@ -1415,10 +1371,9 @@ table.fsp .rowhead .nb{display:none}
       <div class="sec-head" id="s64">
         <div class="sec-meta"><span class="sec-no">6.4</span><span class="sec-tag">Flow shop</span><span class="sec-rule"></span></div>
         <h2 id="h64">遗传算法用于流水车间调度</h2>
-        <p class="sec-why">回到开头那道车间题：先把“一种顺序要多久”算出来，再把整条遗传算法套上去。</p>
       </div>
 
-      <p>五件工件要依次经过四台机器，每件工件在同一台机器上的加工时间不同。假设所有工件在 0 时刻都可开工，每台机器一次只加工一件，且工件在每台机器上的先后顺序相同。目标很直接：安排这五件工件的加工顺序，让最后一件完工得尽量早。</p>
+      <p><strong>排列流水车间调度</strong>要求所有工件依次经过相同的机器，各机器按同一工件顺序加工。假设工件在时刻 0 均可开工，单台机器一次只加工一个工件，加工不可中断。目标是最小化最后一道工序的完工时刻 C<sub>max</sub>。</p>
 
       <div class="tablewrap">
         <table class="data jt">
@@ -1436,8 +1391,10 @@ table.fsp .rowhead .nb{display:none}
 
       <p>一种顺序就是 1～5 的一个排列，一共 <span class="nowrap">5! = 120</span> 种。若按 <code>1 2 3 4 5</code> 加工，最后完工时间是 286 分钟；换成 <code>4 2 5 1 3</code>，只需 213 分钟。全部 120 种排列里，213 是最小值，而且只有这一种排列达到它。最差的是 294 分钟，平均 255.79 分钟。随便挑一种，平均要等四个多小时；排得好，能省一个多小时。</p>
 
-      <h3 class="sub-h" id="s64-1"><span class="no">6.4.1</span>先把完工时间算出来</h3>
-      <p>要比较两个排列，先得会算一个排列的完工时间。对排列里的每件工件、每台机器，完工时刻等于“自己上一道工序完工”和“同一台机器上一件工件完工”中较晚的那个，再加上本道工序的加工时间。第一件工件在第一台机器上直接从 0 开始。</p>
+      <h3 class="sub-h" id="s64-1"><span class="no">6.4.1</span>完工时间的递推计算</h3>
+      <p>设 C(i, j) 为排列中第 i 件工件在第 j 台机器上的完工时刻，p(i, j) 为该工序用时。开工必须同时满足工件已完成上一道工序、机器已完成上一件工件。</p>
+      <div class="eq">C(i, j) = max{C(i − 1, j), C(i, j − 1)} + p(i, j)</div>
+      <p>边界条件为 C(0, j) = C(i, 0) = 0。最后一行、最后一列的交点给出总工期。</p>
       <p>以 <code>4 2 5 1 3</code> 为例。J4 在 M1 上从 0 做到 13；到 M2 时，M1 已在 13 完工，M2 又空着，所以从 13 做到 35；依此类推，J4 在四台机器上分别于 13、35、49、62 完工。第二件 J2 的 M1 工序要从 13 之后开始；M2 工序则要等自己 M1 的 32 和 J4 在 M2 的 35 都完成，才能从 35 开始做 55 分钟，到 90。</p>
 
       <figure class="lab" id="lab-16" aria-labelledby="lab16-title">
@@ -1476,7 +1433,7 @@ table.fsp .rowhead .nb{display:none}
         <figcaption>每格只用到左边一格和上面一格：左边是同一台机器的上一件，上面是同一件工件的上一道工序。取较大值再加本格时间，就是这一格的完工时刻。</figcaption>
       </figure>
 
-      <p>把整张表填完，右下角的数字就是 <i>C</i><sub>max</sub>。它同时受两条链约束：工件要一道一道往下做，机器要一件一件往下做。某台机器上的空闲，往往就是在等上一件工件从前一道工序过来。</p>
+      <p>本例中 C(5, 4) 即为总工期。</p>
 
       <div class="quiz" id="quiz-1" data-answer="b" data-explain="J5 的 M2 工序在 95 完工，M3 上的上一件是 J2，在 93 完工。取较大者 95，再加上 J5 在 M3 的 57，得到 152。">
         <div class="quiz-q"><span class="tag">自测 1</span><span>按 <code>4 2 5 1 3</code> 加工时，J5 在 M3 上的完工时刻是多少？</span></div>
@@ -1488,9 +1445,9 @@ table.fsp .rowhead .nb{display:none}
         <div class="quiz-ans" aria-live="polite"></div>
       </div>
 
-      <h3 class="sub-h" id="s64-2"><span class="no">6.4.2</span>把调度问题交给遗传算法</h3>
+      <h3 class="sub-h" id="s64-2"><span class="no">6.4.2</span>调度问题的遗传算法设计</h3>
       <p>120 种排列还能逐个试，工件一多就不行了。设有 <i>n</i> 件工件，排列数就是 <i>n</i>!：10 件约 363 万，15 件超过 1.3 万亿。遗传算法不必遍历所有排列，只维护一小群候选顺序，让较好的顺序有更大概率被选中、交叉和变异。</p>
-
+      <p>工件数为 n 时共有 n! 种排列。遗传算法每代只评价一组候选排列，适用于难以穷举的较大规模问题。</p>
       <div class="map">
         <div class="map-row"><span class="mk">编码</span><span class="mt">一条染色体就是一个排列，如 <code>4 2 5 1 3</code>。数字不重复，每个工件恰好出现一次。</span></div>
         <div class="map-row"><span class="mk">适应度</span><span class="mt">要最小化 <i>C</i><sub>max</sub>，取 <span class="nowrap"><i>f</i> = 1 / <i>C</i><sub>max</sub></span>。完工越早，得分越高。</span></div>
@@ -1505,7 +1462,7 @@ table.fsp .rowhead .nb{display:none}
       <figure class="lab" id="lab-17" aria-labelledby="lab17-title">
         <div class="lab-head">
           <span class="lab-no">实验 17</span>
-          <h3 id="lab17-title">让 20 个排列自己比赛</h3>
+          <h3 id="lab17-title">遗传算法求解流水车间调度</h3>
           <span class="lab-tag">完整 GA</span>
         </div>
         <div class="lab-body">
@@ -1546,7 +1503,7 @@ table.fsp .rowhead .nb{display:none}
       <p>把结果和全枚举对照：213 确实是全局最优，而且是最优解中唯一的排列。如果一次运行停在 221 或 246，说明这一局没有搜到 213，不能据此断言 213 不存在。想提高命中率，可以加大种群、增加代数、调整交叉变异概率，或者干脆换一种群重跑。</p>
 
       <div class="quiz" id="quiz-2" data-answer="c" data-explain="全枚举已经证明 213 存在且唯一。遗传算法只跑了 50 代、20 个个体，没搜到只是这一局没碰到。">
-        <div class="quiz-q"><span class="tag">自测 2</span><span>某次运行结束后最优值停在 221，最长工期那一栏显示 294。这说明 213 这种排法不存在吗？</span></div>
+        <div class="quiz-q"><span class="tag">自测 2</span><span>某次运行得到的最短工期为 221。能否据此排除工期为 213 的排列？</span></div>
         <div class="quiz-opts" role="group" aria-label="自测 2 选项">
           <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>说明不存在，算法已经搜遍了。</span></button>
           <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>说明 221 才是这道题的全局最优。</span></button>
@@ -1555,17 +1512,7 @@ table.fsp .rowhead .nb{display:none}
         <div class="quiz-ans" aria-live="polite"></div>
       </div>
 
-      <div class="scope"><span class="label">本章边界</span><p>原讲义 6.5 起的群体智能、粒子群与蚁群算法不在本课件范围内，这里只讨论 6.1～6.4 的遗传算法与流水车间调度。</p></div>
-
-      <section class="recap" aria-labelledby="recap-h">
-        <div class="sec-meta" id="recap"><span class="sec-no">小结</span><span class="sec-tag">Recap</span><span class="sec-rule"></span></div>
-        <h3 id="recap-h">这一章留下了什么</h3>
-        <div class="recap-grid">
-          <div><span class="rk">一个循环</span><p>选择、交叉、变异、评价，反复迭代。选择保留较好的，交叉组合已有的，变异引入新的。</p></div>
-          <div><span class="rk">两种编码</span><p>0/1 编码适合开关与整数；排列编码适合顺序问题。交叉算子必须守住编码的合法性。</p></div>
-          <div><span class="rk">一个尺度</span><p>适应度必须为正，且要能区分好坏。原始目标不能直接用时，先做变换或缩放。</p></div>
-          <div><span class="rk">一条底线</span><p>遗传算法是随机搜索，不保证一次找到全局最优。保留精英、维持多样性、多跑几次，都是工程上的补救。</p></div>
-        </div>
+      <p class="scope">本课件覆盖 6.1～6.4，内容为进化算法、遗传算法及流水车间调度。</p>
 
         <div class="quiz" id="quiz-3" data-answer="b" data-explain="排列编码要求 1～5 各出现一次。直接对调后半段会出现重复编号和缺失编号，所以要用 PMX 这类保住合法性的交叉算子。">
           <div class="quiz-q"><span class="tag">自测 3</span><span>为什么排工件时不能直接把两个排列切开、对调后半段？</span></div>
@@ -1576,9 +1523,27 @@ table.fsp .rowhead .nb{display:none}
           </div>
           <div class="quiz-ans" aria-live="polite"></div>
         </div>
-      </section>
+
     </section>
 
+      <div class="quiz" id="quiz-4" data-answer="b" data-explain="累计概率依次为 0.25、0.50、0.625、1。取第一个严格大于 r 的值，所以 0.50 落在 C 的区间 [0.50, 0.625)。">
+      <div class="quiz-q"><span class="tag">自测 4</span><span>按 A、B、C、D 的顺序进行轮盘赌选择，适应度依次为 2、2、1、3。随机数 r = 0.50 时选中谁？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 4 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>B</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>C</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>D</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
+    <div class="quiz" id="quiz-5" data-answer="b" data-explain="4 位可表示 16 个点，分成 15 个等间隔。1100 对应十进制 12，解码值为 12/15 = 0.80。">
+      <div class="quiz-q"><span class="tag">自测 5</span><span>用 4 位二进制均匀表示区间 [0, 1]，两端点都包含在内。1100 解码后是多少？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 5 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>0.75</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>0.80</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>0.85</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
   </main>
 </div>
 
@@ -1607,7 +1572,6 @@ table.fsp .rowhead .nb{display:none}
     <a href="#s64" data-t="s64"><span>6.4</span>流水车间调度</a>
     <a href="#s64-1" data-t="s64-1"><span>6.4.1</span>算完工时间</a>
     <a href="#s64-2" data-t="s64-2"><span>6.4.2</span>交给遗传算法</a>
-    <a href="#recap" data-t="recap"><span>小结</span>本章回顾</a>
   </div>
 </div>
 
@@ -2043,7 +2007,7 @@ table.fsp .rowhead .nb{display:none}
       var s = '', cls = '';
       if (Math.abs(x - 1) < 0.001) { s = '停在 x = 1：局部最小'; }
       else if (Math.abs(x) < 0.001) { s = '停在 x = 0：全局最小'; }
-      else if (Math.abs(x - 0.5) < 0.001) { s = '在坡顶：两边都更低'; }
+      else if (Math.abs(x - 0.5) < 0.001) { s = '在起点：两边都更低'; }
       else { s = '沿坡下降中'; }
       $('#r1-status').textContent = s;
       return cls;
@@ -2057,7 +2021,7 @@ table.fsp .rowhead .nb{display:none}
     function stop() {
       if (timer) { clearInterval(timer); timer = null; }
       var b = $('#r1-auto');
-      b.disabled = false; b.textContent = '自动降到坑底';
+      b.disabled = false; b.textContent = '自动下降';
     }
     function snap() {
       if (Math.abs(x - 1) < 0.04) x = 1;

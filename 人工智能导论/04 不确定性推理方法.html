@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>05 搜索求解策略 | 人工智能导论</title>
-<meta name="description" content="A 已经放在 B 上，要把 B 放到 C 上，却得先拆开这两块。试试每次只搬一块，看看哪条路能用三步到达目标。">
+<title>04 不确定性推理方法 | 人工智能导论</title>
+<meta name="description" content="控制器收到一组温度读数。把它们换算成五档开度的支持程度后，选支持最强的一档，还是把所有档位都考虑进去？">
 <style>
 /* ============================================================
    06 智能计算及其应用 · 视觉系统 v2
@@ -788,10 +788,10 @@ table.data td .tf.na{color:var(--muted)}
 <header class="topbar">
   <a class="brand" href="#top" aria-label="回到本章开头">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3v18M17.5 3v18M6.5 7h11M6.5 12h11M6.5 17h11" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15.4" y="10.5" width="4.2" height="3" fill="#1f6b53"/></svg>
-    <span>人工智能导论</span><span class="brand-sep">/</span><span class="brand-ch">05 搜索求解策略</span>
+    <span>人工智能导论</span><span class="brand-sep">/</span><span class="brand-ch">04 不确定性推理方法</span>
   </a>
   <div class="topbar-right">
-    <span class="topbar-note">状态空间 · 回溯 · BFS · DFS · A*</span>
+    <span class="topbar-note">可信度 · 证据理论 · 模糊推理 · 解模糊</span>
     <span class="readout" id="readout">读到 0%</span>
   </div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -799,213 +799,259 @@ table.data td .tf.na{color:var(--muted)}
 
 <div class="layout" id="top">
   <aside class="rail" aria-label="本章目录">
-    <div class="rail-kicker">第五章 · 目录</div>
+    <div class="rail-kicker">第四章 · 目录</div>
     <nav class="toc" id="toc">
-            <a href="#s51" data-t="s51"><span class="n">5.1</span><span>搜索的基本概念</span></a>
-      <a href="#s51-1" data-t="s51-1" class="sub"><span class="n">5.1.1</span><span>结点的生成与扩展</span></a>
-      <a href="#s51-2" data-t="s51-2" class="sub"><span class="n">5.1.2</span><span>搜索方向与策略</span></a>
-      <a href="#s52" data-t="s52"><span class="n">5.2</span><span>状态空间与搜索树</span></a>
-      <a href="#s52-1" data-t="s52-1" class="sub"><span class="n">5.2.1</span><span>状态空间表示法</span></a>
-      <a href="#s52-2" data-t="s52-2" class="sub"><span class="n">5.2.2</span><span>路径与代价</span></a>
-      <a href="#s53" data-t="s53"><span class="n">5.3</span><span>盲目搜索</span></a>
-      <a href="#s53-1" data-t="s53-1" class="sub"><span class="n">5.3.1</span><span>回溯搜索</span></a>
-      <a href="#s53-2" data-t="s53-2" class="sub"><span class="n">5.3.2</span><span>宽度优先搜索（BFS）</span></a>
-      <a href="#s53-3" data-t="s53-3" class="sub"><span class="n">5.3.3</span><span>深度优先搜索（DFS）</span></a>
-      <a href="#s54" data-t="s54"><span class="n">5.4</span><span>启发式搜索</span></a>
-      <a href="#s54-1" data-t="s54-1" class="sub"><span class="n">5.4.1</span><span>启发信息与对称性</span></a>
-      <a href="#s54-2" data-t="s54-2" class="sub"><span class="n">5.4.2</span><span>启发函数与估价函数</span></a>
-      <a href="#s54-3" data-t="s54-3" class="sub"><span class="n">5.4.3</span><span>A 搜索与 OPEN 排序</span></a>
-      <a href="#s54-4" data-t="s54-4" class="sub"><span class="n">5.4.4</span><span>A* 搜索的最优性</span></a>
+            <a href="#s41" data-t="s41"><span class="n">4.1</span><span>不确定性的来源</span></a>
+      <a href="#s42" data-t="s42"><span class="n">4.2</span><span>可信度方法</span></a>
+      <a href="#s42-1" data-t="s42-1" class="sub"><span class="n">4.2.1</span><span>规则强度与证据可信度</span></a>
+      <a href="#s42-2" data-t="s42-2" class="sub"><span class="n">4.2.2</span><span>组合条件的可信度</span></a>
+      <a href="#s42-3" data-t="s42-3" class="sub"><span class="n">4.2.3</span><span>单条规则的可信度传递</span></a>
+      <a href="#s42-4" data-t="s42-4" class="sub"><span class="n">4.2.4</span><span>多条规则的可信度合成</span></a>
+      <a href="#s42-5" data-t="s42-5" class="sub"><span class="n">4.2.5</span><span>例 1　五条规则从哪条开始算</span></a>
+      <a href="#s43" data-t="s43"><span class="n">4.3</span><span>证据理论</span></a>
+      <a href="#s43-1" data-t="s43-1" class="sub"><span class="n">4.3.1</span><span>识别框架与基本概率分配</span></a>
+      <a href="#s43-2" data-t="s43-2" class="sub"><span class="n">4.3.2</span><span>信任函数与似然函数</span></a>
+      <a href="#s43-3" data-t="s43-3" class="sub"><span class="n">4.3.3</span><span>例 2　两份证据怎样合成</span></a>
+      <a href="#s43-4" data-t="s43-4" class="sub"><span class="n">4.3.4</span><span>例 3　从规则和观察算到信任区间</span></a>
+      <a href="#s44" data-t="s44"><span class="n">4.4</span><span>模糊推理</span></a>
+      <a href="#s44-1" data-t="s44-1" class="sub"><span class="n">4.4.1</span><span>特征函数与隶属函数</span></a>
+      <a href="#s44-2" data-t="s44-2" class="sub"><span class="n">4.4.2</span><span>模糊集合的运算</span></a>
+      <a href="#s44-3" data-t="s44-3" class="sub"><span class="n">4.4.3</span><span>模糊关系与关系矩阵</span></a>
+      <a href="#s44-4" data-t="s44-4" class="sub"><span class="n">4.4.4</span><span>模糊关系合成与模糊推理</span></a>
+      <a href="#s44-5" data-t="s44-5" class="sub"><span class="n">4.4.5</span><span>模糊决策</span></a>
+      <a href="#s44-6" data-t="s44-6" class="sub"><span class="n">4.4.6</span><span>例 10　温度较低，风门开几档</span></a>
 
     </nav>
-    <div class="rail-foot">交互实验 12 个 · 自测 3 题</div>
+    <div class="rail-foot">交互实验 11 个 · 自测 5 题</div>
   </aside>
 
   <main class="sheet" id="content">
-<section class="hero"><div class="kicker"><span class="kicker-no">05</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论</span></div><h1>搜索求解策略</h1><p class="lede">搜索是在状态空间中寻找从初始状态到目标状态的操作序列。搜索策略决定先扩展哪个结点。比较策略时，要区分能否找到解、解是否最优，以及时间和空间开销。</p><div class="hero-tags"><span>状态空间</span><span>回溯</span><span>BFS</span><span>DFS</span><span>A*</span></div><details class="example"><summary>交互示例 · 积木搬动</summary><figure class="hero-figure"><div class="hero-top"><h2>三块积木要搬几次</h2></div><div class="lab-body sim" data-sim="hero5"></div></figure></details></section>
+<section class="hero"><div class="kicker"><span class="kicker-no">04</span><span class="kicker-line"></span><span class="kicker-t">人工智能导论</span></div><h1>不确定性推理方法</h1><p class="lede">不确定性推理用于判断证据对结论的支持程度。可信度方法计算规则的贡献，证据理论处理暂时无法细分的支持，模糊推理描述对象符合某个概念的程度。</p><div class="hero-tags"><span>可信度</span><span>证据理论</span><span>模糊推理</span><span>解模糊</span></div><details class="example"><summary>交互示例 · 风门控制</summary><figure class="hero-figure"><div class="hero-top"><h2>温度较低，风门该开几档</h2></div><div class="lab-body sim" data-sim="hero4"></div></figure></details></section>
     <details class="toc-mobile">
       <summary>本章目录</summary>
       <div class="mtoc">
-        <a href="#s51" data-t="s51"><span>5.1</span>搜索的基本概念</a>
-        <a href="#s51-1" data-t="s51-1"><span>5.1.1</span>结点的生成与扩展</a>
-        <a href="#s51-2" data-t="s51-2"><span>5.1.2</span>搜索方向与策略</a>
-        <a href="#s52" data-t="s52"><span>5.2</span>状态空间与搜索树</a>
-        <a href="#s52-1" data-t="s52-1"><span>5.2.1</span>状态空间表示法</a>
-        <a href="#s52-2" data-t="s52-2"><span>5.2.2</span>路径与代价</a>
-        <a href="#s53" data-t="s53"><span>5.3</span>盲目搜索</a>
-        <a href="#s53-1" data-t="s53-1"><span>5.3.1</span>回溯搜索</a>
-        <a href="#s53-2" data-t="s53-2"><span>5.3.2</span>宽度优先搜索（BFS）</a>
-        <a href="#s53-3" data-t="s53-3"><span>5.3.3</span>深度优先搜索（DFS）</a>
-        <a href="#s54" data-t="s54"><span>5.4</span>启发式搜索</a>
-        <a href="#s54-1" data-t="s54-1"><span>5.4.1</span>启发信息与对称性</a>
-        <a href="#s54-2" data-t="s54-2"><span>5.4.2</span>启发函数与估价函数</a>
-        <a href="#s54-3" data-t="s54-3"><span>5.4.3</span>A 搜索与 OPEN 排序</a>
-        <a href="#s54-4" data-t="s54-4"><span>5.4.4</span>A* 搜索的最优性</a>
+        <a href="#s41" data-t="s41"><span>4.1</span>不确定性的来源</a>
+        <a href="#s42" data-t="s42"><span>4.2</span>可信度方法</a>
+        <a href="#s42-1" data-t="s42-1"><span>4.2.1</span>规则强度与证据可信度</a>
+        <a href="#s42-2" data-t="s42-2"><span>4.2.2</span>组合条件的可信度</a>
+        <a href="#s42-3" data-t="s42-3"><span>4.2.3</span>单条规则的可信度传递</a>
+        <a href="#s42-4" data-t="s42-4"><span>4.2.4</span>多条规则的可信度合成</a>
+        <a href="#s42-5" data-t="s42-5"><span>4.2.5</span>例 1　五条规则从哪条开始算</a>
+        <a href="#s43" data-t="s43"><span>4.3</span>证据理论</a>
+        <a href="#s43-1" data-t="s43-1"><span>4.3.1</span>识别框架与基本概率分配</a>
+        <a href="#s43-2" data-t="s43-2"><span>4.3.2</span>信任函数与似然函数</a>
+        <a href="#s43-3" data-t="s43-3"><span>4.3.3</span>例 2　两份证据怎样合成</a>
+        <a href="#s43-4" data-t="s43-4"><span>4.3.4</span>例 3　从规则和观察算到信任区间</a>
+        <a href="#s44" data-t="s44"><span>4.4</span>模糊推理</a>
+        <a href="#s44-1" data-t="s44-1"><span>4.4.1</span>特征函数与隶属函数</a>
+        <a href="#s44-2" data-t="s44-2"><span>4.4.2</span>模糊集合的运算</a>
+        <a href="#s44-3" data-t="s44-3"><span>4.4.3</span>模糊关系与关系矩阵</a>
+        <a href="#s44-4" data-t="s44-4"><span>4.4.4</span>模糊关系合成与模糊推理</a>
+        <a href="#s44-5" data-t="s44-5"><span>4.4.5</span>模糊决策</a>
+        <a href="#s44-6" data-t="s44-6"><span>4.4.6</span>例 10　温度较低，风门开几档</a>
       </div>
     </details>
 
-<section aria-labelledby="h51">
-<div class="sec-head" id="s51">
-<div class="sec-meta"><span class="sec-no">5.1</span><span class="sec-rule"></span></div>
-<h2 id="h51">搜索的基本概念</h2>
+<section aria-labelledby="h41">
+<div class="sec-head" id="s41">
+<div class="sec-meta"><span class="sec-no">4.1</span><span class="sec-rule"></span></div>
+<h2 id="h41">不确定性的来源</h2>
 </div>
-<p><strong>状态</strong>描述问题在某一时刻的情况。<strong>操作算子</strong>规定怎样从一个状态转移到另一个状态。</p>
-<p>以三块积木为例，A 在 B 上，C 在桌上。每次只能搬一块顶部空着的积木，目标是从上到下排成 A、B、C。</p>
-<p>必须先移开 A，才能把 B 放到 C 上。不同的合法操作会产生不同的后续路径。</p>
-<h3 class="sub-h" id="s51-1"><span class="no">5.1.1</span>结点的生成与扩展</h3>
-<p>搜索树用结点表示状态，用边表示操作。</p>
-<ol><li>把初始摆法画在最上面，叫作根结点。若已经符合要求，答案就是 0 步。</li><li>从根开始，列出所有合法的一步操作，画出相应的新摆法。这样处理一个结点叫<strong>扩展</strong>，画出一个子结点叫<strong>生成</strong>。扩展一次可能生成好几个子结点。</li><li>每个子结点记下从哪个父结点来、用了什么操作。还有多种摆法没试时，由搜索策略决定接下来扩展哪一个。</li><li>找到目标后，沿父指针一路退到根，把沿途记下的操作倒过来，就得到从起点出发的解。若所有候选都已试完仍没找到目标，搜索失败。</li></ol>
-<p><strong>完备性</strong>指有解时能找到解，<strong>最优性</strong>指返回的解代价最低。存在环路时，还要考虑如何避免反复访问同一状态。</p>
-<h3 class="sub-h" id="s51-2"><span class="no">5.1.2</span>搜索方向与策略</h3>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>搜索方向</th><th>用积木问题来理解</th></tr></thead><tbody><tr><td class="strong">正向搜索（数据驱动）</td><td>从当前摆法出发，找现在能搬哪一块</td></tr><tr><td class="strong">逆向搜索（目的驱动）</td><td>从目标倒推。若最后一步把 A 放上 B，前一步就要让 B 在 C 上，且 A、B 顶部都空着</td></tr><tr><td class="strong">双向搜索</td><td>两头同时找。正向搬两次和逆向退一步都得到 B 在 C 上、A 在桌上，就能把两段接起来</td></tr></tbody></table></div>
-<p><strong>盲目搜索</strong>按层次或固定次序选择结点。<strong>启发式搜索</strong>利用问题特征安排尝试顺序。</p>
+<p>证据可能不可靠，规则也可能只在部分情况下成立。计算前要明确不确定性的来源。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>要解决的问题</th><th>本章方法</th><th>数值怎么读</th></tr></thead><tbody><tr><td class="strong">这条证据支持还是反对某个结论？</td><td>可信度方法（C-F 模型）</td><td>正值支持，负值反对，0 表示没有净支持或反对</td></tr><tr><td class="strong">只知道颜色是红或黄，暂时分不清，怎么办？</td><td>证据理论（D-S 理论）</td><td>可以把一份支持留给“红或黄”这个整体</td></tr><tr><td class="strong">温度算多低，风门该开多大？</td><td>模糊推理</td><td>用 0 到 1 的隶属度描述符合程度</td></tr></tbody></table></div>
+<p>先选定证据和规则的量度。采用相似度匹配时，还要给出触发阈值。</p>
+<p>多个条件先合成前提，多条规则支持同一结论时再合成各自的贡献。</p>
 </section>
-<section aria-labelledby="h52">
-<div class="sec-head" id="s52">
-<div class="sec-meta"><span class="sec-no">5.2</span><span class="sec-rule"></span></div>
-<h2 id="h52">状态空间与搜索树</h2>
+<section aria-labelledby="h42">
+<div class="sec-head" id="s42">
+<div class="sec-meta"><span class="sec-no">4.2</span><span class="sec-rule"></span></div>
+<h2 id="h42">可信度方法</h2>
 </div>
-<h3 class="sub-h" id="s52-1"><span class="no">5.2.1</span>状态空间表示法</h3>
-<p>例 1 用状态和操作表示八数码问题。</p>
-<p>棋盘上有 1 到 8 八个数码和一个空格□。每次把空格上、下、左、右相邻的一个数码移进空格。把两盘棋并排写，同行的三个数码对应棋盘的一行。</p>
-<pre class="bitcode">初始棋局      目标棋局
-2 3 1         1 2 3
-5 □ 8         8 □ 4
-4 6 7         7 6 5</pre>
-<p>规定方向跟着空格走。空格上移时，3 下移填空，前两行就变成 <code>2 □ 1</code> 和 <code>5 3 8</code>。这时空格已在顶行，下一步只能向左、向右或向下。</p>
-<p>把这道题的四项信息合起来，就得到<strong>状态空间</strong>的表示 <span class="m">(<i>S</i>,<i>O</i>,<i>S</i><sub>0</sub>,<i>G</i>)</span>。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>符号</th><th>含义</th><th>八数码中怎样写</th></tr></thead><tbody><tr><td class="strong"><span class="m"><i>S</i></span></td><td>状态集合</td><td>把空格也当成一个物件，9 个物件共有 <span class="m">9!=362880</span> 种摆法</td></tr><tr><td class="strong"><span class="m"><i>O</i></span></td><td>操作算子集合</td><td>空格上移 Up、左移 Left、下移 Down、右移 Right，只能在棋盘内移动</td></tr><tr><td class="strong"><span class="m"><i>S</i><sub>0</sub></span></td><td>非空的初始状态集合</td><td>本题只有左边一种摆法，画图时也用 <span class="m"><i>S</i><sub>0</sub></span> 表示这个起点</td></tr><tr><td class="strong"><span class="m"><i>G</i></span></td><td>目标集合或判定条件</td><td>九个位置都和右边相同。有些题还要求整条路径满足条件</td></tr></tbody></table></div>
-<p><strong>能写出一种摆法，就一定能移到那里吗？</strong> 去掉空格，按行读出数码。每个数和它右边比它小的数各组成一个逆序对。初始序列 <code>23158467</code> 中，2、3、5 各贡献 1 对，8 贡献 3 对，共 6 对。目标序列 <code>12384765</code> 中，8、7、6 分别贡献 4、2、1 对，共 7 对。</p>
-<p>左右移动不改变这串数的次序。上下移动时，一个数码跨过另外两个数码，两对数的先后关系翻转，逆序数只会增加 2、减少 2 或不变。偶数变不成奇数，所以这对棋局无解。例 7 会换一个能到达目标的起点。</p>
-<figure class="lab" id="lab-01"><div class="lab-head"><span class="lab-no">实验 01</span><h3>移动空格能改变逆序奇偶性吗？</h3></div><div class="lab-body sim" data-sim="puzzle"></div><figcaption>点击与空格相邻的数码，目标棋局的逆序数为 7。</figcaption></figure>
-<h3 class="sub-h" id="s52-2"><span class="no">5.2.2</span>路径与代价</h3>
-<figure class="lab" id="lab-02"><div class="lab-head"><span class="lab-no">实验 02</span><h3>从目标沿父指针回到根</h3></div><div class="lab-body sim" data-sim="state"></div><figcaption>选一个状态，绿色路径给出从根出发的操作序列。</figcaption></figure>
-<p>从 <span class="m"><i>S</i><sub>9</sub></span> 沿父指针依次回到 <span class="m"><i>S</i><sub>6</sub></span>、<span class="m"><i>S</i><sub>2</sub></span>、<span class="m"><i>S</i><sub>0</sub></span>。逆序读取边上的操作即可得到路径。</p>
-<div class="mathscroll"><div class="eq"><i>S</i><sub>0</sub><span class="xarrow"><span class="xl"><i>O</i><sub>2</sub></span><span class="xa">→</span></span><i>S</i><sub>2</sub><span class="xarrow"><span class="xl"><i>O</i><sub>6</sub></span><span class="xa">→</span></span><i>S</i><sub>6</sub><span class="xarrow"><span class="xl"><i>O</i><sub>9</sub></span><span class="xa">→</span></span><i>S</i><sub>9</sub></div></div>
-<p>状态空间图描述哪些状态之间可以一步到达。把从起点出发的各种走法逐层展开，就得到<strong>搜索树</strong>。同一个状态可以沿不同的路到达，在树中也就可能出现多次。</p>
-<p>例 2 旅行商问题（TSP）。推销员从家 A 出发，经过 B、C、D、E 各一次后回到 A，怎样走路程最短？</p>
-<figure class="lab" id="lab-03"><div class="lab-head"><span class="lab-no">实验 03</span><h3>五座城市的 24 条回路</h3></div><div class="lab-body sim" data-sim="map"></div><figcaption>选择回路，红线标出经过的边。每条边只计一次。</figcaption></figure>
-<p>地图上的数字是两城之间的距离，单位为 km。沿红线走 <code>A → B → C → D → E → A</code>，全程为 <span class="m">100+50+100+50+75=375</span> km。</p>
-<figure class="lab" id="lab-04"><div class="lab-head"><span class="lab-no">实验 04</span><h3>搜索树上的累计距离</h3></div><div class="lab-body sim" data-sim="tsp"></div><figcaption>展开不同首站。原图 A → B → D → E → C → A 的最后两项已按讲义改为 350、475 km。</figcaption></figure>
-<p>树上记录从 A 出发的累计里程。沿最左支依次为 100、150、250、300、375 km，最后一个数就是总里程。</p>
-<p>到达 C 时还要知道已经去过哪些城市。直接从 A 到 C，下一站可以选 B。经 B 到 C，就只能选 D 或 E。沿父结点往回看，就知道哪些城市已经走过。</p>
-<p>沿 <code>A → B → D → E → C → A</code>，到 E 已走 225 km，到 C 为 <span class="m">225+125=350</span> km，回到 A 共 475 km。</p>
-<p>固定第一站后，其余三城有 <span class="m">3×2×1=6</span> 种顺序。下表按字母顺序把三城记为 <span class="m"><i>x</i>,<i>y</i>,<i>z</i></span>。</p>
-<div class="tbl-wrap"><table class="data compact"><thead><tr><th>第一站</th><th>剩下的 <span class="m"><i>x</i>,<i>y</i>,<i>z</i></span></th><th><span class="m"><span class="up">xyz</span></span></th><th><span class="m"><span class="up">xzy</span></span></th><th><span class="m"><span class="up">yxz</span></span></th><th><span class="m"><span class="up">yzx</span></span></th><th><span class="m"><span class="up">zxy</span></span></th><th><span class="m"><span class="up">zyx</span></span></th></tr></thead><tbody><tr><td>B</td><td>C、D、E</td><td>375</td><td>425</td><td>475</td><td>475</td><td>550</td><td>500</td></tr><tr><td>C</td><td>B、D、E</td><td>375</td><td>450</td><td>500</td><td>500</td><td>550</td><td>475</td></tr><tr><td>D</td><td>B、C、E</td><td>425</td><td>550</td><td>450</td><td>550</td><td>450</td><td>425</td></tr><tr><td>E</td><td>B、C、D</td><td>450</td><td>500</td><td>425</td><td>475</td><td>375</td><td>375</td></tr></tbody></table></div>
-<p>比较这 24 条回路，最短路程为 375 km。红线是一条最短回路，<code>A → C → B → D → E → A</code> 也能达到同样的里程。</p>
+<h3 class="sub-h" id="s42-1"><span class="no">4.2.1</span>规则强度与证据可信度</h3>
+<p>用 <span class="m"><i>E</i></span> 表示前提，<span class="m"><i>H</i></span> 表示结论。设规则“头痛且流鼻涕支持感冒”的强度为 0.7。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>符号</th><th>回答的问题</th><th>本例取值</th></tr></thead><tbody><tr><td class="strong"><span class="m"><span class="up">CF</span>(<i>H</i>,<i>E</i>)</span></td><td>假如前提完全成立，这条规则能给结论多大支持？</td><td>0.7</td></tr><tr><td class="strong"><span class="m"><span class="up">CF</span>(<i>E</i>)</span></td><td>这一次，前提本身有多可信？</td><td>假设为 0.6</td></tr></tbody></table></div>
+<p>规则强度随知识一起给出，称为<strong>静态强度</strong>。证据可信度会随着观察和推理改变，称为<strong>动态强度</strong>。本次只得到 <span class="m">0.6</span> 的前提支持，所以这条规则的贡献为 <span class="m">0.7×0.6=0.42</span>。</p>
+<p>可信度因子 <span class="m"><span class="up">CF</span></span> 的取值范围是 <span class="m">[-1,1]</span>。对证据而言，<span class="m">1</span> 表示肯定为真，<span class="m">-1</span> 表示肯定为假，缺少相关观察时记作 0。对规则而言，正号表示前提成立时支持结论，负号表示前提成立时反对结论。不能把 <span class="m">0.42</span> 直接读成患病概率为 42%。</p>
+<h3 class="sub-h" id="s42-2"><span class="no">4.2.2</span>组合条件的可信度</h3>
+<p>设头痛的可信度为 0.8，流鼻涕的可信度为 0.6。先看连接两个条件的词。</p>
+<ul><li><strong>并且（AND）</strong> 要求两项都成立，较弱的一项限制了整体，取 <span class="m"><span class="rm">min</span>(0.8,0.6)=0.6</span>。</li><li><strong>或者（OR）</strong> 只要有一项成立就满足条件，取 <span class="m"><span class="rm">max</span>(0.8,0.6)=0.8</span>。</li></ul>
+<p>有括号就先算括号。多个条件全部用 AND 连接时取最小值，全部用 OR 连接时取最大值。这里采用 C-F 模型的最大最小法，其他模型还可能采用概率法、有界算子、Hamacher 算子或 Einstein 算子。</p>
+<figure class="lab" id="lab-01"><div class="lab-head"><span class="lab-no">实验 01</span><h3>两个条件怎样合成</h3></div><div class="lab-body sim" data-sim="and"></div><figcaption>比较同一对证据在 AND 和 OR 下的结果。</figcaption></figure>
+<h3 class="sub-h" id="s42-3"><span class="no">4.2.3</span>单条规则的可信度传递</h3>
+<p>把合成后的前提代入下式，就得到这条规则对 <span class="m"><i>H</i></span> 的贡献。</p>
+<div class="mathscroll"><div class="eq"><span class="up">CF</span><sub><i>i</i></sub>(<i>H</i>)=<span class="up">CF</span>(<i>H</i>,<i>E</i>)×<span class="rm">max</span>{0,<span class="up">CF</span>(<i>E</i>)}.</div></div>
+<p>前提可信度小于或等于 0 时，规则贡献为 0。否定前提无法推出结论为假。</p>
+<p>反过来，若前提可信度为 <span class="m">0.6</span>，规则强度为 <span class="m">-0.7</span>，则贡献是 <span class="m">-0.42</span>。<strong>负号出现在前提上，规则不触发。负号出现在规则强度上，前提成立时会产生反对意见。</strong></p>
+<figure class="lab" id="lab-02"><div class="lab-head"><span class="lab-no">实验 02</span><h3>规则怎样传递支持</h3></div><div class="lab-body sim" data-sim="cf"></div><figcaption>分别把两个滑块调成负数，比较负号的位置。</figcaption></figure>
+<h3 class="sub-h" id="s42-4"><span class="no">4.2.4</span>多条规则的可信度合成</h3>
+<p>两条规则各提供 0.8 和 0.6 的支持。第二条只补充剩余的 <span class="m">1-0.8</span> 中的 60%。</p>
+<div class="mathscroll"><div class="eq">0.8+(1-0.8)×0.6=0.92.</div></div>
+<p>把两条贡献记作 <span class="m"><i>a</i>,<i>b</i></span>，合成结果记作 <span class="m"><i>C</i>(<i>a</i>,<i>b</i>)</span>。先看正负号，再选公式。</p>
+<div class="mathscroll"><div class="eq"><i>C</i>(<i>a</i>,<i>b</i>)=<span class="mcases"><span class="mcase"><span class="ml"><i>a</i>+<i>b</i>-<span class="up">ab</span>,</span><span class="mc"><i>a</i>≥0, <i>b</i>≥0,</span></span><span class="mcase"><span class="ml"><i>a</i>+<i>b</i>+<span class="up">ab</span>,</span><span class="mc"><i>a</i>&lt;0, <i>b</i>&lt;0,</span></span><span class="mcase"><span class="ml"><span class="frac"><span><i>a</i>+<i>b</i></span><span>1-<span class="rm">min</span>(| <i>a</i>|,| <i>b</i>|)</span></span>,</span><span class="mc"><span class="up">ab</span>&lt;0.</span></span></span></div></div>
+<p>若有一项为 0，直接保留另一项。两项都是负数时，例如 <span class="m">-0.8</span> 和 <span class="m">-0.6</span>，合成结果是 <span class="m">-0.8-0.6+0.48=-0.92</span>。一正一负时先相加抵消，再除以 1 减去较小的绝对值。若恰好为 <span class="m">1</span> 和 <span class="m">-1</span>，分母为 0，两条证据完全冲突，需要回头检查来源。</p>
+<h3 class="sub-h" id="s42-5"><span class="no">4.2.5</span>例 1　五条规则从哪条开始算</h3>
+<p>题目要求 <span class="m"><span class="up">CF</span>(<i>H</i>)</span>，已知以下五条规则。先找右边能推出 <span class="m"><i>H</i></span> 的行。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>规则</th><th>前提</th><th>结论</th><th class="num">规则强度</th></tr></thead><tbody><tr><td><span class="m"><i>r</i><sub>1</sub></span></td><td><span class="m"><i>E</i><sub>1</sub></span></td><td><span class="m"><i>H</i></span></td><td class="num">0.8</td></tr><tr><td><span class="m"><i>r</i><sub>2</sub></span></td><td><span class="m"><i>E</i><sub>2</sub></span></td><td><span class="m"><i>H</i></span></td><td class="num">0.6</td></tr><tr><td><span class="m"><i>r</i><sub>3</sub></span></td><td><span class="m"><i>E</i><sub>3</sub></span></td><td><span class="m"><i>H</i></span></td><td class="num">−0.5</td></tr><tr><td><span class="m"><i>r</i><sub>4</sub></span></td><td><span class="m"><i>E</i><sub>4</sub>∧(<i>E</i><sub>5</sub>∨ <i>E</i><sub>6</sub>)</span></td><td><span class="m"><i>E</i><sub>1</sub></span></td><td class="num">0.7</td></tr><tr><td><span class="m"><i>r</i><sub>5</sub></span></td><td><span class="m"><i>E</i><sub>7</sub>∧ <i>E</i><sub>8</sub></span></td><td><span class="m"><i>E</i><sub>3</sub></span></td><td class="num">0.9</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>已知证据</th><th class="num"><span class="m"><i>E</i><sub>2</sub></span></th><th class="num"><span class="m"><i>E</i><sub>4</sub></span></th><th class="num"><span class="m"><i>E</i><sub>5</sub></span></th><th class="num"><span class="m"><i>E</i><sub>6</sub></span></th><th class="num"><span class="m"><i>E</i><sub>7</sub></span></th><th class="num"><span class="m"><i>E</i><sub>8</sub></span></th></tr></thead><tbody><tr><td>可信度</td><td class="num">0.8</td><td class="num">0.5</td><td class="num">0.6</td><td class="num">0.7</td><td class="num">0.6</td><td class="num">0.9</td></tr></tbody></table></div>
+<p><strong>第一步，补齐缺少的前提。</strong> 前三条要用 <span class="m"><i>E</i><sub>1</sub>,<i>E</i><sub>2</sub>,<i>E</i><sub>3</sub></span>，已知表里只有 <span class="m"><i>E</i><sub>2</sub></span>。往下找，<span class="m"><i>r</i><sub>4</sub></span> 能算出 <span class="m"><i>E</i><sub>1</sub></span>，<span class="m"><i>r</i><sub>5</sub></span> 能算出 <span class="m"><i>E</i><sub>3</sub></span>。</p>
+<ol><li>在 <span class="m"><i>r</i><sub>4</sub></span> 中先算括号内的“或”，<span class="m"><span class="rm">max</span>(0.6,0.7)=0.7</span>。再与 <span class="m"><i>E</i><sub>4</sub></span> 做“且”，<span class="m"><span class="rm">min</span>(0.5,0.7)=0.5</span>。乘规则强度，得到 <span class="m"><span class="up">CF</span>(<i>E</i><sub>1</sub>)=0.7×0.5=0.35</span>。</li><li>在 <span class="m"><i>r</i><sub>5</sub></span> 中，<span class="m"><span class="up">CF</span>(<i>E</i><sub>3</sub>)=0.9×<span class="rm">min</span>(0.6,0.9)=0.54</span>。</li></ol>
+<p><strong>第二步，分别算出三条规则对 <span class="m"><i>H</i></span> 的贡献。</strong> 三个前提都为正，可以直接乘。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>规则</th><th>计算</th><th class="num">贡献</th></tr></thead><tbody><tr><td class="strong"><span class="m"><i>r</i><sub>1</sub></span></td><td><span class="m">0.8×0.35</span></td><td class="num">0.28</td></tr><tr><td class="strong"><span class="m"><i>r</i><sub>2</sub></span></td><td><span class="m">0.6×0.8</span></td><td class="num">0.48</td></tr><tr><td class="strong"><span class="m"><i>r</i><sub>3</sub></span></td><td><span class="m">-0.5×0.54</span></td><td class="num">−0.27</td></tr></tbody></table></div>
+<p><strong>第三步，先合成两个正值，再加入反对意见。</strong> 中途保留完整小数。</p>
+<div class="mathscroll"><div class="eq"><i>C</i>(0.28,0.48)=0.28+0.48-0.28×0.48=0.6256,</div></div>
+<div class="mathscroll"><div class="eq"><span class="up">CF</span>(<i>H</i>)=<i>C</i>(0.6256,-0.27)=<span class="frac"><span>0.6256-0.27</span><span>1-0.27</span></span>=<span class="frac"><span>0.3556</span><span>0.73</span></span>≈0.49.</div></div>
+<p>加入 <span class="m"><i>r</i><sub>3</sub></span> 后，可信度从 0.6256 降到约 0.49，方向仍为支持。若把三条贡献取最大值，就会丢掉另外两条规则的影响。</p>
+<figure class="lab" id="lab-03"><div class="lab-head"><span class="lab-no">实验 03</span><h3>合成两条规则的贡献</h3></div><div class="lab-body sim" data-sim="merge"></div><figcaption>试试两项同号、异号和完全冲突。</figcaption></figure>
 </section>
-<section aria-labelledby="h53">
-<div class="sec-head" id="s53">
-<div class="sec-meta"><span class="sec-no">5.3</span><span class="sec-rule"></span></div>
-<h2 id="h53">盲目搜索</h2>
+<section aria-labelledby="h43">
+<div class="sec-head" id="s43">
+<div class="sec-meta"><span class="sec-no">4.3</span><span class="sec-rule"></span></div>
+<h2 id="h43">证据理论</h2>
 </div>
-<h3 class="sub-h" id="s53-1"><span class="no">5.3.1</span>回溯搜索</h3>
-<figure class="lab" id="lab-05"><div class="lab-head"><span class="lab-no">实验 05</span><h3>回溯到最近的分岔点</h3></div><div class="lab-body sim" data-sim="back"></div><figcaption>数字表示首次访问次序。观察 C 为什么可以跳过 F。</figcaption></figure>
-<p><strong>回溯</strong>在当前分支失败时，退到最近还有未试分支的祖先结点。例如 I 失败后退到 E，再试 J。</p>
-<p>刚到 I 时，三张表的内容如下。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>表</th><th>记什么</th><th>刚到 I、尚未判定它能否走通时</th></tr></thead><tbody><tr><td class="strong">PS（Path states）</td><td>当前路径</td><td>A、B、E、I</td></tr><tr><td class="strong">NPS（New path states）</td><td>留待尝试的分支，先试的写在左边</td><td>J、F、C、D</td></tr><tr><td class="strong">NSS（No solvable states）</td><td>已经确认无解的状态</td><td>空</td></tr></tbody></table></div>
-<p>I 和 J 都失败后，把 I、J、E 记入 NSS，此时 PS 只剩 A、B。接着试 F 和 K。K 走不通，F 也没有别的出路，便退回 A 试 C。</p>
-<p>图中 C 也有一条边指向 F。查 NSS 就知道 F 已试完，接着只需试 G、H。两处都失败，才退回 A 试 D。检查 PS 能防止沿当前路径绕圈，检查 NPS 能避免重复排队。只有确认某状态本身无解时，才能把它记入 NSS。</p>
-<h3 class="sub-h" id="s53-2"><span class="no">5.3.2</span>宽度优先搜索（BFS）</h3>
-<figure class="lab" id="lab-06"><div class="lab-head"><span class="lab-no">实验 06</span><h3>同一棵树，两种出队顺序</h3></div><div class="lab-body sim" data-sim="bfs"></div><figcaption>队头在左。切换策略，比较取出 1 后谁排在最前面。</figcaption></figure>
-<p><strong>宽度优先搜索（BFS）</strong> 按深度从浅到深扩展结点，用先进先出的队列保存待扩展结点。</p>
-<p>根的深度为 0，每走一条边深度加 1。结点 2 比结点 3 浅一层，所以先取 2。</p>
-<p>用 OPEN 表保存排队等候的结点，用 CLOSED 表记录已经处理的结点。约定左端为队头，每轮从左边取一个，扩展后把没在两张表里出现过的后继依次添到右端。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>本轮取出</th><th>新加入队尾</th><th>本轮结束时的 OPEN</th></tr></thead><tbody><tr><td class="strong">根</td><td>1、2</td><td>1、2</td></tr><tr><td class="strong">1</td><td>3、4、5</td><td>2、3、4、5</td></tr><tr><td class="strong">2</td><td>6、7、8</td><td>3、4、5、6、7、8</td></tr><tr><td class="strong">3</td><td>9、10</td><td>4、5、6、7、8、9、10</td></tr></tbody></table></div>
-<p>9、10 已经生成了，却要等 4 到 8 都处理完才轮到它们。这样一层层找，只要每个结点的后继有限，有有限步的解就一定能找到。最先找到的目标步数最少。若每步代价相同，总代价也最低。代价不同时，像旅行商的 24 条回路都走 5 段，里程却各不相同。</p>
-<p>例 3 用宽度优先搜索求开头的积木问题，最少搬几次？</p>
-<p><code>MOVE(X,Y)</code> 表示把 X 搬到 Y 上。X 顶部须为空，若 Y 是另一块积木，Y 顶部也须为空。<code>Table</code> 表示桌面。每种摆法下，同一个动作只试一次，摆法不变的动作略去。</p>
-<figure class="lab" id="lab-07"><div class="lab-head"><span class="lab-no">实验 07</span><h3>六次扩展，三次搬动</h3></div><div class="lab-body sim" data-sim="blocks"></div><figcaption>每个小图展示一种摆法。生成目标 S10 后沿绿色路径读出解。</figcaption></figure>
-<p><strong>第一轮。</strong> B 上压着 A，只能搬 A 或 C。把 A 放到桌上得到 <span class="m"><i>S</i><sub>1</sub></span>，放到 C 上得到 <span class="m"><i>S</i><sub>2</sub></span>，把 C 放到 A 上得到 <span class="m"><i>S</i><sub>3</sub></span>。三种摆法依次入队。</p>
-<p><strong>第二轮。</strong> 取出 <span class="m"><i>S</i><sub>1</sub></span>，队里还剩 <span class="m"><i>S</i><sub>2</sub>,<i>S</i><sub>3</sub></span>。三块积木都在桌上，任选一块搬到另两块中的一块上，有 <span class="m">3×2=6</span> 种操作。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>搬哪一块</th><th>放到哪里</th><th>得到的状态</th><th>怎样处理</th></tr></thead><tbody><tr><td>A</td><td>B、C</td><td><span class="m"><i>S</i><sub>0</sub></span>、<span class="m"><i>S</i><sub>2</sub></span></td><td>一个已在 CLOSED，一个仍在 OPEN，都跳过</td></tr><tr><td>B</td><td>A、C</td><td><span class="m"><i>S</i><sub>4</sub></span>、<span class="m"><i>S</i><sub>5</sub></span></td><td>依次入队</td></tr><tr><td>C</td><td>A、B</td><td><span class="m"><i>S</i><sub>6</sub></span>、<span class="m"><i>S</i><sub>7</sub></span></td><td>依次入队</td></tr></tbody></table></div>
-<p><strong>继续出队。</strong> 下表只写结点下标，0 代表 <span class="m"><i>S</i><sub>0</sub></span>。每行先划掉上一行 OPEN 最左边的数，把它写到 CLOSED 末尾，再往 OPEN 右端添新数。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>取出</th><th>新增</th><th>OPEN</th><th>CLOSED</th></tr></thead><tbody><tr><td>初始</td><td>—</td><td>0</td><td>空</td></tr><tr><td>0</td><td>1、2、3</td><td>1、2、3</td><td>0</td></tr><tr><td>1</td><td>4、5、6、7</td><td>2、3、4、5、6、7</td><td>0、1</td></tr><tr><td>2</td><td>8</td><td>3、4、5、6、7、8</td><td>0、1、2</td></tr><tr><td>3</td><td>无</td><td>4、5、6、7、8</td><td>0、1、2、3</td></tr><tr><td>4</td><td>9</td><td>5、6、7、8、9</td><td>0、1、2、3、4</td></tr><tr><td>5</td><td>10</td><td>6、7、8、9、10</td><td>0、1、2、3、4、5</td></tr></tbody></table></div>
-<p>在 <span class="m"><i>S</i><sub>2</sub></span> 把 B 搬到 A 上得到 <span class="m"><i>S</i><sub>8</sub></span>。在 <span class="m"><i>S</i><sub>3</sub></span> 只能把 C 搬回桌上，又回到 <span class="m"><i>S</i><sub>0</sub></span>。图中 <span class="m"><i>S</i><sub>3</sub>,<i>S</i><sub>8</sub>,<i>S</i><sub>9</sub></span> 标的“没有后裔”都表示没有新的摆法可添，其中 <span class="m"><i>S</i><sub>8</sub>,<i>S</i><sub>9</sub></span> 到停下时还在排队。</p>
-<p>在 <span class="m"><i>S</i><sub>4</sub></span> 把 C 放上 B 得到 <span class="m"><i>S</i><sub>9</sub></span>。在 <span class="m"><i>S</i><sub>5</sub></span> 把 A 放上 B 就生成目标 <span class="m"><i>S</i><sub>10</sub></span>。本例生成目标即停，所以 CLOSED 中有 6 个已扩展结点，除根外共生成 10 个不同结点。</p>
-<p><strong>怎样从 6 次扩展中找出真正要搬的几步？</strong> 从 <span class="m"><i>S</i><sub>10</sub></span> 沿父指针依次找到 <span class="m"><i>S</i><sub>5</sub>,<i>S</i><sub>1</sub>,<i>S</i><sub>0</sub></span>，反过来读边上的动作。</p>
-<div class="mathscroll"><div class="eq"><i>S</i><sub>0</sub> <span class="xarrow"><span class="xl"><span class="rm">MOVE(A,Table)</span></span><span class="xa">→</span></span> <i>S</i><sub>1</sub> <span class="xarrow"><span class="xl"><span class="rm">MOVE(B,C)</span></span><span class="xa">→</span></span> <i>S</i><sub>5</sub> <span class="xarrow"><span class="xl"><span class="rm">MOVE(A,B)</span></span><span class="xa">→</span></span> <i>S</i><sub>10</sub></div></div>
-<p>最少搬 3 次。为找到这条路，队里还保留了好几种没来得及试的摆法。每层分支越多，宽度优先搜索占用的存储空间就越大。</p>
-<h3 class="sub-h" id="s53-3"><span class="no">5.3.3</span>深度优先搜索（DFS）</h3>
-<p><strong>深度优先搜索（DFS）</strong> 优先扩展最新生成的一批结点，沿当前分支向下搜索。</p>
-<p>OPEN 按栈管理。要依次访问 3、4、5，可按 5、4、3 的顺序压栈。当前分支结束后，从栈顶取下一个候选。</p>
-<p>例 4 卒子从阵列上方进入第一行，每步向左、向右或向下走一格，不准后退。0 可以走，1 是禁止进入的敌兵区。要求到达第 4 行，深度界限取 5，进入第一行算第 1 步。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>行/列</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
-<figure class="lab" id="lab-08"><div class="lab-head"><span class="lab-no">实验 08</span><h3>限深搜索的两条路线</h3></div><div class="lab-body sim" data-sim="pawn"></div><figcaption>比较首次找到的五步解与从第 4 列直下的四步解。</figcaption></figure>
-<p>图中括号写的是（行，列）。从根到某个结点经过几条边，它的深度就是几。编号表示图中试探的先后，图只展示部分分支。沿图中次序走，同一格可以在不同路径中出现。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>结点</th><th>位置</th><th>深度</th><th>结果</th></tr></thead><tbody><tr><td><span class="m"><i>S</i><sub>1</sub></span></td><td>(1,1)</td><td>1</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>2</sub></span></td><td>(1,2)</td><td>1</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>3</sub></span></td><td>(2,2)</td><td>2</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>4</sub></span></td><td>(2,1)</td><td>3</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>5</sub></span></td><td>(3,1)</td><td>4</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>6</sub></span></td><td>(3,2)</td><td>5</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>7</sub></span></td><td>(2,3)</td><td>3</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>8</sub></span></td><td>(1,3)</td><td>1</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>9</sub></span></td><td>(1,2)</td><td>2</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>10</sub></span></td><td>(2,2)</td><td>3</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>11</sub></span></td><td>(2,1)</td><td>4</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>12</sub></span></td><td>(3,1)</td><td>5</td><td>达到深度界限，不再扩展</td></tr><tr><td><span class="m"><i>S</i><sub>13</sub></span></td><td>(2,3)</td><td>4</td><td>敌兵区，死</td></tr><tr><td><span class="m"><i>S</i><sub>14</sub></span></td><td>(1,4)</td><td>2</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>15</sub></span></td><td>(2,4)</td><td>3</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>16</sub></span></td><td>(3,4)</td><td>4</td><td>继续</td></tr><tr><td><span class="m"><i>S</i><sub>17</sub></span></td><td>(4,4)</td><td>5</td><td>目的状态，解</td></tr></tbody></table></div>
-<p><span class="m"><i>S</i><sub>6</sub></span> 和 <span class="m"><i>S</i><sub>12</sub></span> 都在第 5 层，停下来的原因不同。<span class="m"><i>S</i><sub>6</sub></span> 是禁区，不能进入。<span class="m"><i>S</i><sub>12</sub></span> 所在的 (3,1) 可以走，但已经用完 5 步。到达界限时应先判断是否到达目标，再决定是否停止扩展，否则连第 5 步刚好到达的 <span class="m"><i>S</i><sub>17</sub></span> 也会漏掉。</p>
-<p>退回 <span class="m"><i>S</i><sub>10</sub></span> 试过 <span class="m"><i>S</i><sub>13</sub></span> 后，这一支走完。再退到 <span class="m"><i>S</i><sub>8</sub></span>，改走右边的 <span class="m"><i>S</i><sub>14</sub></span>，得到第一条解。</p>
-<div class="mathscroll"><div class="eq"><i>S</i><sub>0</sub>→ <i>S</i><sub>8</sub>→ <i>S</i><sub>14</sub>→ <i>S</i><sub>15</sub>→ <i>S</i><sub>16</sub>→ <i>S</i><sub>17</sub></div></div>
-<p>这条路先进入第 3 列，再横移到第 4 列，共 5 步。图中另一条路从 <span class="m"><i>S</i><sub>18</sub></span> 直接进入第 4 列，沿红字 <span class="m"><i>S</i><sub>19</sub>,<i>S</i><sub>20</sub>,<i>S</i><sub>21</sub></span> 直下，只用 4 步。走到第 4 行至少要进入四行，所以 4 步最短。</p>
-<p>深度优先找到的第一条路未必最短。若分支无限长，搜索还可能一直走下去。设深度界限能让这一轮停下来，却可能漏掉更深的解。逐轮把界限从 0 加到 1、2、3 等，每轮从根重新搜，叫<strong>迭代加深</strong>。每个结点的分支有限时，这样能找到步数最少的解。</p>
-<p>同一格若先在深度 5 到达，后来又在深度 4 到达，后一次还能多走一步。限深搜索若用表去重，就要保留这次更浅的到达记录，允许继续扩展。</p>
+<h3 class="sub-h" id="s43-1"><span class="no">4.3.1</span>识别框架与基本概率分配</h3>
+<p><strong>D-S 证据理论</strong>允许把支持直接分配给一个集合。</p>
+<p>若灯只可能显示红、黄、蓝，排除蓝色后仍无法区分红黄，就把支持分给 <span class="m">{<i>红</i>,<i>黄</i>}</span>。</p>
+<p>所有互斥且覆盖全部可能的结果组成<strong>识别框架</strong>，本例为 <span class="m"><i>D</i>={<i>红</i>,<i>黄</i>,<i>蓝</i>}</span>，也称样本空间。每个子集代表一个命题，例如 <span class="m"><i>A</i>={<i>红</i>,<i>黄</i>}</span> 表示“灯是红色或黄色”。全部子集组成的集合记作 <span class="m">2<sup><i>D</i></sup></span>。这里有 3 种颜色，每种都可选或不选，所以有 <span class="m">2<sup>3</sup>=8</span> 个子集。</p>
+<p><strong>基本概率分配函数</strong> <span class="m"><i>M</i></span> 把总量 1 分给这些子集。<span class="m"><i>M</i>(<i>A</i>)</span> 表示直接分给 <span class="m"><i>A</i></span> 整体的份额。空集没有可能结果，分到 0。</p>
+<div class="mathscroll"><div class="eq"><i>M</i>(∅)=0,&emsp;&emsp; <i>M</i>(<i>A</i>)∈[0,1],&emsp;&emsp; <span class="bigop">Σ</span><sub><i>A</i>⊆ <i>D</i></sub><i>M</i>(<i>A</i>)=1.</div></div>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>子集</th><th class="num"><span class="m">{<i>红</i>}</span></th><th class="num"><span class="m">{<i>黄</i>}</span></th><th class="num"><span class="m">{<i>蓝</i>}</span></th><th class="num"><span class="m">{<i>红</i>,<i>黄</i>}</span></th><th class="num"><span class="m">{<i>红</i>,<i>蓝</i>}</span></th><th class="num"><span class="m">{<i>黄</i>,<i>蓝</i>}</span></th><th class="num"><span class="m"><i>D</i></span></th><th class="num"><span class="m">∅</span></th></tr></thead><tbody><tr><td><span class="m"><i>M</i></span></td><td class="num">0.3</td><td class="num">0</td><td class="num">0.1</td><td class="num">0.2</td><td class="num">0.2</td><td class="num">0.1</td><td class="num">0.1</td><td class="num">0</td></tr></tbody></table></div>
+<p>能明确到单一颜色的份额只有 <span class="m">0.3+0+0.1=0.4</span>。余下 0.6 只能确定一个范围。其中 <span class="m"><i>M</i>(<i>D</i>)=0.1</span> 说明有 0.1 的份额连一种颜色也排除不了。</p>
+<h3 class="sub-h" id="s43-2"><span class="no">4.3.2</span>信任函数与似然函数</h3>
+<p>现在只问“灯是蓝色吗？”把上表每一列分成三类。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>判断</th><th>哪些列符合</th><th class="num">份额</th></tr></thead><tbody><tr><td class="strong">一定支持蓝色</td><td>只有蓝</td><td class="num">0.1</td></tr><tr><td class="strong">一定排除蓝色</td><td>红、黄、红或黄</td><td class="num"><span class="m">0.3+0+0.2=0.5</span></td></tr><tr><td class="strong">可能是蓝色，也可能不是</td><td>红或蓝、黄或蓝、全部颜色</td><td class="num"><span class="m">0.2+0.1+0.1=0.4</span></td></tr></tbody></table></div>
+<p><strong>信任函数 <span class="m"><span class="up">Bel</span></span> 算下限。</strong> 只加那些完全落在命题 <span class="m"><i>A</i></span> 内的份额。对蓝色而言，<span class="m"><span class="up">Bel</span>({<i>蓝</i>})=0.1</span>。</p>
+<p><strong>似然函数 <span class="m"><span class="up">Pl</span></span> 算上限。</strong> 把还没排除蓝色的份额全算上，得到 <span class="m">0.1+0.4=0.5</span>。也可以从 1 中扣掉确定排除蓝色的 0.5。</p>
+<div class="mathscroll"><div class="eq"><span class="up">Bel</span>(<i>A</i>)=<span class="bigop">Σ</span><sub><i>B</i>⊆ <i>A</i></sub><i>M</i>(<i>B</i>),&emsp;&emsp; <span class="up">Pl</span>(<i>A</i>)=1-<span class="up">Bel</span>(<i>D</i>∖ <i>A</i>).</div></div>
+<p>所以蓝色的信任区间为 <span class="m">[0.1,0.5]</span>，两端相差的 0.4 就是暂时无法判定的份额。换成“红或黄”时，<span class="m"><i>M</i>({<i>红</i>,<i>黄</i>})</span> 只有 0.2，但明确支持红、明确支持黄的份额也算在内，故 <span class="m"><span class="up">Bel</span>({<i>红</i>,<i>黄</i>})=0.3+0+0.2=0.5</span>。</p>
+<figure class="lab" id="lab-04"><div class="lab-head"><span class="lab-no">实验 04</span><h3>哪些支持可以算进区间？</h3></div><div class="lab-body sim" data-sim="bel"></div><figcaption>下界只计完全包含在事件里的集合，上界计所有相交的集合。</figcaption></figure>
+<h3 class="sub-h" id="s43-3"><span class="no">4.3.3</span>例 2　两份证据怎样合成</h3>
+<p>假设颜色只有黑白两种，<span class="m"><i>D</i>={<i>黑</i>,<i>白</i>}</span>。两份相互独立的证据分别给出以下分配。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>来源</th><th class="num">仅黑</th><th class="num">仅白</th><th class="num">黑白暂时分不清</th></tr></thead><tbody><tr><td><span class="m"><i>M</i><sub>1</sub></span></td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.2</td></tr><tr><td><span class="m"><i>M</i><sub>2</sub></span></td><td class="num">0.6</td><td class="num">0.3</td><td class="num">0.1</td></tr></tbody></table></div>
+<p>把第一份证据排成行，第二份排成列。每格做两件事，<strong>用交集决定归到哪一类，用乘积决定这一格有多少</strong>。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th><span class="m"><i>M</i><sub>1</sub></span> 与 <span class="m"><i>M</i><sub>2</sub></span></th><th>黑 0.6</th><th>白 0.3</th><th><span class="m"><i>D</i></span> 0.1</th></tr></thead><tbody><tr><td>黑 0.3</td><td>黑 0.18</td><td>冲突 0.09</td><td>黑 0.03</td></tr><tr><td>白 0.5</td><td>冲突 0.30</td><td>白 0.15</td><td>白 0.05</td></tr><tr><td><span class="m"><i>D</i></span> 0.2</td><td>黑 0.12</td><td>白 0.06</td><td><span class="m"><i>D</i></span> 0.02</td></tr></tbody></table></div>
+<p>第一行第三格，一方确定是黑，另一方只说黑白都有可能。共同允许的结果只剩黑，所以 <span class="m">0.3×0.1=0.03</span> 归到黑。第一行第二格，一方只认黑，另一方只认白，交集为空，所以 <span class="m">0.3×0.3=0.09</span> 算冲突。</p>
+<p>两格冲突共 <span class="m">0.09+0.30=0.39</span>。本章统一用 <span class="m"><i>K</i></span> 表示<strong>扣除冲突后剩下的总量</strong>，本例 <span class="m"><i>K</i>=1-0.39=0.61</span>。把同类格子加起来，再各自除以 0.61，就能让总和恢复为 1。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>归类</th><th>同类相加</th><th class="num">除以 <span class="m"><i>K</i></span> 后</th></tr></thead><tbody><tr><td class="strong">黑</td><td><span class="m">0.18+0.03+0.12=0.33</span></td><td class="num"><span class="m">0.33/0.61≈0.541</span></td></tr><tr><td class="strong">白</td><td><span class="m">0.15+0.05+0.06=0.26</span></td><td class="num"><span class="m">0.26/0.61≈0.426</span></td></tr><tr><td class="strong"><span class="m"><i>D</i></span></td><td><span class="m">0.02</span></td><td class="num"><span class="m">0.02/0.61≈0.033</span></td></tr></tbody></table></div>
+<p>这就是两个基本概率分配函数的<strong>正交和</strong> <span class="m"><i>M</i>=<i>M</i><sub>1</sub>⊕ <i>M</i><sub>2</sub></span>。公式中的 <span class="m"><i>X</i>,<i>Y</i></span> 分别代表行和列的集合。</p>
+<div class="mathscroll"><div class="eq"><i>K</i>=1-<span class="bigop">Σ</span><sub><i>X</i>∩ <i>Y</i>=∅</sub><i>M</i><sub>1</sub>(<i>X</i>)<i>M</i><sub>2</sub>(<i>Y</i>),&emsp;&emsp;
+<i>M</i>(<i>A</i>)=<span class="frac"><span><span class="bigop">Σ</span><sub><i>X</i>∩ <i>Y</i>=<i>A</i></sub><i>M</i><sub>1</sub>(<i>X</i>)<i>M</i><sub>2</sub>(<i>Y</i>)</span><span><i>K</i></span></span>&emsp;(<i>A</i>≠∅).</div></div>
+<p>合成后仍有 <span class="m"><i>M</i>(∅)=0</span>。若 <span class="m"><i>K</i>=0</span>，两份证据完全冲突，不能用这个公式合成。重复抄录同一份观察也不会产生独立的新证据。</p>
+<figure class="lab" id="lab-05"><div class="lab-head"><span class="lab-no">实验 05</span><h3>九格证据合成</h3></div><div class="lab-body sim" data-sim="ds"></div><figcaption>选择一格，检查交集和乘积。冲突的两格不参与归一化。</figcaption></figure>
+<h3 class="sub-h" id="s43-4"><span class="no">4.3.4</span>例 3　从规则和观察算到信任区间</h3>
+<p>沿用原题的简化假设，小王至少有感冒和过敏性鼻炎中的一种。<span class="m"><i>h</i><sub>1</sub></span> 表示只有感冒，<span class="m"><i>h</i><sub>2</sub></span> 表示只有过敏性鼻炎，<span class="m"><i>h</i><sub>3</sub></span> 表示两种都有。取 <span class="m"><i>D</i>={<i>h</i><sub>1</sub>,<i>h</i><sub>2</sub>,<i>h</i><sub>3</sub>}</span>。题中系数用于演示计算。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>观察</th><th class="num">观察强度</th><th class="num">规则给 <span class="m"><i>h</i><sub>1</sub></span> 的系数</th><th class="num">规则给 <span class="m"><i>h</i><sub>2</sub></span> 的系数</th></tr></thead><tbody><tr><td>流鼻涕</td><td class="num">0.9</td><td class="num">0.9</td><td class="num">0.1</td></tr><tr><td>眼发炎</td><td class="num">0.4</td><td class="num">0.8</td><td class="num">0.05</td></tr></tbody></table></div>
+<p><strong>第一步，把每行变成一份分配。</strong> 观察强度乘以规则系数，余量留给全集 <span class="m"><i>D</i></span>。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>来源</th><th><span class="m">{<i>h</i><sub>1</sub>}</span></th><th><span class="m">{<i>h</i><sub>2</sub>}</span></th><th><span class="m"><i>D</i></span></th></tr></thead><tbody><tr><td><span class="m"><i>M</i><sub>1</sub></span></td><td><span class="m">0.9×0.9=0.81</span></td><td><span class="m">0.9×0.1=0.09</span></td><td><span class="m">1-0.81-0.09=0.10</span></td></tr><tr><td><span class="m"><i>M</i><sub>2</sub></span></td><td><span class="m">0.4×0.8=0.32</span></td><td><span class="m">0.4×0.05=0.02</span></td><td><span class="m">1-0.32-0.02=0.66</span></td></tr></tbody></table></div>
+<p>为什么余量不给 <span class="m"><i>h</i><sub>3</sub></span>？“两种都有”是一个明确的判断。证据不足时，三种结果都还可能，应该留给 <span class="m"><i>D</i></span>。</p>
+<p><strong>第二步，按例 2 的九格表合成。</strong> 相互排斥的两格仍是第一行第二列和第二行第一列。</p>
+<div class="mathscroll"><div class="eq"><i>K</i>=1-(0.81×0.02+0.09×0.32)=0.955.</div></div>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>归类</th><th>合并同类格子</th><th class="num">除以 0.955 后</th></tr></thead><tbody><tr><td class="strong"><span class="m">{<i>h</i><sub>1</sub>}</span></td><td><span class="m">0.81×0.32+0.81×0.66+0.10×0.32=0.8258</span></td><td class="num">0.8647</td></tr><tr><td class="strong"><span class="m">{<i>h</i><sub>2</sub>}</span></td><td><span class="m">0.09×0.02+0.09×0.66+0.10×0.02=0.0632</span></td><td class="num">0.0662</td></tr><tr><td class="strong"><span class="m"><i>D</i></span></td><td><span class="m">0.10×0.66=0.066</span></td><td class="num">0.0691</td></tr></tbody></table></div>
+<p><strong>第三步，算上下限。</strong> 这里只有 <span class="m"><i>D</i></span> 里的份额悬而未决。对每个单独的结果，下限取直接分给它的份额，上限再加 0.0691。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>命题</th><th class="num"><span class="m"><span class="up">Bel</span></span></th><th class="num"><span class="m"><span class="up">Pl</span></span></th></tr></thead><tbody><tr><td class="strong">只有感冒 <span class="m"><i>h</i><sub>1</sub></span></td><td class="num">0.8647</td><td class="num">0.9338</td></tr><tr><td class="strong">只有过敏性鼻炎 <span class="m"><i>h</i><sub>2</sub></span></td><td class="num">0.0662</td><td class="num">0.1353</td></tr><tr><td class="strong">两种都有 <span class="m"><i>h</i><sub>3</sub></span></td><td class="num">0</td><td class="num">0.0691</td></tr></tbody></table></div>
+<p>按题设，只有感冒得到的支持最强。<span class="m"><i>h</i><sub>3</sub></span> 虽然没有得到直接支持，上限仍大于 0，说明尚未排除这种可能。</p>
 </section>
-<section aria-labelledby="h54">
-<div class="sec-head" id="s54">
-<div class="sec-meta"><span class="sec-no">5.4</span><span class="sec-rule"></span></div>
-<h2 id="h54">启发式搜索</h2>
+<section aria-labelledby="h44">
+<div class="sec-head" id="s44">
+<div class="sec-meta"><span class="sec-no">4.4</span><span class="sec-rule"></span></div>
+<h2 id="h44">模糊推理</h2>
 </div>
-<h3 class="sub-h" id="s54-1"><span class="no">5.4.1</span>启发信息与对称性</h3>
-<p>例 5 一字棋从空棋盘开始，双方轮流在空格放一枚×或○，先在一行、一列或一条对角线上连成三子的一方获胜。×先手，有 9 个空格可选。</p>
-<figure class="lab" id="lab-09"><div class="lab-head"><span class="lab-no">实验 09</span><h3>哪几条赢线经过这一格？</h3></div><div class="lab-body sim" data-sim="lines"></div><figcaption>选择任意格子。条数衡量潜在连线机会。</figcaption></figure>
-<p>角格经过 3 条赢线，边中格经过 2 条，中心格经过 4 条。按赢线数排序时先试中心。</p>
-<p><strong>启发信息</strong>是帮助选择搜索分支的问题特征。赢线数表示连线机会，不能直接换算成获胜概率。</p>
-<figure class="lab" id="lab-10"><div class="lab-head"><span class="lab-no">实验 10</span><h3>对称开局怎样合并？</h3></div><div class="lab-body sim" data-sim="sym"></div><figcaption>先选 × 的位置，再看 ○ 的不同应对。绿色表示优先展开，虚线保留其余分支。</figcaption></figure>
-<p>把棋盘旋转或翻转，四个角能互相重合，四个边的中点也能互相重合。所以第一层只画角、边、中心三种代表。再按分数优先展开中心，红箭头往下分为两支，分别表示○下在角上或边上。对称走法只画一次不会丢掉新情况。若仅凭分低就舍弃虚线分支，则可能漏掉好走法。</p>
-<p>棋盘每格有空、×、○三种取值，九格任意填有 <span class="m">3<sup>9</sup></span> 种。若一直下满，落子次序有 <span class="m">9×8×⋯×1=9!</span> 种。前者包含双方棋子数相差过大的局面，后者把胜负已分后继续落子的次序也算进去了，两者都只能作上界。</p>
-<h3 class="sub-h" id="s54-2"><span class="no">5.4.2</span>启发函数与估价函数</h3>
-<p>启发信息可以指导状态表示、操作生成和扩展顺序。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>类别</th><th>解决的问题</th><th>一字棋中的用法</th></tr></thead><tbody><tr><td class="strong">陈述性</td><td>怎样简洁地描述状态</td><td>把对称的开局归为同一类</td></tr><tr><td class="strong">过程性</td><td>怎样构造操作算子</td><td>沿已有两子的直线找出可以补齐第三子的空位</td></tr><tr><td class="strong">控制性</td><td>怎样安排尝试顺序</td><td>开局先试参与连线最多的中心格</td></tr></tbody></table></div>
-<p>例 6 八数码每移一次算一步。怎样看一眼棋盘，就估计还要走几步？</p>
-<pre class="bitcode">初始棋局      目标棋局
-2 1 3         1 2 3
-7 6 4         8 □ 4
-□ 8 5         7 6 5</pre>
-<p>逐格对照，2、1、7、6、8 这五个数码还没到位。每一步只移动一个数码，所以至少需要 5 步。再看 8，它在第 3 行第 2 列，目标是第 2 行第 1 列。即使不管其他数码，8 也要向上、向左各走一格，至少要走 2 步。</p>
-<p>一个数码到目标位置的行差绝对值加列差绝对值，叫<strong>曼哈顿距离</strong>。其余四个错位数码各差 1 格，把所有数码的距离相加，至少要走 <span class="m">1+1+1+1+2=6</span> 步。</p>
-<p>把从结点 <span class="m"><i>n</i></span> 到目标的剩余代价估计记作 <span class="m"><i>h</i>(<i>n</i>)</span>，叫<strong>启发函数</strong>。同一盘棋按不同规则打分，结果会不同。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>估计方法</th><th>初始棋局上的计算</th><th><span class="m"><i>h</i>(<i>S</i><sub>0</sub>)</span></th></tr></thead><tbody><tr><td class="strong">① 只数错位的数码</td><td>2、1、7、6、8</td><td>5</td></tr><tr><td class="strong">② 累加各数码的曼哈顿距离</td><td><span class="m">1+1+1+1+2</span></td><td>6</td></tr><tr><td class="strong">③ 每对逆转数码计 3 分</td><td>本例标出 2 和 1 这一对，<span class="m">3×1</span></td><td>3</td></tr><tr><td class="strong">④ 把①和③相加</td><td><span class="m">5+3</span></td><td>8</td></tr><tr><td class="strong">⑤ 数所有不相同的位置</td><td>5 个错位数码再加空格</td><td>6</td></tr></tbody></table></div>
-<p>③只给出了这一对的标注，没有给出一般判定规则，不能直接套用例 1 的逆序对数。②和⑤碰巧同为 6，只有②的这套距离算法能从每步最多缩短 1 格推出下界。</p>
-<p><strong>估价函数</strong> <span class="m"><i>f</i>(<i>n</i>)</span> 估计经结点 <span class="m"><i>n</i></span> 到达目标的总代价。<span class="m"><i>g</i>(<i>n</i>)</span> 是已付代价，<span class="m"><i>h</i>(<i>n</i>)</span> 是剩余代价的估计值。</p>
-<div class="mathscroll"><div class="eq"><i>f</i>(<i>n</i>)=<i>g</i>(<i>n</i>)+<i>h</i>(<i>n</i>)</div></div>
-<p>每步代价为 1 时，<span class="m"><i>g</i>(<i>n</i>)</span> 就是结点深度。路段长短不同时，<span class="m"><i>g</i>(<i>n</i>)</span> 要累加实际里程。把 <span class="m"><i>h</i></span> 的权重调大，搜索会更偏向看起来接近目标的结点，可能少试一些分支，也可能错过代价最低的解。</p>
-<h3 class="sub-h" id="s54-3"><span class="no">5.4.3</span>A 搜索与 OPEN 排序</h3>
-<p><strong>最好优先搜索</strong>每次选择估价最好的候选。A 搜索从整张 OPEN 表取出 <span class="m"><i>f</i></span> 最小的结点。</p>
-<figure class="lab" id="lab-11"><div class="lab-head"><span class="lab-no">实验 11</span><h3>A 搜索何时停止？</h3></div><div class="lab-body sim" data-sim="flow"></div><figcaption>切换情景，观察结点取出后才执行的目标判断。</figcaption></figure>
-<ol><li>起点的 <span class="m"><i>g</i>=0</span>，算出 <span class="m"><i>f</i></span> 后放入 OPEN。若 OPEN 为空，搜索失败。</li><li>取出 <span class="m"><i>f</i></span> 最小的结点，移入 CLOSED。图中的目标判断在取出之后。若它就是目标，沿父指针还原路径。</li><li>否则扩展它。对每个后继，把父结点的 <span class="m"><i>g</i></span> 加上这一步的代价，得到新的 <span class="m"><i>g</i></span>。记下父指针，算出 <span class="m"><i>h</i></span> 和 <span class="m"><i>f</i></span>，加入 OPEN。</li><li>按 <span class="m"><i>f</i></span> 从小到大重排 OPEN，再从表头取。若没有新后继，直接取原来排在后面的候选。</li></ol>
-<p>在图中搜到重复状态时，还要比较新旧路径的 <span class="m"><i>g</i></span>。新路没有更便宜就跳过。若新路更便宜，改写父指针和代价，重新排队。即使它已在 CLOSED，也可移回 OPEN，让后面的结点用上这条更便宜的路。</p>
-<p>例 7 把 <code>2 8 3 / 1 6 4 / 7 □ 5</code> 移成 <code>1 2 3 / 8 □ 4 / 7 6 5</code>，最少要移几次？斜线分隔棋盘的三行，方向仍按空格移动来记。</p>
-<p>本例按图采用例 6 的方法⑤，连空格一起数错位。根结点记作 <span class="m"><i>S</i></span>。起点的 2、8、1、6 和空格共 5 处不符，故 <span class="m"><i>f</i>(<i>S</i>)=0+5=5</span>。</p>
-<figure class="lab" id="lab-12"><div class="lab-head"><span class="lab-no">实验 12</span><h3>逐轮重排 OPEN</h3></div><div class="lab-body sim" data-sim="astar"></div><figcaption>先比较 f，再比较 h，最后按生成次序。棋盘下方列出 g + h = f。</figcaption></figure>
-<p>空格在最下排，第一步只有三个方向。向上移到 A，6 和空格同时归位，还差 2、8、1，所以 <span class="m"><i>f</i>(<i>A</i>)=1+3=4</span>。向右到 B 或向左到 C 都会把一个已归位的数码挪开，得 <span class="m">1+6=7</span>。于是先取 A。</p>
-<p>从 A 往下走会回到 S，已经多花 2 步，跳过。向上、向右、向左分别得到 D、E、F。图中每个结点旁的加法都按下表计算。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>结点</th><th>棋局</th><th><span class="m"><i>g</i></span></th><th><span class="m"><i>h</i></span></th><th><span class="m"><i>f</i></span></th></tr></thead><tbody><tr><td><span class="m"><i>S</i></span></td><td>2 8 3 / 1 6 4 / 7 □ 5</td><td>0</td><td>5</td><td>5</td></tr><tr><td><span class="m"><i>A</i></span></td><td>2 8 3 / 1 □ 4 / 7 6 5</td><td>1</td><td>3</td><td>4</td></tr><tr><td><span class="m"><i>B</i></span></td><td>2 8 3 / 1 6 4 / 7 5 □</td><td>1</td><td>6</td><td>7</td></tr><tr><td><span class="m"><i>C</i></span></td><td>2 8 3 / 1 6 4 / □ 7 5</td><td>1</td><td>6</td><td>7</td></tr><tr><td><span class="m"><i>D</i></span></td><td>2 □ 3 / 1 8 4 / 7 6 5</td><td>2</td><td>4</td><td>6</td></tr><tr><td><span class="m"><i>E</i></span></td><td>2 8 3 / 1 4 □ / 7 6 5</td><td>2</td><td>5</td><td>7</td></tr><tr><td><span class="m"><i>F</i></span></td><td>2 8 3 / □ 1 4 / 7 6 5</td><td>2</td><td>4</td><td>6</td></tr><tr><td><span class="m"><i>G</i></span></td><td>2 3 □ / 1 8 4 / 7 6 5</td><td>3</td><td>5</td><td>8</td></tr><tr><td><span class="m"><i>H</i></span></td><td>□ 2 3 / 1 8 4 / 7 6 5</td><td>3</td><td>3</td><td>6</td></tr><tr><td><span class="m"><i>I</i></span></td><td>1 2 3 / □ 8 4 / 7 6 5</td><td>4</td><td>2</td><td>6</td></tr><tr><td><span class="m"><i>J</i></span></td><td>1 2 3 / 7 8 4 / □ 6 5</td><td>5</td><td>3</td><td>8</td></tr><tr><td><span class="m"><i>K</i></span></td><td>1 2 3 / 8 □ 4 / 7 6 5</td><td>5</td><td>0</td><td>5</td></tr></tbody></table></div>
-<p>要复现图中的次序，本例先比 <span class="m"><i>f</i></span>，相同再取 <span class="m"><i>h</i></span> 较小者，两项都相同就取先生成的结点。下表括号内只写 <span class="m"><i>f</i></span>。</p>
-<div class="tbl-wrap"><table class="data"><thead><tr><th>步骤</th><th>取出</th><th>生成的新结点</th><th>处理后的 OPEN（按 <span class="m"><i>f</i></span> 排序）</th></tr></thead><tbody><tr><td>1</td><td><span class="m"><i>S</i>(5)</span></td><td><span class="m"><i>A</i>(4)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span></td><td><span class="m"><i>A</i>(4)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span></td></tr><tr><td>2</td><td><span class="m"><i>A</i>(4)</span></td><td><span class="m"><i>D</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>F</i>(6)</span></td><td><span class="m"><i>D</i>(6)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span></td></tr><tr><td>3</td><td><span class="m"><i>D</i>(6)</span></td><td><span class="m"><i>G</i>(8)</span>、<span class="m"><i>H</i>(6)</span></td><td><span class="m"><i>H</i>(6)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span>、<span class="m"><i>G</i>(8)</span></td></tr><tr><td>4</td><td><span class="m"><i>H</i>(6)</span></td><td><span class="m"><i>I</i>(6)</span></td><td><span class="m"><i>I</i>(6)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span>、<span class="m"><i>G</i>(8)</span></td></tr><tr><td>5</td><td><span class="m"><i>I</i>(6)</span></td><td><span class="m"><i>J</i>(8)</span>、<span class="m"><i>K</i>(5)</span></td><td><span class="m"><i>K</i>(5)</span>、<span class="m"><i>F</i>(6)</span>、<span class="m"><i>E</i>(7)</span>、<span class="m"><i>B</i>(7)</span>、<span class="m"><i>C</i>(7)</span>、<span class="m"><i>J</i>(8)</span>、<span class="m"><i>G</i>(8)</span></td></tr><tr><td>6</td><td><span class="m"><i>K</i>(5)</span></td><td>取出目标，停止</td><td>—</td></tr></tbody></table></div>
-<p>第 2 轮结束，D 和 F 都是 <span class="m"><i>f</i>=6,<i>h</i>=4</span>，D 先生成，排在前面。E 和 B、C 虽然都是 7，但 E 的 <span class="m"><i>h</i>=5</span>，比另两个的 6 小，也要排在它们前面。第 3 轮新来的 H 与 F 同为 6，H 的 <span class="m"><i>h</i>=3</span>，于是下一轮取 H。</p>
-<p>从 K 沿父指针退回去，再反过来读，得到 <span class="m"><i>S</i>→ <i>A</i>→ <i>D</i>→ <i>H</i>→ <i>I</i>→ <i>K</i></span>。空格依次移动↑、↑、←、↓、→，共 5 步。</p>
-<p><strong>有没有可能 4 步就完成？</strong> 起点的 2 要右移 1 格，8 要左移、下移共 2 格，1 要上移 1 格，6 要下移 1 格。单算这些数码就至少需要 <span class="m">1+2+1+1=5</span> 步。已经找到一条 5 步的路，所以最少就是 5 步。</p>
-<h3 class="sub-h" id="s54-4"><span class="no">5.4.4</span>A* 搜索的最优性</h3>
-<p>在例 7 的 I，空格右移一步就能到 K。若把空格也算进去，空格和 8 都没到位，估计还要 2 步，实际只需 1 步。这次 A 搜索找到了最短路，最短性靠上面的距离下界证明。换一道题，这个评分规则就未必可靠。</p>
-<p><strong>可采纳性。</strong> 把从 <span class="m"><i>n</i></span> 到目标真正需要的最小代价记作 <span class="m"><i>h</i><sup>*</sup>(<i>n</i>)</span>。若任何结点的估计都不高于实际最小代价，且目标处估计为 0，就称启发函数可采纳。对本章的非负估计，有</p>
-<div class="mathscroll"><div class="eq">0≤ <i>h</i>(<i>n</i>)≤ <i>h</i><sup>*</sup>(<i>n</i>)</div></div>
-<p>按这样的估计做 A 搜索，就是这里讨论的 <strong>A* 搜索</strong>。只数错位数码时，一步最多让一个数码归位。累加数码的曼哈顿距离时，一步最多让总距离减少 1。两种估计都可采纳。</p>
-<p>设有一条总代价为 5 的最优路径。只要这条路还没走完，且发现更便宜的路径时会更新并按需重新扩展，OPEN 中就会有这条路上一个待处理的结点。若到这里已花 2，余下最多估为 3，它的 <span class="m"><i>f</i></span> 就不会超过 5。另一条路即使先生成了代价为 6 的目标，它的 <span class="m"><i>h</i>=0</span>、<span class="m"><i>f</i>=6</span>，也排不到这个结点前面。</p>
-<p>这就是要等目标从 OPEN 中取出才停的原因。在有限状态图、边代价非负且只在代价严格降低时更新的条件下，按上述规则执行的 A* 有解就能找到最优解。能保证找到最优解的算法称为可采纳的算法。</p>
-<p>若始终取 <span class="m"><i>h</i>=0</span>，就只按已付代价 <span class="m"><i>g</i></span> 从小到大选，称为一致代价搜索。每步代价相同且为正、同分按入队顺序取时，才和宽度优先的次序一致。</p>
-<p><strong>单调性。</strong> 例 7 从 S 到 A 只走 1 步，估计却从 5 降到 3，导致全程估计也从 5 降到 4。若要求每走一步，剩余估计的下降量不超过这一步的代价，就能避免这种情况。</p>
-<p>设从 <span class="m"><i>n</i></span> 到直接后继 <span class="m"><i>m</i></span> 的代价为 <span class="m"><i>c</i>(<i>n</i>,<i>m</i>)</span>。若目标处的估计为 0，且每条边都满足下式，就称 <span class="m"><i>h</i></span> 单调，也叫一致。</p>
-<div class="mathscroll"><div class="eq"><i>h</i>(<i>n</i>)≤ <i>c</i>(<i>n</i>,<i>m</i>)+<i>h</i>(<i>m</i>)</div></div>
-<p>沿这条路有 <span class="m"><i>g</i>(<i>m</i>)=<i>g</i>(<i>n</i>)+<i>c</i>(<i>n</i>,<i>m</i>)</span>。把 <span class="m"><i>g</i>(<i>n</i>)</span> 加到不等式两边，便得到</p>
-<div class="mathscroll"><div class="eq"><i>f</i>(<i>n</i>)≤ <i>g</i>(<i>n</i>)+<i>c</i>(<i>n</i>,<i>m</i>)+<i>h</i>(<i>m</i>)=<i>f</i>(<i>m</i>)</div></div>
-<p>所以沿路径往下走，<span class="m"><i>f</i></span> 不会减小。若另有更便宜的路通向已取出的结点，那条路上就应有一个 <span class="m"><i>f</i></span> 更小的候选先被取出。于是使用一致启发函数时，结点首次从 OPEN 取出便已得到从起点到它的最小代价 <span class="m"><i>g</i><sup>*</sup>(<i>n</i>)</span>，无需重新打开 CLOSED 中的结点。刚生成时仍可能需要改写代价。</p>
-<p><strong>信息性。</strong> 例 6 只数错位数码得 5，累加曼哈顿距离得 6。每个错位数码至少差一格，所以对任意棋局，后者都不小于前者，又都不会高估。若两个可采纳的启发函数处处满足 <span class="m"><i>h</i><sub>1</sub>(<i>n</i>)≤ <i>h</i><sub>2</sub>(<i>n</i>)</span>，就说 <span class="m"><i>h</i><sub>2</sub></span> 至少和 <span class="m"><i>h</i><sub>1</sub></span> 一样有信息。较紧的下界通常能减少扩展，但同分时的选择和每次计算 <span class="m"><i>h</i></span> 的耗时也会影响总用时。</p>
+<h3 class="sub-h" id="s44-1"><span class="no">4.4.1</span>特征函数与隶属函数</h3>
+<p><strong>隶属度</strong>是 <span class="m">[0,1]</span> 内的数，表示对象符合某个概念的程度。</p>
+<p><strong>特征函数</strong>只取 0 或 1。例如未满 18 岁取 0，从 18 岁起取 1。</p>
+<figure class="lab" id="lab-06"><div class="lab-head"><span class="lab-no">实验 06</span><h3>满 18 岁的分界</h3></div><div class="lab-body sim" data-sim="adult"></div><figcaption>年龄从 17 调到 18，观察函数的跳变。</figcaption></figure>
+<p><strong>隶属函数</strong>允许连续过渡。图中 10 岁、18 岁、25 岁的示意值分别约为 0.1、0.5、1，仅用于说明模糊概念。</p>
+<figure class="lab" id="lab-07"><div class="lab-head"><span class="lab-no">实验 07</span><h3>逐渐成熟的示意曲线</h3></div><div class="lab-body sim" data-sim="fuzzy"></div><figcaption>按讲义的近似读数分段线性插值，仅用于说明隶属程度。</figcaption></figure>
+<p>所有讨论对象组成<strong>论域</strong> <span class="m"><i>U</i></span>。模糊集合 <span class="m"><i>A</i></span> 给每个对象 <span class="m"><i>x</i></span> 指定一个隶属度 <span class="m"><i>μ</i><sub><i>A</i></sub>(<i>x</i>)</span>，这条对应规则叫<strong>隶属函数</strong>。同一个对象可以同时符合多个描述，各个隶属度之和无须等于 1。</p>
+<p>假设温度只有 5 个等级，数字越小越冷。把“温度低”记为 <span class="m"><i>A</i></span>，三种写法记录的是同一组对应关系。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>表示法</th><th>写法</th></tr></thead><tbody><tr><td class="strong">Zadeh 表示法</td><td><span class="m"><i>A</i>=1/1+0.6/2+0.3/3+0/4+0/5</span></td></tr><tr><td class="strong">序偶表示法，按（等级，隶属度）排列</td><td><span class="m"><i>A</i>={(1,1),(2,0.6),(3,0.3),(4,0),(5,0)}</span></td></tr><tr><td class="strong">向量表示法，按等级 1 到 5 排列</td><td><span class="m"><i>A</i>=(1,0.6,0.3,0,0)</span></td></tr></tbody></table></div>
+<p>这里 <span class="m">0.6/2</span> 读作“等级 2 对低温的隶属度为 0.6”。斜杠用来配对，加号用来列举。连续论域也可写作 <span class="m"><span class="bigop">∫</span><sub><i>x</i>∈ <i>U</i></sub><i>μ</i><sub><i>A</i></sub>(<i>x</i>)/<i>x</i></span>，积分号同样只表示汇集所有对应关系。</p>
+<p>隶属函数可根据统计、专家经验、两两比较或已有概念确定，常见形状有三角形、梯形和正态曲线。看到分段函数，先用输入选分支，再代数值。</p>
+<p>例如在年龄论域 <span class="m">[0,200]</span> 上，原题给出“年老” <span class="m"><i>O</i></span> 与“年轻” <span class="m"><i>Y</i></span> 的两条示例曲线。</p>
+<div class="mathscroll"><div class="eq"><i>μ</i><sub><i>O</i></sub>(<i>u</i>)=<span class="mcases"><span class="mcase"><span class="ml">0,</span><span class="mc"><i>u</i>≤50,</span></span><span class="mcase"><span class="ml"><span class="frac"><span>1</span><span>1+(5/(<i>u</i>-50))<sup>2</sup></span></span>,</span><span class="mc"><i>u</i>&gt;50,</span></span></span>&emsp;&emsp;
+<i>μ</i><sub><i>Y</i></sub>(<i>u</i>)=<span class="mcases"><span class="mcase"><span class="ml">1,</span><span class="mc"><i>u</i>≤25,</span></span><span class="mcase"><span class="ml"><span class="frac"><span>1</span><span>1+((<i>u</i>-25)/5)<sup>2</sup></span></span>,</span><span class="mc"><i>u</i>&gt;25.</span></span></span></div></div>
+<p>取 <span class="m"><i>u</i>=30</span>，第一条取上行，<span class="m"><i>μ</i><sub><i>O</i></sub>(30)=0</span>。第二条取下行，<span class="m"><i>μ</i><sub><i>Y</i></sub>(30)=1/(1+1<sup>2</sup>)=0.5</span>。可见“年轻”和“年老”在这里并非互补，不能用 <span class="m">1-<i>μ</i><sub><i>Y</i></sub></span> 代替 <span class="m"><i>μ</i><sub><i>O</i></sub></span>。</p>
+<h3 class="sub-h" id="s44-2"><span class="no">4.4.2</span>模糊集合的运算</h3>
+<p>两个模糊集放在同一论域上，先对齐元素，再逐列算。只有对所有 <span class="m"><i>x</i></span> 都有 <span class="m"><i>μ</i><sub><i>A</i></sub>(<i>x</i>)≤<i>μ</i><sub><i>B</i></sub>(<i>x</i>)</span>，才能说 <span class="m"><i>A</i>⊆ <i>B</i></span>。所有位置都相等，才有 <span class="m"><i>A</i>=<i>B</i></span>。</p>
+<p><strong>例 4　交、并、补。</strong> 已知 <span class="m"><i>A</i>=0.3/<i>x</i><sub>1</sub>+0.5/<i>x</i><sub>2</sub>+0.7/<i>x</i><sub>3</sub>+0.4/<i>x</i><sub>4</sub></span>，<span class="m"><i>B</i>=0.5/<i>x</i><sub>1</sub>+1/<i>x</i><sub>2</sub>+0.8/<i>x</i><sub>3</sub></span>。<span class="m"><i>B</i></span> 没写 <span class="m"><i>x</i><sub>4</sub></span>，在对应位置补 0。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>集合或操作</th><th class="num"><span class="m"><i>x</i><sub>1</sub></span></th><th class="num"><span class="m"><i>x</i><sub>2</sub></span></th><th class="num"><span class="m"><i>x</i><sub>3</sub></span></th><th class="num"><span class="m"><i>x</i><sub>4</sub></span></th></tr></thead><tbody><tr><td><span class="m"><i>A</i></span></td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.7</td><td class="num">0.4</td></tr><tr><td><span class="m"><i>B</i></span></td><td class="num">0.5</td><td class="num">1</td><td class="num">0.8</td><td class="num">0</td></tr><tr><td><span class="m"><span class="bar"><i>A</i></span></span>，用 1 减去 <span class="m"><i>A</i></span></td><td class="num">0.7</td><td class="num">0.5</td><td class="num">0.3</td><td class="num">0.6</td></tr><tr><td><span class="m"><span class="bar"><i>B</i></span></span>，用 1 减去 <span class="m"><i>B</i></span></td><td class="num">0.5</td><td class="num">0</td><td class="num">0.2</td><td class="num">1</td></tr><tr><td><span class="m"><i>A</i>∩ <i>B</i></span>，取小</td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.7</td><td class="num">0</td></tr><tr><td><span class="m"><i>A</i>∪ <i>B</i></span>，取大</td><td class="num">0.5</td><td class="num">1</td><td class="num">0.8</td><td class="num">0.4</td></tr></tbody></table></div>
+<p>看最后一列就能检查有没有补错位。<span class="m"><i>x</i><sub>4</sub></span> 对 <span class="m"><i>A</i></span> 的隶属度为 0.4，对 <span class="m"><i>B</i></span> 为 0，同时符合两者的程度为 0，至少符合一个的程度为 0.4。</p>
+<p><strong>例 5　代数运算与有界运算。</strong> 换一组数据。记同一列中 <span class="m"><i>A</i>,<i>B</i></span> 的隶属度为 <span class="m"><i>a</i>,<i>b</i></span>。</p>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>集合或操作</th><th class="num"><span class="m"><i>x</i><sub>1</sub></span></th><th class="num"><span class="m"><i>x</i><sub>2</sub></span></th><th class="num"><span class="m"><i>x</i><sub>3</sub></span></th><th class="num"><span class="m"><i>x</i><sub>4</sub></span></th><th class="num"><span class="m"><i>x</i><sub>5</sub></span></th></tr></thead><tbody><tr><td><span class="m"><i>A</i></span></td><td class="num">0.2</td><td class="num">0.4</td><td class="num">0.9</td><td class="num">0</td><td class="num">0.5</td></tr><tr><td><span class="m"><i>B</i></span></td><td class="num">0.1</td><td class="num">0</td><td class="num">0.7</td><td class="num">1</td><td class="num">0.3</td></tr><tr><td>代数积 <span class="m"><span class="up">ab</span></span></td><td class="num">0.02</td><td class="num">0</td><td class="num">0.63</td><td class="num">0</td><td class="num">0.15</td></tr><tr><td>代数和 <span class="m"><i>a</i>+<i>b</i>-<span class="up">ab</span></span></td><td class="num">0.28</td><td class="num">0.4</td><td class="num">0.97</td><td class="num">1</td><td class="num">0.65</td></tr><tr><td>有界和 <span class="m"><span class="rm">min</span>(1,<i>a</i>+<i>b</i>)</span></td><td class="num">0.3</td><td class="num">0.4</td><td class="num">1</td><td class="num">1</td><td class="num">0.8</td></tr><tr><td>有界积 <span class="m"><span class="rm">max</span>(0,<i>a</i>+<i>b</i>-1)</span></td><td class="num">0</td><td class="num">0</td><td class="num">0.6</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
+<p>以 <span class="m"><i>x</i><sub>3</sub></span> 为例，先算乘积 <span class="m">0.9×0.7=0.63</span> 和普通和 <span class="m">0.9+0.7=1.6</span>。代数和为 <span class="m">1.6-0.63=0.97</span>。有界和最多取 1，有界积取超过 1 的部分，即 0.6。</p>
+<figure class="lab" id="lab-08"><div class="lab-head"><span class="lab-no">实验 08</span><h3>同一对隶属度的不同运算</h3></div><div class="lab-body sim" data-sim="set"></div><figcaption>试着让两项的和超过 1。</figcaption></figure>
+<h3 class="sub-h" id="s44-3"><span class="no">4.4.3</span>模糊关系与关系矩阵</h3>
+<p>模糊集合描述一个对象有多符合某个概念，<strong>模糊关系</strong>描述一对对象的关联程度。给定两个论域 <span class="m"><i>X</i>,<i>Y</i></span>，关系 <span class="m"><i>R</i></span> 为每一对 <span class="m">(<i>x</i>,<i>y</i>)</span> 指定一个 <span class="m">[0,1]</span> 内的数。离散情况下可以用矩阵记录，行对应 <span class="m"><i>X</i></span>，列对应 <span class="m"><i>Y</i></span>。</p>
+<p><strong>例 6　读矩阵。</strong> 下表的行依次对应身高 140、150、160、170、180 cm，列依次对应体重 40、50、60、70、80 kg。</p>
+<div class="mathscroll"><div class="eq"><i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">1</span><span class="mcell">0.8</span><span class="mcell">0.2</span><span class="mcell">0.1</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.8</span><span class="mcell">1</span><span class="mcell">0.8</span><span class="mcell">0.2</span><span class="mcell">0.1</span></span><span class="mrow"><span class="mcell">0.2</span><span class="mcell">0.8</span><span class="mcell">1</span><span class="mcell">0.8</span><span class="mcell">0.2</span></span><span class="mrow"><span class="mcell">0.1</span><span class="mcell">0.2</span><span class="mcell">0.8</span><span class="mcell">1</span><span class="mcell">0.8</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0.1</span><span class="mcell">0.2</span><span class="mcell">0.8</span><span class="mcell">1</span></span></span><span class="mbr r"></span></span>.</div></div>
+<p>查 170 cm 和 60 kg，先找第 4 行，再找第 3 列，读到 <span class="m"><i>R</i><sub>43</sub>=0.8</span>。同一行第 4 列为 1，说明按题设关系，170 cm 与 70 kg 的关联更强。</p>
+<p><strong>例 7　建矩阵。</strong> 给定 <span class="m"><i>A</i>=(1,0.8,0.5,0.2,0)</span> 和 <span class="m"><i>B</i>=(0.7,1,0.6,0)</span>。按最小算子构造模糊笛卡尔积 <span class="m"><i>R</i>=<i>A</i>× <i>B</i></span>，每格取对应两个数中较小的一个。</p>
+<div class="mathscroll"><div class="eq"><i>R</i><sub><span class="rm">ij</span></sub>=<span class="rm">min</span>(<i>A</i><sub><i>i</i></sub>,<i>B</i><sub><i>j</i></sub>).</div></div>
+<p><span class="m"><i>A</i></span> 有 5 项，<span class="m"><i>B</i></span> 有 4 项，所以先画 5 行 4 列。第 2 行固定用 <span class="m"><i>A</i><sub>2</sub>=0.8</span>，让它依次和 <span class="m"><i>B</i></span> 的四个数比较，得到 <span class="m">0.7,0.8,0.6,0</span>。其余行同理。</p>
+<div class="mathscroll"><div class="eq"><i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.7</span><span class="mcell">1</span><span class="mcell">0.6</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.7</span><span class="mcell">0.8</span><span class="mcell">0.6</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.5</span><span class="mcell">0.5</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0.2</span><span class="mcell">0.2</span><span class="mcell">0.2</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span></span></span><span class="mbr r"></span></span>.</div></div>
+<p>第一行的 1 不会压低 <span class="m"><i>B</i></span> 中的任何数，所以第一行正好等于 <span class="m"><i>B</i></span>。最后一行拿 0 比，结果全为 0。</p>
+<figure class="lab" id="lab-09"><div class="lab-head"><span class="lab-no">实验 09</span><h3>逐格构造模糊关系</h3></div><div class="lab-body sim" data-sim="product"></div><figcaption>选择任一格，核对对应行和列的较小值。</figcaption></figure>
+<h3 class="sub-h" id="s44-4"><span class="no">4.4.4</span>模糊关系合成与模糊推理</h3>
+<p><strong>例 8　从 <span class="m"><i>X</i></span> 经过 <span class="m"><i>Y</i></span> 到 <span class="m"><i>Z</i></span>。</strong> 已知 <span class="m"><i>Q</i></span> 描述 <span class="m"><i>X</i></span> 到 <span class="m"><i>Y</i></span> 的关系，<span class="m"><i>R</i></span> 描述 <span class="m"><i>Y</i></span> 到 <span class="m"><i>Z</i></span> 的关系。要求 <span class="m"><i>S</i>=<i>Q</i>∘ <i>R</i></span>，也就是跨过中间的 <span class="m"><i>Y</i></span>，直接描述 <span class="m"><i>X</i></span> 与 <span class="m"><i>Z</i></span> 的关系。</p>
+<div class="mathscroll"><div class="eq"><i>Q</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.6</span><span class="mcell">0.3</span></span><span class="mrow"><span class="mcell">0.7</span><span class="mcell">0.4</span><span class="mcell">1</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0.8</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">1</span><span class="mcell">0.2</span><span class="mcell">0.9</span></span></span><span class="mbr r"></span></span>,&emsp;&emsp;
+<i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.2</span><span class="mcell">1</span></span><span class="mrow"><span class="mcell">0.8</span><span class="mcell">0.4</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.3</span></span></span><span class="mbr r"></span></span>.</div></div>
+<p>先求左上角 <span class="m"><i>S</i><sub>11</sub></span>。从 <span class="m"><i>x</i><sub>1</sub></span> 到 <span class="m"><i>z</i><sub>1</sub></span> 可以经过三个中间点。沿每条路线，两段都要成立，所以取小。三条路线任选一条就行，所以最后取大。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>中间点</th><th class="num"><span class="m"><i>Q</i></span> 第 1 行</th><th class="num"><span class="m"><i>R</i></span> 第 1 列</th><th class="num">两段取小</th></tr></thead><tbody><tr><td><span class="m"><i>y</i><sub>1</sub></span></td><td class="num">0.5</td><td class="num">0.2</td><td class="num">0.2</td></tr><tr><td><span class="m"><i>y</i><sub>2</sub></span></td><td class="num">0.6</td><td class="num">0.8</td><td class="num">0.6</td></tr><tr><td><span class="m"><i>y</i><sub>3</sub></span></td><td class="num">0.3</td><td class="num">0.5</td><td class="num">0.3</td></tr></tbody></table></div>
+<p>所以 <span class="m"><i>S</i><sub>11</sub>=<span class="rm">max</span>(0.2,0.6,0.3)=0.6</span>。算右边一格 <span class="m"><i>S</i><sub>12</sub></span>，保留 <span class="m"><i>Q</i></span> 第一行，换成 <span class="m"><i>R</i></span> 第二列，得到 <span class="m"><span class="rm">max</span>(0.5,0.4,0.3)=0.5</span>。</p>
+<p>这叫<strong>最大最小合成</strong>。和普通矩阵乘法一样取一行、一列，逐项运算时把乘法换成取小，把求和换成取大。<span class="m">4×3</span> 与 <span class="m">3×2</span> 合成，结果为 <span class="m">4×2</span>。</p>
+<div class="mathscroll"><div class="eq"><i>S</i><sub><span class="rm">ij</span></sub>=<span class="rm">max</span><sub><i>k</i></sub><span class="rm">min</span>(<i>Q</i><sub><span class="rm">ik</span></sub>,<i>R</i><sub><span class="rm">kj</span></sub>),&emsp;&emsp;
+<i>S</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0.6</span><span class="mcell">0.5</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">0.7</span></span><span class="mrow"><span class="mcell">0.8</span><span class="mcell">0.4</span></span><span class="mrow"><span class="mcell">0.5</span><span class="mcell">1</span></span></span><span class="mbr r"></span></span>.</div></div>
+<p><strong>例 9　给一条规则，换一个输入。</strong> 规则为“如果是 <span class="m"><i>A</i></span>，就推出 <span class="m"><i>B</i></span>”。例 7 已经用规则中的 <span class="m"><i>A</i>,<i>B</i></span> 建好了矩阵 <span class="m"><i>R</i></span>。现在实际观测为 <span class="m"><i>A</i>'=(0.4,0.7,1,0.6,0)</span>，要求实际输出 <span class="m"><i>B</i>'</span>。</p>
+<p>用输入行向量与矩阵合成，<span class="m"><i>B</i>'=<i>A</i>'∘ <i>R</i></span>。输入是 <span class="m">1×5</span>，矩阵是 <span class="m">5×4</span>，输出应有 4 项。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>取例 7 的哪一列</th><th>与 <span class="m"><i>A</i>'</span> 逐项取小</th><th class="num">再取最大</th></tr></thead><tbody><tr><td class="strong">第 1 列</td><td><span class="m">0.4,0.7,0.5,0.2,0</span></td><td class="num">0.7</td></tr><tr><td class="strong">第 2 列</td><td><span class="m">0.4,0.7,0.5,0.2,0</span></td><td class="num">0.7</td></tr><tr><td class="strong">第 3 列</td><td><span class="m">0.4,0.6,0.5,0.2,0</span></td><td class="num">0.6</td></tr><tr><td class="strong">第 4 列</td><td><span class="m">0,0,0,0,0</span></td><td class="num">0</td></tr></tbody></table></div>
+<p>因此 <span class="m"><i>B</i>'=(0.7,0.7,0.6,0)</span>。若有多条规则且输入、输出论域相同，可以先各自建矩阵，再取并集 <span class="m"><i>R</i>=<span class="bigop">⋃</span><sub><i>i</i></sub> <i>R</i><sub><i>i</i></sub></span>，即每个位置保留各矩阵中的最大值。</p>
+<figure class="lab" id="lab-10"><div class="lab-head"><span class="lab-no">实验 10</span><h3>从 X 经 Y 到 Z</h3></div><div class="lab-body sim" data-sim="compose"></div><figcaption>选择结果矩阵的一格，查看例 8 中三条路径的贡献。</figcaption></figure>
+<h3 class="sub-h" id="s44-5"><span class="no">4.4.5</span>模糊决策</h3>
+<p>风门最终要收到一个开度。把一组隶属度转换成一个确定的输出，叫<strong>模糊决策</strong>，也叫解模糊或清晰化。</p>
+<p><strong>最大隶属度法</strong>只看最高处。若 <span class="m">-3,-2,-1</span> 的隶属度都是 0.5，其他位置都为 0，按并列最大值取平均的约定，结果为 <span class="m">(-3-2-1)/3=-2</span>。平均的是三个位置。</p>
+<p><strong>加权平均法</strong>让每个位置按自己的隶属度参与。设候选输出为 <span class="m"><i>u</i><sub><i>i</i></sub></span>，权重为 <span class="m"><i>μ</i><sub><i>i</i></sub></span>，权重之和大于 0 时，取 <span class="m"><i>U</i>=<span class="bigop">Σ</span><sub><i>i</i></sub><i>μ</i><sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub>/<span class="bigop">Σ</span><sub><i>i</i></sub><i>μ</i><sub><i>i</i></sub></span>。</p>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>候选值 <span class="m"><i>u</i><sub><i>i</i></sub></span></th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">合计</th></tr></thead><tbody><tr><td>隶属度 <span class="m"><i>μ</i><sub><i>i</i></sub></span></td><td class="num">0.1</td><td class="num">0.6</td><td class="num">0.5</td><td class="num">0.4</td><td class="num">0.2</td><td class="num">1.8</td></tr><tr><td>乘积 <span class="m"><i>μ</i><sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub></span></td><td class="num">0.2</td><td class="num">1.8</td><td class="num">2</td><td class="num">2</td><td class="num">1.2</td><td class="num">7.2</td></tr></tbody></table></div>
+<p>所以 <span class="m"><i>U</i>=7.2/1.8=4</span>。若全部权重为 0，说明没有得到有效输出，不能直接做除法。</p>
+<p><strong>中位数法</strong>先把候选值从小到大排好，沿着横轴累加隶属度，找累计值达到总量一半的位置。</p>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>候选值</th><th class="num">−4</th><th class="num">−3</th><th class="num">−2</th><th class="num">−1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody><tr><td>第一组</td><td class="num">0.1</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">0</td><td class="num">0.1</td><td class="num">0.2</td><td class="num">0.4</td><td class="num">0.5</td><td class="num">0.1</td></tr><tr><td>第二组</td><td class="num">0.1</td><td class="num">0.5</td><td class="num">0.3</td><td class="num">0.1</td><td class="num">0.1</td><td class="num">0.4</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">0.2</td></tr></tbody></table></div>
+<p>第一组总量为 2，累加到位置 1 时恰好为 1，所以取 1。</p>
+<p>第二组总量为 2.3，一半为 1.15。累加到位置 0 得 1.1，累加到位置 1 得 1.5。按原题的线性插值约定，还差的 0.05 占这段增量 0.4 的八分之一，所以</p>
+<div class="mathscroll"><div class="eq"><i>U</i>=0+<span class="frac"><span>1.15-1.1</span><span>1.5-1.1</span></span>×(1-0)=0.125.</div></div>
+<p>如果题目要求直接选离散位置，取累计值首次达到或超过一半的位置，此时会选 1。计算前要看清是否允许插值。</p>
+<h3 class="sub-h" id="s44-6"><span class="no">4.4.6</span>例 10　温度较低，风门开几档</h3>
+<p>规则是“如果温度低，就把风门开大”。温度和开度各分 5 级。已知实际情况是“温度较低”，先把规则里的“低”和观测到的“较低”分开写。</p>
+<div class="tbl-wrap"><table class="data compact"><thead><tr><th>等级</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr></thead><tbody><tr><td>规则前提 <span class="m"><i>A</i></span>，温度低</td><td class="num">1</td><td class="num">0.6</td><td class="num">0.3</td><td class="num">0</td><td class="num">0</td></tr><tr><td>规则结论 <span class="m"><i>B</i></span>，风门大</td><td class="num">0</td><td class="num">0</td><td class="num">0.3</td><td class="num">0.6</td><td class="num">1</td></tr><tr><td>实际输入 <span class="m"><i>A</i>'</span>，温度较低</td><td class="num">0.8</td><td class="num">1</td><td class="num">0.6</td><td class="num">0.3</td><td class="num">0</td></tr></tbody></table></div>
+<p><strong>第一步，用规则建矩阵。</strong> 只用前两行，按例 7 逐格取小。例如第 2 行第 5 列为 <span class="m"><span class="rm">min</span>(0.6,1)=0.6</span>。</p>
+<div class="mathscroll"><div class="eq"><i>R</i>=<span class="matrix"><span class="mbr l"></span><span class="mgrid"><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0.3</span><span class="mcell">0.6</span><span class="mcell">1</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0.3</span><span class="mcell">0.6</span><span class="mcell">0.6</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0.3</span><span class="mcell">0.3</span><span class="mcell">0.3</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span></span><span class="mrow"><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span><span class="mcell">0</span></span></span><span class="mbr r"></span></span>.</div></div>
+<p><strong>第二步，代入实际温度。</strong> 拿第三行 <span class="m"><i>A</i>'</span> 与矩阵每一列做最大最小合成。以第 5 档为例，先和最后一列逐项取小，再取最大。</p>
+<div class="mathscroll"><div class="eq"><i>B</i>'<sub>5</sub>=<span class="rm">max</span>{<span class="rm">min</span>(0.8,1),<span class="rm">min</span>(1,0.6),<span class="rm">min</span>(0.6,0.3),0,0}=0.8.</div></div>
+<p>前两列全为 0，第 3、4 列分别得到 0.3、0.6。于是 <span class="m"><i>B</i>'=(0,0,0.3,0.6,0.8)</span>。</p>
+<p><strong>第三步，确定开度。</strong> 同一个输出向量，按三种方法分别计算。</p>
+<div class="tbl-wrap"><table class="data"><thead><tr><th>判决方法</th><th>计算过程</th><th>结果</th></tr></thead><tbody><tr><td class="strong">最大隶属度</td><td>最高值 0.8 出现在第 5 档</td><td>5 档</td></tr><tr><td class="strong">加权平均</td><td><span class="m">(3×0.3+4×0.6+5×0.8)/(0.3+0.6+0.8)=7.3/1.7</span></td><td>约 4.29，四舍五入取 4 档</td></tr><tr><td class="strong">中位数</td><td>总量的一半为 0.85，第 3 档累计 0.3，第 4 档累计 0.9</td><td>离散取 4 档</td></tr></tbody></table></div>
+<p>中位数法若允许插值，得到 <span class="m">3+(0.85-0.3)/0.6≈3.92</span>，取最近的整档仍为 4。</p>
+<figure class="lab" id="lab-11"><div class="lab-head"><span class="lab-no">实验 11</span><h3>温度怎样决定风门开度</h3></div><div class="lab-body sim" data-sim="fan"></div><figcaption>只改变输入第一级的隶属度，观察五档输出与加权平均值。</figcaption></figure>
 </section>
 
-<div class="quiz" data-answer="b" data-explain="先进先出让浅层结点先被扩展。"><div class="quiz-q"><span class="tag">自测 1</span>同一层按生成顺序处理，BFS 把新结点放在哪里？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>队头</button><button class="quiz-opt" data-k="b"><span class="k">B</span>队尾</button><button class="quiz-opt" data-k="c"><span class="k">C</span>按 h 插入</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="a" data-explain="第 5 步到达的 S17 就是解。"><div class="quiz-q"><span class="tag">自测 2</span>在深度界限处先做什么？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>检查目标</button><button class="quiz-opt" data-k="b"><span class="k">B</span>丢弃结点</button><button class="quiz-opt" data-k="c"><span class="k">C</span>扩展全部后继</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="c" data-explain="估计 2 高于真实最小代价 1。"><div class="quiz-q"><span class="tag">自测 3</span>例 7 的 I 到 K 只要一步，连空格数错位得到 2，违反了什么条件？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>代价非负</button><button class="quiz-opt" data-k="b"><span class="k">B</span>状态唯一</button><button class="quiz-opt" data-k="c"><span class="k">C</span>可采纳性</button></div><div class="quiz-ans" aria-live="polite"></div></div>
+<div class="quiz" data-answer="b" data-explain="先取 max(0, −0.6)，再乘规则强度。"><div class="quiz-q"><span class="tag">自测 1</span>证据可信度为 −0.6，强度为 0.8，这条规则贡献多少？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>−0.48</button><button class="quiz-opt" data-k="b"><span class="k">B</span>0</button><button class="quiz-opt" data-k="c"><span class="k">C</span>0.48</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="a" data-explain="没有额外证据，不能指定集合内的比例。"><div class="quiz-q"><span class="tag">自测 2</span>只知道灯是红或黄，支持应当分给谁？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>集合 {红, 黄}</button><button class="quiz-opt" data-k="b"><span class="k">B</span>全部给红</button><button class="quiz-opt" data-k="c"><span class="k">C</span>红黄平分</button></div><div class="quiz-ans" aria-live="polite"></div></div><div class="quiz" data-answer="c" data-explain="取三个候选值的最大值。"><div class="quiz-q"><span class="tag">自测 3</span>最大最小合成中，某格的三条路径取小后是 0.2、0.5、0.3，结果是多少？</div><div class="quiz-opts"><button class="quiz-opt" data-k="a"><span class="k">A</span>0.2</button><button class="quiz-opt" data-k="b"><span class="k">B</span>1</button><button class="quiz-opt" data-k="c"><span class="k">C</span>0.5</button></div><div class="quiz-ans" aria-live="polite"></div></div>
 
 
+      <div class="quiz" id="quiz-4" data-answer="b" data-explain="两项均为正，合成值为 a + b − ab。代入得到 0.8 + 0.6 − 0.48 = 0.92。">
+      <div class="quiz-q"><span class="tag">自测 4</span><span>两条规则对同一结论的贡献分别为 0.8 和 0.6。按可信度方法合成后是多少？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 4 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>0.48</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>0.92</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>1.40</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
+    <div class="quiz" id="quiz-5" data-answer="a" data-explain="下界 Bel(A) = 0.1，上界 Pl(A) = 1 − 0.5 = 0.5。上下界之差 0.4 是尚未确定的份额。">
+      <div class="quiz-q"><span class="tag">自测 5</span><span>对事件 A 的确定支持为 0.1，确定排除 A 的份额为 0.5。A 的信任区间是多少？</span></div>
+      <div class="quiz-opts" role="group" aria-label="自测 5 选项">
+        <button type="button" class="quiz-opt" data-k="a"><span class="k">A</span><span>[0.1, 0.5]</span></button>
+        <button type="button" class="quiz-opt" data-k="b"><span class="k">B</span><span>[0.1, 0.4]</span></button>
+        <button type="button" class="quiz-opt" data-k="c"><span class="k">C</span><span>[0.5, 0.9]</span></button>
+      </div>
+      <div class="quiz-ans" aria-live="polite"></div>
+    </div>
   </main>
 </div>
 
@@ -1017,27 +1063,31 @@ table.data td .tf.na{color:var(--muted)}
 <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="本章目录" hidden>
   <div class="dt"><span>本章目录</span><button type="button">关闭</button></div>
   <div class="mtoc">
-            <a href="#s51" data-t="s51"><span>5.1</span>搜索的基本概念</a>
-        <a href="#s51-1" data-t="s51-1"><span>5.1.1</span>结点的生成与扩展</a>
-        <a href="#s51-2" data-t="s51-2"><span>5.1.2</span>搜索方向与策略</a>
-        <a href="#s52" data-t="s52"><span>5.2</span>状态空间与搜索树</a>
-        <a href="#s52-1" data-t="s52-1"><span>5.2.1</span>状态空间表示法</a>
-        <a href="#s52-2" data-t="s52-2"><span>5.2.2</span>路径与代价</a>
-        <a href="#s53" data-t="s53"><span>5.3</span>盲目搜索</a>
-        <a href="#s53-1" data-t="s53-1"><span>5.3.1</span>回溯搜索</a>
-        <a href="#s53-2" data-t="s53-2"><span>5.3.2</span>宽度优先搜索（BFS）</a>
-        <a href="#s53-3" data-t="s53-3"><span>5.3.3</span>深度优先搜索（DFS）</a>
-        <a href="#s54" data-t="s54"><span>5.4</span>启发式搜索</a>
-        <a href="#s54-1" data-t="s54-1"><span>5.4.1</span>启发信息与对称性</a>
-        <a href="#s54-2" data-t="s54-2"><span>5.4.2</span>启发函数与估价函数</a>
-        <a href="#s54-3" data-t="s54-3"><span>5.4.3</span>A 搜索与 OPEN 排序</a>
-        <a href="#s54-4" data-t="s54-4"><span>5.4.4</span>A* 搜索的最优性</a>
+            <a href="#s41" data-t="s41"><span>4.1</span>不确定性的来源</a>
+        <a href="#s42" data-t="s42"><span>4.2</span>可信度方法</a>
+        <a href="#s42-1" data-t="s42-1"><span>4.2.1</span>规则强度与证据可信度</a>
+        <a href="#s42-2" data-t="s42-2"><span>4.2.2</span>组合条件的可信度</a>
+        <a href="#s42-3" data-t="s42-3"><span>4.2.3</span>单条规则的可信度传递</a>
+        <a href="#s42-4" data-t="s42-4"><span>4.2.4</span>多条规则的可信度合成</a>
+        <a href="#s42-5" data-t="s42-5"><span>4.2.5</span>例 1　五条规则从哪条开始算</a>
+        <a href="#s43" data-t="s43"><span>4.3</span>证据理论</a>
+        <a href="#s43-1" data-t="s43-1"><span>4.3.1</span>识别框架与基本概率分配</a>
+        <a href="#s43-2" data-t="s43-2"><span>4.3.2</span>信任函数与似然函数</a>
+        <a href="#s43-3" data-t="s43-3"><span>4.3.3</span>例 2　两份证据怎样合成</a>
+        <a href="#s43-4" data-t="s43-4"><span>4.3.4</span>例 3　从规则和观察算到信任区间</a>
+        <a href="#s44" data-t="s44"><span>4.4</span>模糊推理</a>
+        <a href="#s44-1" data-t="s44-1"><span>4.4.1</span>特征函数与隶属函数</a>
+        <a href="#s44-2" data-t="s44-2"><span>4.4.2</span>模糊集合的运算</a>
+        <a href="#s44-3" data-t="s44-3"><span>4.4.3</span>模糊关系与关系矩阵</a>
+        <a href="#s44-4" data-t="s44-4"><span>4.4.4</span>模糊关系合成与模糊推理</a>
+        <a href="#s44-5" data-t="s44-5"><span>4.4.5</span>模糊决策</a>
+        <a href="#s44-6" data-t="s44-6"><span>4.4.6</span>例 10　温度较低，风门开几档</a>
 
   </div>
 </div>
 
-<footer class="foot"><a href="04 不确定性推理方法.html">04 不确定性推理方法</a><a href="06 智能计算及其应用.html">06 智能计算及其应用</a>
-  <span>人工智能导论 · 05 搜索求解策略</span>
+<footer class="foot"><a href="03 确定性推理方法.html">03 确定性推理方法</a><a href="05 搜索求解策略.html">05 搜索求解策略</a>
+  <span>人工智能导论 · 04 不确定性推理方法</span>
   <span><a href="#top">回到开头 ↑</a></span>
 </footer>
 
@@ -1316,7 +1366,7 @@ function h(str) {
 
 
 (() => {
-const chapter=5, range=n=>Array.from({length:n},(_,i)=>i), fmt=x=>+x.toFixed(4), min=Math.min,max=Math.max;
+const chapter=4, range=n=>Array.from({length:n},(_,i)=>i), fmt=x=>+x.toFixed(4), min=Math.min,max=Math.max;
 const tag=(s,c='part')=>`<div class="${c}">${s}</div>`, parts=a=>tag(a.map(x=>tag(x)).join(''),'parts'), bars=(a,names)=>a.map((v,i)=>`<div class="barrow">${names[i]}<span><i style="width:${v*100}%"></i></span>${fmt(v)}</div>`).join('');
 const svg=(w,h,s)=>`<div class="diagram"><svg viewBox="0 0 ${w} ${h}" style="min-width: ${w}px;max-width:${w*1.35}px">${s}</svg></div>`, txt=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`, seg=(x,y,X,Y,on=false,dash=false)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="var(--${on?'accent':'line-2'})" stroke-width="${on?3:1.6}" ${dash?'stroke-dasharray="5 4"':''}/>`;
 function tree(levels,edges,hot=[],details={},width=620,gap=78,box=52){
