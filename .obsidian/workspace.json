@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "355efa2e1f2a4148",
+        "id": "26cee367ed5239bf",
         "type": "tabs",
         "children": [
           {
-            "id": "7ff44471026d0271",
+            "id": "73bf0f2261e81e7f",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "线性代数/03 向量组.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "03 向量组"
             }
           }
         ]
@@ -198,8 +202,9 @@
       "workspaces:管理工作区布局": false
     }
   },
-  "active": "7ff44471026d0271",
+  "active": "73bf0f2261e81e7f",
   "lastOpenFiles": [
+    "FreeRTOS教程/01 从裸机大循环到 FreeRTOS.md",
     "人工智能导论/06 智能计算及其应用.md",
     "人工智能导论/04 不确定性推理方法.md.tmp.51660.f6ed703284b9",
     "人工智能导论/02 知识表示与知识图谱.md.tmp.51660.b4e350c4559f",
