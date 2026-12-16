@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="18 14 600 341" width="600" height="341" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">同一三角形区域的两种穿线</title>
+  <desc id="fig-desc">区域是三角形 0≤x≤1、x≤y≤1，顶点在 (0,0)、(0,1)、(1,1)。左图 x 型：固定 x，竖线从 y=x 穿入、从 y=1 穿出。右图 y 型：固定 y，水平线从 x=0 穿入、从 x=y 穿出。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="18" y="14" width="600" height="341" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#d17518"/>
+    </marker>
+  </defs>
+
+  <text x="320" y="48" text-anchor="middle" font-size="16" fill="#183047">同一区域 0≤x≤1，x≤y≤1，两种穿线方向</text>
+
+  <path d="M56,300 L56,100 L256,100 Z" fill="#176b9c" fill-opacity="0.10" stroke="none"/>
+
+  <path d="M48,300 L264,300" fill="none" stroke="#243746" stroke-width="1.2"/>
+  <path d="M56,312 L56,92" fill="none" stroke="#243746" stroke-width="1.2"/>
+
+  <path d="M56,300 L56,100" fill="none" stroke="#243746" stroke-width="1.5"/>
+  <path d="M56,100 L256,100" fill="none" stroke="#243746" stroke-width="1.5"/>
+  <path d="M56,300 L256,100" fill="none" stroke="#243746" stroke-width="1.5"/>
+
+  <path d="M106,250 L106,108" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <path d="M156,200 L156,108" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <path d="M206,150 L206,108" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+
+  <g data-role="labels" font-size="12">
+    <text x="156" y="84" text-anchor="middle" fill="#183047">x 型：固定 x，竖线从 y=x 穿到 y=1</text>
+    <text x="150" y="250" fill="#d17518">入口 y = x</text>
+    <text x="264" y="104" fill="#d17518">出口 y = 1</text>
+    <text x="52" y="330" text-anchor="middle" font-style="italic" fill="#183047">O</text>
+    <text x="270" y="304" font-style="italic" fill="#183047">x</text>
+    <text x="40" y="96" font-style="italic" fill="#183047">y</text>
+  </g>
+
+  <path d="M376,300 L376,100 L576,100 Z" fill="#176b9c" fill-opacity="0.10" stroke="none"/>
+
+  <path d="M368,300 L584,300" fill="none" stroke="#243746" stroke-width="1.2"/>
+  <path d="M376,312 L376,92" fill="none" stroke="#243746" stroke-width="1.2"/>
+
+  <path d="M376,300 L376,100" fill="none" stroke="#243746" stroke-width="1.5"/>
+  <path d="M376,100 L576,100" fill="none" stroke="#243746" stroke-width="1.5"/>
+  <path d="M376,300 L576,100" fill="none" stroke="#243746" stroke-width="1.5"/>
+
+  <path d="M380,150 L520,150" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <path d="M380,200 L470,200" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <path d="M380,250 L420,250" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+
+  <g data-role="labels" font-size="12">
+    <text x="476" y="84" text-anchor="middle" fill="#183047">y 型：固定 y，水平线从 x=0 穿到 x=y</text>
+    <text x="384" y="138" fill="#d17518">入口 x = 0</text>
+    <text x="470" y="244" fill="#d17518">出口 x = y</text>
+    <text x="372" y="330" text-anchor="middle" font-style="italic" fill="#183047">O</text>
+    <text x="590" y="304" font-style="italic" fill="#183047">x</text>
+    <text x="360" y="96" font-style="italic" fill="#183047">y</text>
+  </g>
+</svg>

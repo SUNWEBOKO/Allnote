@@ -4,7 +4,7 @@
 
 前面的数据都在芯片内部流动，到了串口，数据第一次离开芯片：USART2 的 `PA2/PA3` 接 USB 转 TTL，和电脑对话。要先解决两件事：一个字节怎么进出芯片，四种收发方式各适合什么场合。
 
-## 1. 串口基础
+## 1 串口基础
 
 四个实验共用同一条链：输入是 RX 收到的字节，状态是长度、就绪和错误标志，输出是回显或 LED 电平。以 STM32F103C8T6 为例，电脑调试使用 USART2 的 `PA2/PA3`，参数 `115200, 8N1`。四个实验分别建工程。
 
@@ -89,7 +89,7 @@ $$
 
 `PB10/PB11` 同时是第 02 章 OLED 的 `I2C2` 引脚，C8T6 没有引出可重映射的 USART3 引脚，所以硬件 I2C2 和 USART3 只能二选一。要同时用 OLED，就改用 `PB8/PB9` 的软件 I2C。
 
-## 2. 四种收发方式
+## 2 四种收发方式
 
 | 方式 | 谁在等 | 适合 | 代价 |
 | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ CubeMX 中：`Connectivity → USART2` 选 `Asynchronous`，参数填 115200、8
 | `03_UART2_DMA` | `USART2_IRQn` + DMA 通道 | RX、TX |
 | `04_UART2_ReceiveToIdle` | `USART2_IRQn` + RX DMA | RX |
 
-## 3. 实验一：轮询收发
+## 3 实验一：轮询收发
 
 目标：发一行问候，收 2 字节命令，控制 LED 并回显。
 
@@ -234,9 +234,9 @@ while (1)
 }
 ```
 
-`sizeof(message) - 1U` 去掉结尾的 `'\0'`，实际发 13 字节。接收函数返回前主循环停在那里。只发 1 个字节时程序等第 2 个字节，是定长接收的正常表现。
+`sizeof(message) - 1U` 去掉结尾的 `'\0'`，实际发 13 字节。接收函数返回前主循环停在那里。只发 1 个字节时程序等第 2 个字节，是定长接收的正常表现。`HAL_Delay(1000U)` 只是每轮交换后的节流；因为接收是阻塞的，问候语不会每秒重复，而是每收到一条命令后发一次。
 
-## 4. 实验二：中断定长接收
+## 4 实验二：中断定长接收
 
 在实验一基础上勾选 `USART2 global interrupt`。
 
@@ -301,7 +301,7 @@ while (1)
 
 定长接收收不满就不回调。数组长 2 而一次发 5 字节，多出的字节可能在重启窗口里丢失或触发 `ORE`。
 
-## 5. 实验三：定长 DMA 收发
+## 5 实验三：定长 DMA 收发
 
 在实验二基础上添加 `USART2_RX` 和 `USART2_TX`，并勾选两个 DMA 通道中断。
 
@@ -363,7 +363,7 @@ while (1)
 
 `tx_dma_fixed` 在发送完成回调之前必须保持不变。`tx_dma_busy` 挡住重入，上一轮没发完就不再启动。`HAL_UART_Receive_DMA(&huart2, buffer, 64U)` 的意思是“收满 64 个元素”，不是“最多收 64 字节并报告实际长度”。
 
-## 6. 实验四：DMA + IDLE 接收不定长数据
+## 6 实验四：DMA + IDLE 接收不定长数据
 
 在实验二基础上添加 `USART2_RX`（Channel 6、Normal、Byte、内存递增），勾选 `USART2` 和 `DMA1 Channel6` 中断。
 
@@ -481,7 +481,7 @@ while (1)
 
 现象：发 1、5、13 字节都能回显，回显长度等于 `Size`。发满 64 字节时回调一次并报告 `TC`。只收到 5 字节却没有回调，先检查 `USART2 global interrupt` 是否打开，IDLE 需要它。
 
-## 7. 驱动库写法
+## 7 驱动库写法
 
 `E:\ProjectStm\驱动库\SERIAL` 封装了日常调试最常用的两件事：发一行文本、收一个字节。
 
@@ -497,14 +497,33 @@ uint8_t Serial_GetRxFlag(void);
 uint8_t Serial_GetRxData(void);
 ```
 
-把 `serial.c`、`serial.h` 复制到 `User/Drivers/SERIAL/`，按 [[00 从零建立HAL工程]] 第 5 节登记。
+把 `serial.c`、`serial.h` 复制到 `User/Drivers/SERIAL/`，按 [[00 从零建立HAL工程]] 第 05 节登记。
 
-默认绑定 `USART1`（`PA9/PA10`），本教程改成：
+`serial.c` 直接绑定 `huart1` 和 `USART1`（第 17、27、126–131 行），源码里没有句柄宏。本章用 USART2，复制后改三处：
+
+1. 第 17 行：`HAL_UART_Receive_IT(&huart1, ...)` 的 `&huart1` 改成 `&huart2`；
+2. 第 27 行：`HAL_UART_Transmit(&huart1, ...)` 的 `&huart1` 改成 `&huart2`；
+3. 第 125–134 行：整段取消注释，并把 `USART1` 改成 `USART2`、`&huart1` 改成 `&huart2`。
 
 ```c
-#define SERIAL_HANDLE     huart2
-#define SERIAL_INSTANCE   USART2
+/* serial.c 第 17 行 */
+HAL_UART_Receive_IT(&huart2, &Serial_RxData, 1);
+
+/* serial.c 第 27 行 */
+HAL_UART_Transmit(&huart2, &Byte, 1, HAL_MAX_DELAY);
+
+/* serial.c 第 125–134 行：取消注释后的回调 */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == USART2)
+    {
+        Serial_RxFlag = 1;
+        HAL_UART_Receive_IT(&huart2, &Serial_RxData, 1);
+    }
+}
 ```
+
+库当前把回调整段注释掉了（`/* ... */`）。不取消注释，`Serial_RxFlag` 永远不会置 1，`Serial_GetRxFlag()` 一直返回 0。其余函数不用动。综合到倒立摆时把这三处改回 `huart1/USART1`。
 
 同时要在 CubeMX 中勾选 `USART2 global interrupt`，因为 `Serial_Init()` 内部调用的是 `HAL_UART_Receive_IT()`。
 
@@ -526,6 +545,6 @@ while (1)
 }
 ```
 
-这个封装只覆盖单字节中断接收和阻塞发送，做不到定长接收、IDLE 判帧和 DMA。`Serial_Printf()` 内部缓冲区 100 字节，超长会截断。`serial.c` 定义了 `HAL_UART_RxCpltCallback()`，工程里已有同名回调时会报重复定义，需要二选一或合并。
+这个封装只覆盖单字节中断接收和阻塞发送，做不到定长接收、IDLE 判帧和 DMA。`Serial_Printf()` 内部缓冲区 100 字节，超长会截断。`serial.c` 里的回调和工程里已有的同名回调只能保留一处，否则链接报重复定义。
 
-倒立摆沿用 `SERIAL` 驱动的默认配置：`USART1`、`PA9/PA10`、9600 8N1；本章的 `USART2/PA2/PA3` 只是为了接电脑调试，改回宏即可，见 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#8 USART1 收发]]。
+倒立摆沿用 `SERIAL` 驱动的默认配置：`USART1`、`PA9/PA10`、9600 8N1；本章的 `USART2/PA2/PA3` 只是复制件里改了三处，综合时把 `huart2/USART2` 换回 `huart1/USART1` 即可，见 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#8 USART1 收发]]。

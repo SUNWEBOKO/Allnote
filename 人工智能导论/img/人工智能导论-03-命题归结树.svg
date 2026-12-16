@@ -1,0 +1,1491 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="601.92pt" height="342.72pt" viewBox="0 0 601.92 342.72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T22:58:37.067966</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 342.72 
+L 601.92 342.72 
+L 601.92 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.16 50.4 
+L 164.16 50.4 
+Q 171.36 50.4 171.36 57.6 
+L 171.36 90.72 
+Q 171.36 97.92 164.16 97.92 
+L 38.16 97.92 
+Q 30.96 97.92 30.96 90.72 
+L 30.96 57.6 
+Q 30.96 50.4 38.16 50.4 
+z
+" clip-path="url(#p13137ed710)" style="fill: #e9f1f6; stroke: #176b9c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 207.36 50.4 
+L 333.36 50.4 
+Q 340.56 50.4 340.56 57.6 
+L 340.56 90.72 
+Q 340.56 97.92 333.36 97.92 
+L 207.36 97.92 
+Q 200.16 97.92 200.16 90.72 
+L 200.16 57.6 
+Q 200.16 50.4 207.36 50.4 
+z
+" clip-path="url(#p13137ed710)" style="fill: #e9f1f6; stroke: #176b9c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 441.36 50.4 
+L 552.96 50.4 
+Q 560.16 50.4 560.16 57.6 
+L 560.16 90.72 
+Q 560.16 97.92 552.96 97.92 
+L 441.36 97.92 
+Q 434.16 97.92 434.16 90.72 
+L 434.16 57.6 
+Q 434.16 50.4 441.36 50.4 
+z
+" clip-path="url(#p13137ed710)" style="fill: #e9f1f6; stroke: #176b9c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 138.96 164.16 
+L 286.56 164.16 
+Q 293.76 164.16 293.76 171.36 
+L 293.76 208.8 
+Q 293.76 216 286.56 216 
+L 138.96 216 
+Q 131.76 216 131.76 208.8 
+L 131.76 171.36 
+Q 131.76 164.16 138.96 164.16 
+z
+" clip-path="url(#p13137ed710)" style="fill: #e6f2f2; stroke: #167c80; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 362.16 266.4 
+L 480.96 266.4 
+Q 488.16 266.4 488.16 273.6 
+L 488.16 309.6 
+Q 488.16 316.8 480.96 316.8 
+L 362.16 316.8 
+Q 354.96 316.8 354.96 309.6 
+L 354.96 273.6 
+Q 354.96 266.4 362.16 266.4 
+z
+" clip-path="url(#p13137ed710)" style="fill: #fbf1e6; stroke: #d17518; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <!-- C1 = ¬P ∨ Q -->
+    <g style="fill: #183047" transform="translate(67.132125 77.244375) scale(0.112 -0.112)">
+     <defs>
+      <path id="MicrosoftYaHei-43" d="M 3938 200 
+Q 3403 -81 2597 -81 
+Q 1556 -81 934 580 
+Q 313 1241 313 2328 
+Q 313 3497 1013 4209 
+Q 1713 4922 2791 4922 
+Q 3484 4922 3938 4725 
+L 3938 4072 
+Q 3419 4359 2797 4359 
+Q 1988 4359 1478 3820 
+Q 969 3281 969 2366 
+Q 969 1497 1444 986 
+Q 1919 475 2688 475 
+Q 3406 475 3938 800 
+L 3938 200 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-31" d="M 1781 0 
+L 1781 4141 
+Q 1638 3997 1295 3819 
+Q 953 3641 663 3569 
+L 663 4169 
+Q 1047 4275 1484 4508 
+Q 1922 4741 2156 4947 
+L 2388 4947 
+L 2388 0 
+L 1781 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-20" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-3d" d="M 3972 2497 
+L 788 2497 
+L 788 2969 
+L 3972 2969 
+L 3972 2497 
+z
+M 3972 1053 
+L 788 1053 
+L 788 1525 
+L 3972 1525 
+L 3972 1053 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-ac" d="M 3972 859 
+L 3497 859 
+L 3497 2297 
+L 788 2297 
+L 788 2772 
+L 3972 2772 
+L 3972 859 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-50" d="M 1250 1809 
+L 1250 0 
+L 625 0 
+L 625 4841 
+L 2000 4841 
+Q 2784 4841 3217 4462 
+Q 3650 4084 3650 3381 
+Q 3650 2669 3144 2226 
+Q 2638 1784 1878 1809 
+L 1250 1809 
+z
+M 1250 4291 
+L 1250 2359 
+L 1828 2359 
+Q 2400 2359 2697 2617 
+Q 2994 2875 2994 3356 
+Q 2994 4291 1888 4291 
+L 1250 4291 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-2228" d="M 709 3469 
+L 1209 3469 
+L 2297 1203 
+L 2309 1203 
+L 3444 3469 
+L 3944 3469 
+L 2431 525 
+L 2188 525 
+L 709 3469 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-51" d="M 313 2363 
+Q 313 3534 947 4228 
+Q 1581 4922 2666 4922 
+Q 3675 4922 4290 4244 
+Q 4906 3566 4906 2478 
+Q 4906 1300 4275 609 
+Q 4125 447 3953 322 
+L 5313 -653 
+L 4284 -653 
+L 3366 28 
+Q 3009 -81 2588 -81 
+Q 1556 -81 934 597 
+Q 313 1275 313 2363 
+z
+M 969 2413 
+Q 969 1534 1417 1004 
+Q 1866 475 2588 475 
+Q 3363 475 3805 983 
+Q 4247 1491 4247 2403 
+Q 4247 3341 3814 3850 
+Q 3381 4359 2628 4359 
+Q 1888 4359 1428 3821 
+Q 969 3284 969 2413 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-43"/>
+     <use xlink:href="#MicrosoftYaHei-31" transform="translate(66.894531 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(125.537109 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3d" transform="translate(155.126953 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(229.296875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ac" transform="translate(258.886719 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50" transform="translate(333.056641 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(394.238281 0)"/>
+     <use xlink:href="#MicrosoftYaHei-2228" transform="translate(423.828125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(496.533203 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51" transform="translate(526.123047 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- C2 = ¬Q ∨ R -->
+    <g style="fill: #183047" transform="translate(236.102875 77.244375) scale(0.112 -0.112)">
+     <defs>
+      <path id="MicrosoftYaHei-32" d="M 2666 3572 
+Q 2666 3963 2419 4186 
+Q 2172 4409 1747 4409 
+Q 1447 4409 1140 4256 
+Q 834 4103 569 3819 
+L 569 4413 
+Q 806 4659 1107 4790 
+Q 1409 4922 1816 4922 
+Q 2472 4922 2872 4570 
+Q 3272 4219 3272 3619 
+Q 3272 3084 3026 2693 
+Q 2781 2303 2188 1894 
+Q 1581 1475 1376 1294 
+Q 1172 1113 1090 947 
+Q 1009 781 1009 544 
+L 3416 544 
+L 3416 0 
+L 372 0 
+L 372 241 
+Q 372 659 486 951 
+Q 600 1244 862 1520 
+Q 1125 1797 1681 2184 
+Q 2250 2584 2458 2886 
+Q 2666 3188 2666 3572 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-52" d="M 4159 0 
+L 3422 0 
+L 2619 1344 
+Q 2378 1747 2178 1892 
+Q 1978 2038 1700 2038 
+L 1250 2038 
+L 1250 0 
+L 625 0 
+L 625 4841 
+L 2100 4841 
+Q 2806 4841 3206 4500 
+Q 3606 4159 3606 3547 
+Q 3606 2541 2531 2241 
+L 2531 2225 
+Q 2731 2141 2876 1984 
+Q 3022 1828 3253 1450 
+L 4159 0 
+z
+M 1250 4294 
+L 1250 2584 
+L 1988 2584 
+Q 2416 2584 2683 2834 
+Q 2950 3084 2950 3491 
+Q 2950 3869 2706 4081 
+Q 2463 4294 1997 4294 
+L 1250 4294 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-43"/>
+     <use xlink:href="#MicrosoftYaHei-32" transform="translate(66.894531 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(125.537109 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3d" transform="translate(155.126953 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(229.296875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ac" transform="translate(258.886719 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51" transform="translate(333.056641 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(414.550781 0)"/>
+     <use xlink:href="#MicrosoftYaHei-2228" transform="translate(444.140625 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(516.845703 0)"/>
+     <use xlink:href="#MicrosoftYaHei-52" transform="translate(546.435547 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- C3 = P -->
+    <g style="fill: #183047" transform="translate(479.235625 77.244375) scale(0.112 -0.112)">
+     <defs>
+      <path id="MicrosoftYaHei-33" d="M 447 809 
+Q 944 425 1569 425 
+Q 2069 425 2361 670 
+Q 2653 916 2653 1328 
+Q 2653 2247 1338 2247 
+L 934 2247 
+L 934 2753 
+L 1319 2753 
+Q 2484 2753 2484 3616 
+Q 2484 4413 1594 4413 
+Q 1084 4413 634 4069 
+L 634 4647 
+Q 1109 4922 1744 4922 
+Q 2363 4922 2738 4598 
+Q 3113 4275 3113 3759 
+Q 3113 2809 2144 2538 
+L 2144 2525 
+Q 2669 2469 2973 2155 
+Q 3278 1841 3278 1372 
+Q 3278 719 2808 319 
+Q 2338 -81 1556 -81 
+Q 869 -81 447 175 
+L 447 809 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-43"/>
+     <use xlink:href="#MicrosoftYaHei-33" transform="translate(66.894531 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(125.537109 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3d" transform="translate(155.126953 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(229.296875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50" transform="translate(258.886719 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- C12 = ¬P ∨ R -->
+    <g style="fill: #183047" transform="translate(174.553078 193.219453) scale(0.114 -0.114)">
+     <defs>
+      <path id="MicrosoftYaHei-Bold-43" d="M 4013 175 
+Q 3484 -84 2634 -84 
+Q 1541 -84 898 570 
+Q 256 1225 256 2316 
+Q 256 3463 973 4192 
+Q 1691 4922 2825 4922 
+Q 3534 4922 4013 4738 
+L 4013 3741 
+Q 3522 4028 2900 4028 
+Q 2191 4028 1766 3575 
+Q 1341 3122 1341 2391 
+Q 1341 1678 1744 1243 
+Q 2147 809 2834 809 
+Q 3481 809 4013 1122 
+L 4013 175 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-31" d="M 2716 4947 
+L 2716 0 
+L 1700 0 
+L 1700 3809 
+Q 1513 3647 1188 3517 
+Q 863 3388 591 3356 
+L 591 4222 
+Q 1447 4472 2072 4947 
+L 2716 4947 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-32" d="M 1500 841 
+L 3553 841 
+L 3553 0 
+L 334 0 
+L 334 359 
+Q 334 738 473 1050 
+Q 613 1363 856 1633 
+Q 1100 1903 1613 2266 
+Q 2081 2616 2268 2886 
+Q 2456 3156 2456 3459 
+Q 2456 4113 1744 4113 
+Q 1119 4113 550 3613 
+L 550 4513 
+Q 1184 4922 1975 4922 
+Q 2700 4922 3122 4551 
+Q 3544 4181 3544 3531 
+Q 3544 3169 3422 2876 
+Q 3300 2584 3069 2328 
+Q 2838 2072 2328 1713 
+Q 1838 1363 1669 1172 
+Q 1500 981 1500 841 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-20" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-3d" d="M 4072 2378 
+L 797 2378 
+L 797 3041 
+L 4072 3041 
+L 4072 2378 
+z
+M 4072 916 
+L 797 916 
+L 797 1578 
+L 4072 1578 
+L 4072 916 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-ac" d="M 4072 894 
+L 3419 894 
+L 3419 2222 
+L 797 2222 
+L 797 2881 
+L 4072 2881 
+L 4072 894 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-50" d="M 1591 1688 
+L 1591 0 
+L 559 0 
+L 559 4841 
+L 2225 4841 
+Q 4031 4841 4031 3309 
+Q 4031 2566 3486 2117 
+Q 2941 1669 2122 1688 
+L 1591 1688 
+z
+M 1591 4041 
+L 1591 2478 
+L 2038 2478 
+Q 2947 2478 2947 3269 
+Q 2947 4041 2047 4041 
+L 1591 4041 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-2228" d="M 709 3469 
+L 1209 3469 
+L 2297 1203 
+L 2309 1203 
+L 3444 3469 
+L 3944 3469 
+L 2431 525 
+L 2188 525 
+L 709 3469 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-Bold-52" d="M 4553 0 
+L 3366 0 
+L 2606 1259 
+Q 2372 1650 2222 1762 
+Q 2072 1875 1903 1875 
+L 1591 1875 
+L 1591 0 
+L 559 0 
+L 559 4841 
+L 2256 4841 
+Q 3984 4841 3984 3528 
+Q 3984 3034 3695 2681 
+Q 3406 2328 2900 2184 
+L 2900 2172 
+Q 3234 2059 3641 1434 
+L 4553 0 
+z
+M 1591 4056 
+L 1591 2663 
+L 2097 2663 
+Q 2459 2663 2679 2873 
+Q 2900 3084 2900 3400 
+Q 2900 4056 2116 4056 
+L 1591 4056 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-Bold-43"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-31" transform="translate(67.333984 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-32" transform="translate(129.003906 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-20" transform="translate(190.673828 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-3d" transform="translate(220.458984 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-20" transform="translate(296.582031 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-ac" transform="translate(326.367188 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-50" transform="translate(402.490234 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-20" transform="translate(468.212891 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-2228" transform="translate(497.998047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-20" transform="translate(570.703125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-52" transform="translate(600.488281 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- C123 = R -->
+    <g style="fill: #183047" transform="translate(395.462016 294.739453) scale(0.114 -0.114)">
+     <defs>
+      <path id="MicrosoftYaHei-Bold-33" d="M 494 1053 
+Q 978 691 1625 691 
+Q 2034 691 2275 872 
+Q 2516 1053 2516 1388 
+Q 2516 1731 2230 1912 
+Q 1944 2094 1428 2094 
+L 997 2094 
+L 997 2872 
+L 1394 2872 
+Q 2369 2872 2369 3528 
+Q 2369 4147 1622 4147 
+Q 1134 4147 675 3828 
+L 675 4663 
+Q 1175 4922 1853 4922 
+Q 2541 4922 2969 4605 
+Q 3397 4288 3397 3725 
+Q 3397 2775 2434 2531 
+L 2434 2516 
+Q 2941 2459 3244 2145 
+Q 3547 1831 3547 1381 
+Q 3547 691 3042 303 
+Q 2538 -84 1697 -84 
+Q 950 -84 494 163 
+L 494 1053 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-Bold-43"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-31" transform="translate(67.333984 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-32" transform="translate(129.003906 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-33" transform="translate(190.673828 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-20" transform="translate(252.34375 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-3d" transform="translate(282.128906 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-20" transform="translate(358.251953 0)"/>
+     <use xlink:href="#MicrosoftYaHei-Bold-52" transform="translate(388.037109 0)"/>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 100.8 97.92 
+Q 144.504 123.624 173.885468 162.729832 
+" clip-path="url(#p13137ed710)" style="fill: none; stroke: #176b9c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 173.08172 158.330515 
+L 173.885468 162.729832 
+L 169.883766 160.73324 
+z
+" clip-path="url(#p13137ed710)" style="fill: #176b9c; stroke: #176b9c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 270 97.92 
+Q 251.856 128.736 247.204912 162.38799 
+" clip-path="url(#p13137ed710)" style="fill: none; stroke: #176b9c; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 249.733719 158.699476 
+L 247.204912 162.38799 
+L 245.771385 158.151837 
+z
+" clip-path="url(#p13137ed710)" style="fill: #176b9c; stroke: #176b9c; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 279.36 190.08 
+Q 327.2544 236.88 385.754347 265.611407 
+" clip-path="url(#p13137ed710)" style="fill: none; stroke: #d17518; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 383.045673 262.052884 
+L 385.754347 265.611407 
+L 381.282325 265.643233 
+z
+" clip-path="url(#p13137ed710)" style="fill: #d17518; stroke: #d17518; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 498.96 97.92 
+Q 460.0512 178.704 441.732894 264.650443 
+" clip-path="url(#p13137ed710)" style="fill: none; stroke: #d17518; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 444.522775 261.155223 
+L 441.732894 264.650443 
+L 440.610646 260.321406 
+z
+" clip-path="url(#p13137ed710)" style="fill: #d17518; stroke: #d17518; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <!-- 消去 Q 与 ¬Q -->
+    <g style="fill: #64748b" transform="translate(164.35425 133.68375) scale(0.096 -0.096)">
+     <defs>
+      <path id="MicrosoftYaHei-6d88" d="M 2513 -803 
+L 2019 -803 
+L 2019 3566 
+L 3731 3566 
+L 3731 5334 
+L 4250 5334 
+L 4250 3566 
+L 5925 3566 
+L 5925 -47 
+Q 5925 -778 5225 -778 
+Q 4819 -778 4144 -759 
+Q 4106 -528 4050 -247 
+Q 4669 -284 5031 -284 
+Q 5431 -284 5431 59 
+L 5431 653 
+L 2513 653 
+L 2513 -803 
+z
+M 2513 1103 
+L 5431 1103 
+L 5431 1878 
+L 2513 1878 
+L 2513 1103 
+z
+M 5431 3097 
+L 2513 3097 
+L 2513 2328 
+L 5431 2328 
+L 5431 3097 
+z
+M 844 1816 
+Q 1100 1716 1356 1628 
+Q 1050 384 781 -784 
+L 231 -622 
+Q 569 491 844 1816 
+z
+M 4750 4097 
+Q 5225 4578 5644 5159 
+L 6094 4816 
+Q 5700 4353 5119 3772 
+L 4750 4097 
+z
+M 400 3622 
+Q 869 3291 1500 2772 
+Q 1269 2509 1138 2366 
+Q 431 2997 88 3259 
+L 400 3622 
+z
+M 638 5241 
+Q 1113 4866 1713 4328 
+Q 1500 4109 1344 3941 
+Q 669 4597 319 4897 
+L 638 5241 
+z
+M 1931 4872 
+L 2294 5159 
+Q 2581 4897 3250 4141 
+L 2825 3816 
+Q 2213 4584 1931 4872 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-53bb" d="M 163 2372 
+L 2938 2372 
+L 2938 3784 
+L 675 3784 
+L 675 4259 
+L 2938 4259 
+L 2938 5353 
+L 3481 5353 
+L 3481 4259 
+L 5788 4259 
+L 5788 3784 
+L 3481 3784 
+L 3481 2372 
+L 6281 2372 
+L 6281 1897 
+L 3188 1897 
+Q 2506 944 1656 -28 
+Q 2366 -9 4803 69 
+Q 4388 625 3925 1203 
+L 4319 1478 
+Q 5163 484 5944 -553 
+L 5481 -866 
+Q 5300 -606 5106 -341 
+Q 3009 -409 1475 -528 
+Q 1294 -547 938 -628 
+L 669 -109 
+Q 981 -3 1188 203 
+Q 1859 919 2506 1897 
+L 163 1897 
+L 163 2372 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-4e0e" d="M 1163 2384 
+L 1163 2859 
+L 1413 5328 
+L 1931 5328 
+L 1834 4334 
+L 6269 4334 
+L 6269 3859 
+L 1791 3859 
+L 1694 2859 
+L 5813 2859 
+Q 5738 1547 5644 416 
+Q 5556 -247 5263 -478 
+Q 4981 -703 4322 -703 
+Q 3706 -697 2900 -678 
+Q 2863 -466 2794 -134 
+Q 3744 -203 4213 -209 
+Q 5050 -266 5125 447 
+Q 5206 1278 5263 2384 
+L 1163 2384 
+z
+M 106 1409 
+L 4738 1409 
+L 4738 934 
+L 106 934 
+L 106 1409 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-6d88"/>
+     <use xlink:href="#MicrosoftYaHei-53bb" transform="translate(100 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(200 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51" transform="translate(229.589844 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(311.083984 0)"/>
+     <use xlink:href="#MicrosoftYaHei-4e0e" transform="translate(340.673828 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(440.673828 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ac" transform="translate(470.263672 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51" transform="translate(544.433594 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- 消去 ¬P 与 P -->
+    <g style="fill: #64748b" transform="translate(370.06425 212.88375) scale(0.096 -0.096)">
+     <use xlink:href="#MicrosoftYaHei-6d88"/>
+     <use xlink:href="#MicrosoftYaHei-53bb" transform="translate(100 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(200 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ac" transform="translate(229.589844 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50" transform="translate(303.759766 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(364.941406 0)"/>
+     <use xlink:href="#MicrosoftYaHei-4e0e" transform="translate(394.53125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(494.53125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50" transform="translate(524.121094 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- 前提：P 推出 Q，Q 推出 R，且 P 成立 -->
+    <g style="fill: #64748b" transform="translate(207.349063 30.113906) scale(0.1 -0.1)">
+     <defs>
+      <path id="MicrosoftYaHei-524d" d="M 1038 -841 
+L 563 -841 
+L 563 3322 
+L 3300 3322 
+L 3300 -172 
+Q 3300 -784 2669 -772 
+Q 2406 -772 1950 -759 
+Q 1913 -516 1856 -297 
+Q 2238 -328 2563 -328 
+Q 2825 -334 2825 -72 
+L 2825 722 
+L 1038 722 
+L 1038 -841 
+z
+M 150 4372 
+L 2169 4372 
+Q 1963 4697 1644 5078 
+L 2038 5347 
+Q 2425 4916 2663 4578 
+L 2353 4372 
+L 4063 4372 
+L 3813 4509 
+Q 4144 4916 4388 5359 
+L 4863 5084 
+Q 4575 4691 4284 4372 
+L 6263 4372 
+L 6263 3934 
+L 150 3934 
+L 150 4372 
+z
+M 5331 3522 
+L 5819 3522 
+L 5819 28 
+Q 5819 -741 5094 -747 
+Q 4763 -753 4269 -741 
+Q 4238 -484 4181 -216 
+Q 4644 -266 4931 -266 
+Q 5331 -266 5331 141 
+L 5331 3522 
+z
+M 4044 3222 
+L 4519 3222 
+L 4519 409 
+L 4044 409 
+L 4044 3222 
+z
+M 2825 2897 
+L 1038 2897 
+L 1038 2228 
+L 2825 2228 
+L 2825 2897 
+z
+M 1038 1141 
+L 2825 1141 
+L 2825 1809 
+L 1038 1809 
+L 1038 1141 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-63d0" d="M 2569 5041 
+L 5688 5041 
+L 5688 2572 
+L 5238 2572 
+L 5238 2753 
+L 3019 2753 
+L 3019 2572 
+L 2569 2572 
+L 2569 5041 
+z
+M 1594 -559 
+Q 2475 178 2581 1553 
+L 3050 1553 
+Q 3019 1116 2922 734 
+Q 3319 128 3956 -84 
+L 3956 1797 
+L 2025 1797 
+L 2025 2209 
+L 6238 2209 
+L 6238 1797 
+L 4425 1797 
+L 4425 1097 
+L 5994 1097 
+L 5994 697 
+L 4425 697 
+L 4425 -184 
+Q 4850 -234 6313 -178 
+Q 6300 -209 6169 -641 
+Q 5425 -659 4625 -622 
+Q 3363 -606 2769 266 
+Q 2506 -388 2006 -853 
+Q 1819 -697 1594 -559 
+z
+M 81 2003 
+Q 481 2175 888 2366 
+L 888 3697 
+L 131 3697 
+L 131 4122 
+L 888 4122 
+L 888 5284 
+L 1363 5284 
+L 1363 4122 
+L 2163 4122 
+L 2163 3697 
+L 1363 3697 
+L 1363 2597 
+Q 1722 2775 2081 2972 
+Q 2100 2728 2131 2472 
+Q 1747 2281 1363 2088 
+L 1363 -91 
+Q 1363 -697 900 -747 
+Q 575 -778 169 -766 
+Q 131 -503 88 -247 
+Q 431 -284 675 -284 
+Q 888 -284 888 -53 
+L 888 1844 
+Q 513 1650 144 1453 
+L 81 2003 
+z
+M 3019 3153 
+L 5238 3153 
+L 5238 3703 
+L 3019 3703 
+L 3019 3153 
+z
+M 5238 4641 
+L 3019 4641 
+L 3019 4097 
+L 5238 4097 
+L 5238 4641 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-ff1a" d="M 1606 3531 
+Q 1772 3531 1890 3415 
+Q 2009 3300 2009 3138 
+Q 2009 2975 1893 2858 
+Q 1778 2741 1606 2741 
+Q 1434 2741 1318 2858 
+Q 1203 2975 1203 3138 
+Q 1203 3300 1322 3415 
+Q 1441 3531 1606 3531 
+z
+M 1606 716 
+Q 1772 716 1890 600 
+Q 2009 484 2009 319 
+Q 2009 150 1890 36 
+Q 1772 -78 1606 -78 
+Q 1441 -78 1322 36 
+Q 1203 150 1203 319 
+Q 1203 484 1322 600 
+Q 1441 716 1606 716 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-63a8" d="M 1694 3016 
+Q 2488 3978 3106 5334 
+L 3575 5178 
+Q 3338 4681 3075 4222 
+L 6200 4222 
+L 6200 3797 
+L 4650 3797 
+L 4650 2828 
+L 6113 2828 
+L 6113 2403 
+L 4650 2403 
+L 4650 1434 
+L 6113 1434 
+L 6113 1009 
+L 4650 1009 
+L 4650 22 
+L 6300 22 
+L 6300 -391 
+L 2875 -391 
+L 2875 -859 
+L 2400 -859 
+L 2400 3150 
+Q 2225 2903 2044 2666 
+Q 1931 2803 1694 3016 
+z
+M 88 1978 
+Q 506 2075 894 2175 
+L 894 3691 
+L 131 3691 
+L 131 4128 
+L 894 4128 
+L 894 5316 
+L 1363 5316 
+L 1363 4128 
+L 2088 4128 
+L 2088 3691 
+L 1363 3691 
+L 1363 2297 
+Q 1744 2400 2088 2503 
+Q 2100 2216 2131 2016 
+Q 1728 1903 1363 1797 
+L 1363 -97 
+Q 1363 -734 869 -766 
+Q 556 -784 231 -778 
+Q 206 -528 156 -259 
+Q 469 -284 656 -284 
+Q 894 -284 894 -41 
+L 894 1663 
+Q 500 1547 150 1441 
+L 88 1978 
+z
+M 2875 22 
+L 4175 22 
+L 4175 1009 
+L 2875 1009 
+L 2875 22 
+z
+M 2875 1434 
+L 4175 1434 
+L 4175 2403 
+L 2875 2403 
+L 2875 1434 
+z
+M 2875 2828 
+L 4175 2828 
+L 4175 3797 
+L 2875 3797 
+L 2875 2828 
+z
+M 4019 5072 
+L 4413 5316 
+Q 4719 4922 4975 4541 
+L 4544 4272 
+Q 4313 4659 4019 5072 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-51fa" d="M 5100 2172 
+L 5100 2403 
+L 3456 2403 
+L 3456 -47 
+L 5288 -47 
+L 5288 1734 
+L 5813 1734 
+L 5813 -747 
+L 5288 -747 
+L 5288 -522 
+L 588 -522 
+L 588 1734 
+L 1119 1734 
+L 1119 -47 
+L 2913 -47 
+L 2913 2403 
+L 756 2403 
+L 756 4647 
+L 1288 4647 
+L 1288 2878 
+L 2913 2878 
+L 2913 5222 
+L 3456 5222 
+L 3456 2878 
+L 5100 2878 
+L 5100 4647 
+L 5631 4647 
+L 5631 2172 
+L 5100 2172 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-ff0c" d="M 1931 775 
+L 1403 -891 
+L 966 -891 
+L 1350 775 
+L 1931 775 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-4e14" d="M 94 -28 
+L 956 -28 
+L 956 4947 
+L 5438 4947 
+L 5438 -28 
+L 6288 -28 
+L 6288 -491 
+L 94 -491 
+L 94 -28 
+z
+M 1456 -28 
+L 4938 -28 
+L 4938 1197 
+L 1456 1197 
+L 1456 -28 
+z
+M 1456 1634 
+L 4938 1634 
+L 4938 2841 
+L 1456 2841 
+L 1456 1634 
+z
+M 4938 4484 
+L 1456 4484 
+L 1456 3278 
+L 4938 3278 
+L 4938 4484 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-6210" d="M 2750 -347 
+Q 3472 138 4038 781 
+Q 3675 1703 3609 3759 
+L 1250 3759 
+L 1250 2809 
+L 3050 2809 
+Q 3013 1616 2950 803 
+Q 2875 -59 2113 -59 
+Q 1856 -59 1431 -34 
+Q 1394 197 1331 484 
+Q 1769 422 2063 422 
+Q 2425 422 2469 922 
+Q 2519 1497 2544 2347 
+L 1247 2347 
+Q 1197 175 369 -866 
+Q 213 -653 44 -434 
+Q 750 503 750 2528 
+L 750 4222 
+L 3591 4222 
+Q 3569 4716 3550 5291 
+L 4069 5291 
+Q 4066 4850 4084 4222 
+L 6238 4222 
+L 6238 3759 
+L 4100 3759 
+Q 4163 2078 4409 1247 
+Q 5016 2069 5406 3109 
+L 5900 2903 
+Q 5363 1631 4609 691 
+Q 5069 -244 5506 -244 
+Q 5666 -244 5750 47 
+Q 5838 503 5888 984 
+Q 6156 878 6363 809 
+Q 6269 141 6156 -284 
+Q 6038 -741 5631 -778 
+Q 5250 -803 4900 -522 
+Q 4522 -231 4256 278 
+Q 3728 -291 3106 -722 
+Q 2944 -534 2750 -347 
+z
+M 4544 4984 
+L 4806 5309 
+Q 5331 5009 5788 4684 
+L 5488 4309 
+Q 5038 4666 4544 4984 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-7acb" d="M 181 34 
+L 3428 34 
+Q 4153 1444 4788 3391 
+L 5356 3184 
+Q 4713 1428 4038 34 
+L 6225 34 
+L 6225 -447 
+L 181 -447 
+L 181 34 
+z
+M 338 4134 
+L 6075 4134 
+L 6075 3653 
+L 338 3653 
+L 338 4134 
+z
+M 1081 3122 
+L 1575 3322 
+Q 2150 2003 2669 647 
+L 2113 416 
+Q 1606 1897 1081 3122 
+z
+M 2525 5141 
+L 2981 5397 
+Q 3281 4978 3606 4447 
+L 3113 4159 
+Q 2863 4628 2525 5141 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-524d"/>
+     <use xlink:href="#MicrosoftYaHei-63d0" transform="translate(100 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ff1a" transform="translate(200 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50" transform="translate(300 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(361.181641 0)"/>
+     <use xlink:href="#MicrosoftYaHei-63a8" transform="translate(390.771484 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51fa" transform="translate(490.771484 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(590.771484 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51" transform="translate(620.361328 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ff0c" transform="translate(701.855469 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51" transform="translate(801.855469 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(883.349609 0)"/>
+     <use xlink:href="#MicrosoftYaHei-63a8" transform="translate(912.939453 0)"/>
+     <use xlink:href="#MicrosoftYaHei-51fa" transform="translate(1012.939453 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(1112.939453 0)"/>
+     <use xlink:href="#MicrosoftYaHei-52" transform="translate(1142.529297 0)"/>
+     <use xlink:href="#MicrosoftYaHei-ff0c" transform="translate(1207.8125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-4e14" transform="translate(1307.8125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(1407.8125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50" transform="translate(1437.402344 0)"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(1498.583984 0)"/>
+     <use xlink:href="#MicrosoftYaHei-6210" transform="translate(1528.173828 0)"/>
+     <use xlink:href="#MicrosoftYaHei-7acb" transform="translate(1628.173828 0)"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- R 是前提的逻辑结论 -->
+    <g style="fill: #167c80" transform="translate(437.65625 322.433906) scale(0.1 -0.1)">
+     <defs>
+      <path id="MicrosoftYaHei-662f" d="M 1088 5078 
+L 5338 5078 
+L 5338 2472 
+L 4863 2472 
+L 4863 2722 
+L 1563 2722 
+L 1563 2472 
+L 1088 2472 
+L 1088 5078 
+z
+M 1400 1553 
+L 1875 1409 
+Q 1775 1081 1647 788 
+Q 2122 19 3063 -134 
+L 3063 1747 
+L 213 1747 
+L 213 2184 
+L 6225 2184 
+L 6225 1747 
+L 3563 1747 
+L 3563 1122 
+L 5788 1122 
+L 5788 697 
+L 3563 697 
+L 3563 -172 
+Q 4763 -197 6344 -147 
+Q 6244 -416 6169 -641 
+Q 4331 -647 3344 -622 
+Q 2022 -606 1434 359 
+Q 1006 -413 350 -891 
+Q 225 -703 44 -484 
+Q 1050 191 1400 1553 
+z
+M 1563 3147 
+L 4863 3147 
+L 4863 3697 
+L 1563 3697 
+L 1563 3147 
+z
+M 4863 4653 
+L 1563 4653 
+L 1563 4109 
+L 4863 4109 
+L 4863 4653 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-7684" d="M 356 4284 
+L 988 4284 
+Q 1219 4853 1369 5322 
+L 1894 5172 
+Q 1697 4694 1513 4284 
+L 2763 4284 
+L 2763 -691 
+L 2263 -691 
+L 2263 -203 
+L 856 -203 
+L 856 -734 
+L 356 -734 
+L 356 4284 
+z
+M 2856 3003 
+Q 3444 3934 3850 5322 
+L 4375 5191 
+Q 4216 4719 4050 4303 
+L 6063 4303 
+Q 5988 1091 5938 259 
+Q 5894 -722 4906 -722 
+Q 4338 -722 3750 -684 
+Q 3713 -372 3650 -128 
+L 3669 -128 
+Q 4294 -216 4813 -216 
+Q 5381 -216 5425 384 
+Q 5494 1316 5525 3834 
+L 3850 3834 
+Q 3578 3231 3288 2772 
+Q 3119 2891 2856 3003 
+z
+M 856 266 
+L 2263 266 
+L 2263 1847 
+L 856 1847 
+L 856 266 
+z
+M 2263 3816 
+L 856 3816 
+L 856 2297 
+L 2263 2297 
+L 2263 3816 
+z
+M 3406 2578 
+L 3788 2859 
+Q 4481 2041 4894 1441 
+L 4431 1116 
+Q 3988 1841 3406 2578 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-903b" d="M 3050 1728 
+Q 3622 1375 4053 1072 
+Q 4688 1503 5138 2116 
+L 3016 2116 
+Q 2488 1469 1850 972 
+Q 1725 1147 1563 1353 
+Q 2606 2153 3150 3128 
+L 3606 2934 
+Q 3478 2731 3341 2541 
+L 5713 2541 
+L 5713 2097 
+Q 4703 469 2334 -169 
+Q 2484 -191 2656 -191 
+L 4094 -222 
+L 6300 -166 
+Q 6231 -372 6125 -659 
+L 3844 -672 
+L 2606 -634 
+Q 1506 -647 1081 91 
+Q 825 -147 331 -747 
+L 75 -228 
+Q 628 306 875 538 
+L 875 2641 
+L 131 2641 
+L 131 3103 
+L 1356 3103 
+L 1356 434 
+Q 1641 -22 2206 -144 
+Q 2125 28 2006 241 
+Q 2909 431 3616 809 
+Q 3191 1131 2769 1416 
+L 3050 1728 
+z
+M 1925 5053 
+L 5950 5053 
+L 5950 2966 
+L 5513 2966 
+L 5513 3153 
+L 2363 3153 
+L 2363 2966 
+L 1925 2966 
+L 1925 5053 
+z
+M 5513 4647 
+L 4744 4647 
+L 4744 3559 
+L 5513 3559 
+L 5513 4647 
+z
+M 3550 3559 
+L 4319 3559 
+L 4319 4647 
+L 3550 4647 
+L 3550 3559 
+z
+M 2363 3559 
+L 3125 3559 
+L 3125 4647 
+L 2363 4647 
+L 2363 3559 
+z
+M 813 5197 
+Q 1244 4666 1625 4128 
+L 1181 3816 
+Q 825 4391 413 4928 
+L 813 5197 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-8f91" d="M 2281 228 
+Q 2559 241 2850 250 
+L 2850 2759 
+L 2469 2759 
+L 2469 3147 
+L 6231 3147 
+L 6231 2759 
+L 5819 2759 
+L 5819 400 
+Q 6066 413 6319 428 
+Q 6288 184 6275 16 
+Q 6050 6 5819 0 
+L 5819 -841 
+L 5381 -841 
+L 5381 -19 
+Q 3991 -81 2313 -184 
+L 2281 228 
+z
+M 681 2241 
+L 1350 2241 
+L 1350 3622 
+L 1763 3622 
+L 1763 2241 
+L 2494 2241 
+L 2494 1828 
+L 1763 1828 
+L 1763 969 
+Q 2188 1019 2606 1078 
+Q 2575 841 2563 647 
+Q 2181 603 1763 550 
+L 1763 -841 
+L 1350 -841 
+L 1350 497 
+Q 772 422 131 334 
+L 81 791 
+Q 722 850 1350 919 
+L 1350 1828 
+L 225 1828 
+L 225 2222 
+Q 572 3181 809 3941 
+L 156 3941 
+L 156 4347 
+L 934 4347 
+Q 1100 4913 1194 5347 
+L 1675 5247 
+Q 1572 4891 1394 4347 
+L 2544 4347 
+L 2544 3941 
+L 1263 3941 
+Q 1025 3222 681 2241 
+z
+M 2794 5041 
+L 5875 5041 
+L 5875 3422 
+L 5444 3422 
+L 5444 3647 
+L 3231 3647 
+L 3231 3422 
+L 2794 3422 
+L 2794 5041 
+z
+M 5444 4672 
+L 3231 4672 
+L 3231 4016 
+L 5444 4016 
+L 5444 4672 
+z
+M 5381 375 
+L 5381 903 
+L 3288 903 
+L 3288 272 
+Q 4266 319 5381 375 
+z
+M 3288 1266 
+L 5381 1266 
+L 5381 1834 
+L 3288 1834 
+L 3288 1266 
+z
+M 3288 2197 
+L 5381 2197 
+L 5381 2759 
+L 3288 2759 
+L 3288 2197 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-7ed3" d="M 2625 1709 
+L 5925 1709 
+L 5925 -828 
+L 5438 -828 
+L 5438 -441 
+L 3113 -441 
+L 3113 -828 
+L 2625 -828 
+L 2625 1709 
+z
+M 2500 2897 
+L 4025 2897 
+L 4025 3872 
+L 2294 3872 
+L 2294 4322 
+L 4025 4322 
+L 4025 5322 
+L 4525 5322 
+L 4525 4322 
+L 6275 4322 
+L 6275 3872 
+L 4525 3872 
+L 4525 2897 
+L 6056 2897 
+L 6056 2447 
+L 2500 2447 
+L 2500 2897 
+z
+M 894 1566 
+Q 1725 1684 2269 1778 
+Q 2231 1534 2213 1303 
+Q 1519 1203 319 1009 
+L 219 1472 
+Q 619 1888 1172 2791 
+Q 647 2756 219 2722 
+L 100 3147 
+Q 675 3916 1294 5366 
+L 1769 5178 
+Q 1094 3853 663 3184 
+Q 1025 3194 1419 3206 
+Q 1631 3569 1863 3997 
+L 2325 3766 
+Q 1613 2578 894 1566 
+z
+M 5438 1272 
+L 3113 1272 
+L 3113 -3 
+L 5438 -3 
+L 5438 1272 
+z
+M 75 91 
+Q 1231 316 2331 584 
+Q 2313 334 2313 109 
+Q 1300 -103 213 -391 
+L 75 91 
+z
+" transform="scale(0.015625)"/>
+      <path id="MicrosoftYaHei-8bba" d="M 2725 2866 
+L 3225 2866 
+L 3225 1553 
+Q 4425 2072 5188 2753 
+L 5538 2341 
+Q 4569 1578 3225 1034 
+L 3225 216 
+Q 3225 -197 3600 -197 
+L 4844 -197 
+Q 5294 -197 5363 203 
+Q 5444 659 5475 1191 
+Q 5675 1103 5981 1009 
+Q 5925 497 5844 53 
+Q 5719 -672 4869 -672 
+L 3450 -672 
+Q 2725 -672 2725 122 
+L 2725 2866 
+z
+M 4413 5253 
+L 4331 5109 
+Q 5075 3791 6344 3166 
+Q 6163 2947 5981 2697 
+Q 4744 3516 4056 4666 
+Q 3388 3559 2106 2678 
+Q 1925 2941 1763 3109 
+Q 3181 3947 3831 5253 
+L 4413 5253 
+z
+M 2206 691 
+Q 2225 366 2250 153 
+Q 1550 -316 994 -747 
+L 700 -328 
+Q 913 -153 913 209 
+L 913 2678 
+L 100 2678 
+L 100 3141 
+L 1400 3141 
+L 1400 122 
+Q 1769 372 2206 691 
+z
+M 856 5197 
+Q 1538 4497 1844 4159 
+L 1406 3791 
+Q 1013 4309 475 4866 
+L 856 5197 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#MicrosoftYaHei-52"/>
+     <use xlink:href="#MicrosoftYaHei-20" transform="translate(65.283203 0)"/>
+     <use xlink:href="#MicrosoftYaHei-662f" transform="translate(94.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-524d" transform="translate(194.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-63d0" transform="translate(294.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-7684" transform="translate(394.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-903b" transform="translate(494.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-8f91" transform="translate(594.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-7ed3" transform="translate(694.873047 0)"/>
+     <use xlink:href="#MicrosoftYaHei-8bba" transform="translate(794.873047 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p13137ed710">
+   <rect x="5.76" y="5.76" width="590.4" height="331.2"/>
+  </clipPath>
+ </defs>
+</svg>

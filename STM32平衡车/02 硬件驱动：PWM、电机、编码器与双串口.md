@@ -7,7 +7,7 @@
 
 上一篇完成显示、指示、时基、按键和姿态采样，本篇把剩下的四组驱动接上：PWM 与 Motor 驱动两个直流电机，Encoder 读两个电机的编码器，Serial 和 BlueSerial 提供有线与蓝牙两条调试通道。NRF24L01 留到第二部分。
 
-F103C8T6 只有 TIM1～TIM4 四个定时器，TIM1 已在上一篇用作 1 ms 时基，剩下的三个定时器按硬件引脚分配：TIM2 的两个通道输出 PWM，TIM3 和 TIM4 各自接一路编码器。串口用 USART1 和 USART2。
+TIM1 已作 1 ms 时基，其余三个定时器按引脚分配：TIM2 两通道输出 PWM，TIM3、TIM4 各接一路编码器；串口用 USART1 和 USART2。
 
 | 模块 | 作用 | 外设 | 引脚 | CubeMX 配置 |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ F103C8T6 只有 TIM1～TIM4 四个定时器，TIM1 已在上一篇用作 1 ms �
 | Serial | 有线调试 | USART1 | PA9（TX）、PA10（RX） | 9600，8 位数据，1 位停止，无校验，接收中断 |
 | BlueSerial | 蓝牙模块 | USART2 | PA2（TX）、PA3（RX） | 9600，8 位数据，1 位停止，无校验，接收中断 |
 
-电机驱动芯片是 TB6612，A 路接左电机、B 路接右电机，驱动电源 VM 直接接电池盒的 7.4 V，逻辑电源 VCC 接板上的 3.3 V，与 STM32 的供电电压一致。TB6612 的 A 路和 B 路各有一组方向引脚加一路 PWM：方向引脚决定电机两端谁接正、谁接负，PWM 决定平均电压。
+电机驱动芯片是 TB6612，A 路接左电机、B 路接右电机。驱动电源 VM 直接接电池盒的 7.4 V，逻辑电源 VCC 接板上的 3.3 V。A、B 两路各有一组方向引脚加一路 PWM：方向引脚决定电机两端极性，PWM 决定平均电压。
 
 控制板背面的两个编码电机接口各是六针：最外侧两针接直流电机的 M+ 与 M−，中间四针接编码器。左轮接口的网络编号是 M1+、M1− 和 E1A、E1B，右轮是 M2+、M2− 和 E2A、E2B；M1 接 TB6612 的 AO1、AO2，M2 接 BO1、BO2。PWM 驱动电机只用到最外侧两针，中间四针留给第 4 节的编码器接口。
 
@@ -118,19 +118,17 @@ void Motor_SetPWM(uint8_t n, int16_t PWM)
 | 右（n≠1） | ≥ 0 | PB14 = 0 | PB15 = 1 | PWM_SetCompare2(PWM) | 前进 |
 | 右（n≠1） | < 0 | PB14 = 1 | PB15 = 0 | PWM_SetCompare2(−PWM) | 后退 |
 
-左右两列方向引脚的电平组合看起来相反，这不是笔误。两个电机的安装方向镜像，同一组电平在左右轮上产生的转向也相反。实测时把左右 PWM 都设为正值，观察哪一边让小车前进：左电机是 PB12=1、PB13=0 时前进，右电机需要把 set 和 reset 对调成 PB14=0、PB15=1 才前进，取反之后两边同号同向。
+左右两列方向引脚的电平组合相反，这不是笔误：两个电机镜像安装，同一组电平在左右轮上产生的转向相反。实测时给左右轮同一正值 PWM，左轮 PB12=1、PB13=0 时前进，右轮需 PB14=0、PB15=1；取反后两边同号同向。
 
-`n` 的分支写法有两种：课程用 `if (n == 1) ... else if (n == 2)`，非法值落到最后的 `return 0`；本工程用 `if (n == 1) ... else`，除 1 以外的任何值都按右电机处理。两种都能跑，前者多一层保护，后者少一次比较。
+`n` 的分支写法有两种：课程用 `if (n == 1) ... else if (n == 2)`，非法值落到末尾的 `return 0`；本工程用 `if (n == 1) ... else`，除 1 以外都按右电机处理，少一次比较。函数名 `Motor_SetPWM` 也是有意保留的：它把占空比写进 CCR，不做闭环调速，叫 SetSpeed 会误导。
 
-原课程把函数名从 `Motor_SetSpeed` 改成了 `Motor_SetPWM`。这个函数只把占空比写进 CCR，并不是闭环控制转速，叫 SetSpeed 会让人以为它在调速。
-
-电机测试用四个按键加两个变量：K1、K2 让左电机 PWM 加减 10，K3、K4 让右电机 PWM 加减 10，主循环把两个变量送进 `Motor_SetPWM()`，OLED 显示当前值。按住 K1 多次，左电机逐渐加速；PWM 变成负数后电机反转；PWM 到 100 时转速最大。这段测试代码就是 `main.c` 第 4 段测试程序，也是当前生效的那一段；蓝牙回显在第 5 段，启用前要把第 4 段注释掉，见 01 第 9 节。
+电机测试用四个按键加两个变量：K1、K2 让左电机 PWM 加减 10，K3、K4 让右电机 PWM 加减 10，主循环把两个变量送进 `Motor_SetPWM()`，OLED 显示当前值。按住 K1 多次左电机逐渐加速，PWM 变负后电机反转，到 100 时转速最大。这段测试代码就是 `main.c` 第 4 段测试程序（当前生效）；蓝牙回显在第 5 段，切换方法见 01 第 9 节。
 
 ## 4 Encoder：TIM3 与 TIM4 的编码器接口
 
 两个编码电机的正交信号分别接在 PA6、PA7 和 PB6、PB7 上。查引脚定义表，PA6、PA7 复用 TIM3 的 CH1 和 CH2，PB6、PB7 复用 TIM4 的 CH1 和 CH2，所以左轮用 TIM3、右轮用 TIM4 的编码器接口读取。
 
-CubeMX 把两个定时器都配成编码器模式：EncoderMode 选 TI12，预分频 0，自动重装值 65535，输入滤波 15。TI12 表示两个通道的边沿都用来计数，也就是常说的四倍频。
+CubeMX 把两个定时器都配成编码器模式：EncoderMode 选 TI12，预分频 0，自动重装值 65535，输入滤波 15。TI12 表示两个通道的边沿都用来计数，也就是常说的四倍频。两个定时器只有一处不同：TIM4 的 `IC2Polarity` 要设成 `FALLING`，TIM3 的两个通道都是 `RISING`。原因和改法放在 4.2 节，配置时先按那里做，否则右轮读数符号是反的。
 
 ![编码器 A、B 相正交波形与 CNT 计数](image/balance-02-encoder-quadrature.svg)
 
@@ -169,7 +167,7 @@ int16_t Encoder_Get(uint8_t n)
 
 直接把增量当速度用是可行的，PID 计算只关心数值是否随转速单调变化，不关心它的单位。但增量值的单位不是标准单位，换算之后调试时更好对照。
 
-编码电机内部有一个多极磁铁，常用的是 22 极，一圈有 11 个 N 极和 11 个 S 极。两个霍尔元件在磁极扫过时输出高低电平，磁铁转一圈，A 相和 B 相各输出 11 个脉冲。TI12 模式下每个跳变沿计数一次，A 相 11 个脉冲有 22 个沿，B 相同样 22 个沿，合计 44：
+编码电机内部有一个多极磁铁，常用的是 22 极，一圈有 11 个 N 极和 11 个 S 极。两个霍尔元件在磁极扫过时输出高低电平；磁铁转一圈，A、B 相各输出 11 个脉冲。TI12 模式下每个跳变沿计数一次，A、B 各 22 个沿，合计 44 个计数：
 
 $$
 \text{磁铁转一圈，CNT 记 44 个数。}
@@ -211,7 +209,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 ### 4.2 编码器极性
 
-下载后把 `speed1`、`speed2` 显示到 OLED 上，手动拨动左右轮子，数值应随转动变化，停止时归零。右轮出现极性反了的情况：电机正转时读到的速度是负的，反转时是正的。原因是右轮编码器的 A、B 相接线顺序与左轮相反。
+下载后把 `speed1`、`speed2` 显示到 OLED 上，手动拨动左右轮子，数值应随转动变化，停止时归零。若右轮极性反了：电机正转时读到的速度是负的，反转时是正的。原因是右轮编码器的 A、B 相接线顺序与左轮相反。
 
 改法只动一处：把 TIM4 编码器配置的 IC2Polarity 从 `TIM_ICPOLARITY_RISING` 改成 `TIM_ICPOLARITY_FALLING`，相当于把 B 相的计数方向反过来，CNT 的增减方向随之翻转。TIM3 保持两个通道都是上升沿。
 
@@ -219,6 +217,14 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
 sConfig.IC2Polarity = TIM_ICPOLARITY_FALLING;   /* 右轮编码器极性取反 */
 ```
+
+这段代码是 `tim.c` 里 `MX_TIM4_Init()` 的内容，由 CubeMX 生成；界面上对应 TIM4 的 `Channel 2 → Input capture direct mode` 那一行的 `Polarity`。本复刻工程的 `Balance_Car.ioc` 里已经记着 `TIM4.IC2Polarity=TIM_ICPOLARITY_FALLING`，而 TIM3 没有这一行，所以左右轮同时转同一个方向时两个速度值同号。
+
+为什么极性补偿放在编码器而不放在软件里：如果在 `speed2` 的算式前加负号，只要有人改了引脚或换了电机，这个负号就会被忘掉；改在 CubeMX 里，极性跟着引脚配置走，`.ioc` 一打开就能看见，重新生成代码也不会丢。代价是 TIM3 和 TIM4 的配置不再对称，所以上面第 4 节特意点出这一处差异。
+
+左右轮的转向定义也要在这一步定下来，因为后面速度环、转向环都用它：本工程约定 `Motor_SetPWM(1, 正)` 让左轮前进时 `Encoder_Get(1)` 返回正增量。两边不一致时只改一处——要么改电机线序，要么改这里的极性——改完必须重新手动拨轮验证一次，不能凭推断认为已经对齐。
+
+这套极性不是所有工程都一样，换工程时不能照抄。同为 TIM3 编码器接口，倒立摆的 PID 工程把 `IC2Polarity` 也设成 `FALLING`，平衡车这里 TIM3 的两个通道都是 `RISING`。差别来自电机型号、编码器接线顺序和「正方向」的定义各不相同：倒立摆只有一路电机，约定正 PWM 对应正增量即可；平衡车要的是左右轮在同一前进方向上读数同号，镜像安装后就得靠 TIM4 的极性补偿。判断依据只有一个——用手拨轮，看 `Motor_SetPWM(n, 正)` 与 `Encoder_Get(n)` 是否同号，不是照抄别的工程。
 
 ## 5 Serial：USART1 有线调试
 
@@ -272,13 +278,13 @@ void Serial_Printf(char *format, ...)
 
 接收侧提供两个函数：`Serial_GetRxFlag()` 在有未读字节时返回 1 并自动清零标志，`Serial_GetRxData()` 取出最近收到的那个字节。主循环里判断标志位再取数据，不会重复处理同一个字节。
 
-有线串口的测试这样做：CH340 模块接板子右侧排针，TX 接 RX、RX 接 TX、GND 共地；串口助手选对应端口、波特率 9600 打开。把 `main.c` 切到第 5 段测试程序，它在 `Serial_Init()` 之后发一句 `Hello` 和一句 `World`，按一下复位键，助手应收到这串字符。接收测试把助手的发送区切成 HEX 模式，随手发一个字节，主循环里用 `Serial_GetRxFlag()` 判断并把 `Serial_GetRxData()` 显示到 OLED。目前这套驱动一次只收一个字节，需要接收字符串时再移植串口收发数据包的写法。
+有线串口测试：CH340 接板子右侧排针，TX 接 RX、RX 接 TX、GND 共地；串口助手选端口、9600 波特率打开。把 `main.c` 切到第 5 段，复位后助手应收到 `Hello` 和 `World`。接收测试把发送区切成 HEX 随手发一个字节，在 OLED 上显示收到的字节；这套驱动一次只收一个字节，需要收字符串时再移植数据包写法。
 
 ## 6 BlueSerial：USART2 与文本数据包
 
 蓝牙模块插在板子左侧的插座上，串口走 USART2，TX 是 PA2、RX 是 PA3。工程里已经有一个 `serial` 模块占用 USART1，蓝牙串口的文件和函数整体改名为 `BlueSerial_` 前缀，避免符号重复定义。
 
-改名之后还有两处冲突要处理。`BlueSerial.c` 从串口收发文本数据包的工程里带过来一个 `fputc()` 重定向函数，而 `serial.c` 里已经有一个，一个工程只能留一个，直接删掉蓝牙那份即可。另一处是中断函数：蓝牙模块改用 USART2 之后两个串口各有一个中断函数，互不冲突；忘记把外设从 USART1 换成 USART2 的话，就会和 `serial.c` 的中断函数重复定义。改外设时总线也要跟着改，USART1 挂在 APB2，USART2 挂在 APB1。
+改名之后还有两处要处理。`serial.c` 和 `BlueSerial.c` 都直接提供各自的 `Printf()` 封装，没有 `fputc()` 重定向，不要从标准库模板再搬一份 `fputc()` 进来。中断方面，`stm32f1xx_it.c` 里 USART1、USART2 各有一个 IRQHandler，用户回调统一写在 `main.c` 的 `HAL_UART_RxCpltCallback()` 里，按 `huart->Instance` 分支；蓝牙驱动若仍按 USART1 写，两个串口会抢同一个分支。改外设时总线也要跟着改：USART1 挂在 APB2，USART2 挂在 APB1。
 
 蓝牙串口要收的不是单个字节，而是一整包文本。包头是左方括号 `[`，包尾是右方括号 `]`，中间是内容。接收用一个两状态的状态机完成：
 
@@ -331,9 +337,7 @@ else if (huart->Instance == USART2)
 }
 ```
 
-`BlueSerial_RxPacket` 长 100 字节，写入条件是 `pRxPacket < 99`，留出最后一格放 `'\0'`。内容超过 99 字节时整包丢弃，状态机回到等待包头，不会越界写。
-
-`BlueSerial_RxFlag` 在这里充当一个简单的互斥锁。等待包头的条件里带着 `BlueSerial_RxFlag == 0`：主循环还没处理完上一包时，中断不会开始接收新的一包，两包的数据就不会混进同一个数组。主循环处理完成后必须把标志清零，否则蓝牙串口从此收不到新包。
+`BlueSerial_RxPacket` 长 100 字节，写入条件是 `pRxPacket < 99`，留最后一格放 `'\0'`；超过 99 字节时整包丢弃并回到等待包头，不会越界写。`BlueSerial_RxFlag` 还充当互斥锁：等待包头的条件带 `BlueSerial_RxFlag == 0`，主循环没处理完上一包时，中断不会开始新包，两包数据不会混进同一数组；主循环处理完必须清零，否则收不到新包。
 
 ```c
 while (1)
@@ -350,13 +354,13 @@ while (1)
 
 发送侧的函数族与 `serial` 完全对应，`BlueSerial_SendByte()`、`BlueSerial_SendArray()`、`BlueSerial_SendString()`、`BlueSerial_SendNumber()`、`BlueSerial_Printf()` 只是换了一个串口句柄。
 
-蓝牙测试这样做：把 HC-04 模块按板上图示方向插进左侧插座，手机微信搜索小程序"蓝牙串口-江协科技"，点击连接并扫描，连接 HC04BLE。`main.c` 切到第 5 段测试程序，按一下板子的复位键，手机端应收到 `hello` 和 `world` 两段字符串。发送区发一个用方括号包住的字符串，例如 `[ABCDEFG]`，OLED 第二行显示 `ABCDEFG`。第 5 段只显示不回传，要回传得自己在主循环里加一句 `BlueSerial_SendString(BlueSerial_RxPacket)`。
+蓝牙测试：把 HC-04 按板上图示方向插进左侧插座，手机微信搜索“蓝牙串口-江协科技”，连接 HC04BLE。`main.c` 切到第 5 段，复位后手机端应收到 `hello` 和 `world`；发送区发 `[ABCDEFG]`，OLED 第二行显示 `ABCDEFG`。第 5 段只显示不回传，要回传得在主循环里加一句 `BlueSerial_SendString(BlueSerial_RxPacket)`。
 
-`BlueSerial.h` 里声明了 `BlueSerial_GetRxFlag()`，但 `BlueSerial.c` 没有实现它，`serial` 模块里对应的 `Serial_GetRxFlag()` 是有的。当前主循环直接读全局变量 `BlueSerial_RxFlag`，所以链接不会报错；以后要统一两个串口的读取写法时，再把函数补上。
+`BlueSerial.h` 没有提供 `BlueSerial_GetRxFlag()`，当前主循环直接读全局变量 `BlueSerial_RxFlag`；`serial` 模块有对应的 `Serial_GetRxFlag()`，以后要统一两个串口的读取写法时，可以照它补一个。
 
 ## 7 接入约定与当前状态
 
-四组驱动都接好之后，主程序的初始化顺序按依赖排：CubeMX 生成的初始化在前，用户驱动在后，`Timer_Init()` 放在最后。
+四组驱动接好后，初始化顺序按依赖排：CubeMX 生成的初始化在前，用户驱动在后，`Timer_Init()` 最后。
 
 ```c
 MX_GPIO_Init();
@@ -376,24 +380,12 @@ Serial_Init();
 BlueSerial_Init();
 ```
 
-`Motor_Init()` 内部会调用 `PWM_Init()`，所以主程序不再单独调 PWM；`Timer_Init()` 启动 1 ms 中断后，回调里会读编码器，因此放在所有外设就绪之后。这段顺序就是 `main.c` 第 4 段测试程序的初始化，第 5 段在此基础上换成 `OLED_Init()`、`Serial_Init()`、`BlueSerial_Init()` 和两句发送。
+`Motor_Init()` 内部会调用 `PWM_Init()`，主程序不再单独调 PWM；`Timer_Init()` 启动 1 ms 中断后，回调里会读编码器，因此要等所有外设就绪。这段顺序就是 `main.c` 第 4 段测试程序的初始化，第 5 段在此基础上换成 `OLED_Init()`、`Serial_Init()`、`BlueSerial_Init()` 和两句发送。
 
-主循环和 1 ms 回调的分工沿用上一篇的约定：
+主循环与 1 ms 回调的分工沿用上一篇：主循环负责 OLED 刷新、蓝牙数据包和按键处理；回调里 `Key_Tick()` 每 1 ms 执行，编码器每 50 ms 读一次（每拍只能取一次增量）；OLED 刷新、`HAL_Delay()` 和阻塞串口发送都不放进中断。
 
-| 执行位置 | 工作 |
-| --- | --- |
-| 主循环 | OLED 刷新、蓝牙数据包处理、按键事件处理 |
-| TIM1 1 ms 回调 | `Key_Tick()`、每 50 ms 读一次编码器 |
-| 不放入 | OLED 刷新、`HAL_Delay()`、阻塞串口发送 |
+至此，上一篇的 OLED、LED、TIM1、Key、MyI2C 与 MPU6050，加上本篇的 PWM 与 Motor、Encoder、Serial、BlueSerial 全部完成；NRF24L01 留到第二部分遥控器篇。
 
 `Serial_SendString()` 和 `BlueSerial_SendString()` 底层是 `HAL_UART_Transmit()` 加 `HAL_MAX_DELAY`，发送期间阻塞；`Serial_Printf()` 在栈上开 100 字节数组，也不适合放进中断。
 
-驱动清单的状态更新如下：
-
-| 驱动 | 状态 |
-| --- | --- |
-| OLED、LED、TIM1、Key、MyI2C 与 MPU6050 | 上一篇完成 |
-| PWM 与 Motor、Encoder、Serial、BlueSerial | 本篇完成 |
-| NRF24L01 | 第二部分遥控器篇 |
-
-当前 `main.c` 生效的是第 4 段直流电机与编码器测试：主循环按按键加减 `pwml`、`pwmr`，把两个变量送进 `Motor_SetPWM()`，再把 `speed1`、`speed2` 和两个 PWM 值刷到 OLED；`speed1`、`speed2` 每 50 ms 在回调里更新一次。要测蓝牙回显，把第 4 段注释掉、打开第 5 段即可，见 01 第 9 节。后面写平衡控制时，姿态数据、速度值和电机输出都接到这一套时基上：读姿态用 `MPU6050_GetData()`，读速度用 `Encoder_Get()`，输出用 `Motor_SetPWM()`，调试信息用两条串口发出去。
+当前 `main.c` 生效的是第 4 段直流电机与编码器测试：主循环按按键加减 `pwml`、`pwmr`，送进 `Motor_SetPWM()`，并把 `speed1`、`speed2` 和两个 PWM 值刷到 OLED；`speed1`、`speed2` 每 50 ms 在回调里更新。要测蓝牙回显，把第 4 段注释掉、打开第 5 段，见 01 第 9 节。后面写平衡控制时，姿态数据、速度值和电机输出都接到这一套时基上：读姿态用 `MPU6050_GetData()`，读速度用 `Encoder_Get()`，输出用 `Motor_SetPWM()`，调试信息用两条串口发出去。

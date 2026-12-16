@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="42 -2 552 296" width="552" height="296" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">h(x)=|x-1|+|x+2| 的折线与最小值段</title>
+  <desc id="fig-desc">在 [-4,4] 上画出 h(x)=|x-1|+|x+2| 的折线。折点在 x=-2 与 x=1，两点之间是高度为 3 的水平段，h(x) 在整段 [-2,1] 上取最小值 3；左侧以斜率 -2 上升，右侧以斜率 2 上升。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="42" y="-2" width="552" height="296" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <text x="318" y="32" text-anchor="middle" font-size="15" fill="#183047">h(x) = |x − 1| + |x + 2|：折点之间是高度 3 的水平段</text>
+
+  <g data-role="axes" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-ink)">
+    <path d="M64,240 H424"/>
+    <path d="M240,272 V56"/>
+  </g>
+
+  <g data-role="auxiliary" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M160,168 V240"/>
+    <path d="M280,168 V240"/>
+  </g>
+
+  <path d="M80,72 L160,168 L280,168 L400,24" fill="none" stroke="#176b9c" stroke-width="1.5"/>
+  <path d="M160,168 H280" fill="none" stroke="#d17518" stroke-width="1.8"/>
+
+  <circle cx="160" cy="168" r="3" fill="#d17518"/>
+  <circle cx="280" cy="168" r="3" fill="#d17518"/>
+
+  <g data-role="legend" fill="none">
+    <path d="M440,116 H472" stroke="#176b9c" stroke-width="1.5"/>
+    <path d="M440,148 H472" stroke="#d17518" stroke-width="1.8"/>
+  </g>
+
+  <g data-role="labels" fill="#183047" font-size="11">
+    <text x="232" y="172" text-anchor="end">3</text>
+    <text x="232" y="124" text-anchor="end">5</text>
+    <text x="232" y="76" text-anchor="end">7</text>
+    <text x="232" y="28" text-anchor="end">9</text>
+    <text x="80" y="256" text-anchor="middle">−4</text>
+    <text x="160" y="256" text-anchor="middle">−2</text>
+    <text x="280" y="256" text-anchor="middle">1</text>
+    <text x="400" y="256" text-anchor="middle">4</text>
+    <text x="438" y="244" font-style="italic">x</text>
+    <text x="248" y="60" font-style="italic">h</text>
+    <text x="220" y="156" text-anchor="middle">h = 3</text>
+    <text x="480" y="120">h(x) 的折线</text>
+    <text x="480" y="152">最小值段 [−2, 1]</text>
+  </g>
+</svg>

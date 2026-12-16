@@ -4,17 +4,17 @@
 
 `HAL_Delay()` 让 CPU 干等，既不准，也没法同时做别的事。电机调速、舵机转角、测频都需要芯片按时间表自己干活。定时器把“时间”变成硬件行为：`PSC/ARR` 定出周期就是时基，计数值撞上 `CCR` 时翻转电平就是 PWM，外部边沿到来时把 `CNT` 抄进 `CCR` 就是输入捕获。
 
-## 0. 硬件与工程
+## 0 硬件与工程
 
-| 物品 | 实验 | 注意 |
-| --- | --- | --- |
-| 最小系统板 + ST-LINK | 全程 | 第 0 章底座 |
-| 红外对管类光电传感器 | 实验二 | 输出限 3.3 V，开漏需上拉 |
-| LED + 约 1 kΩ 电阻 | 实验三 | 串在 PA6 与 LED 之间 |
-| SG90 类舵机 | 实验四 | 独立 5 V 供电，与 MCU 共地 |
-| TB6612 + 直流减速电机 | 实验五 | VM 用独立电机电源 |
-| 杜邦线 | 实验六 | PA0 自环到 PA6 |
-| 增量编码器 | 实验七 | A/B 接 PA8/PA9，共地 |
+| 物品              | 实验  | 注意                 |
+| --------------- | --- | ------------------ |
+| 最小系统板 + ST-LINK | 全程  | 底座                 |
+| 红外对管类光电传感器      | 实验二 | 输出限 3.3 V，开漏需上拉    |
+| LED + 约 1 kΩ 电阻 | 实验三 | 串在 PA6 与 LED 之间    |
+| SG90 类舵机        | 实验四 | 独立 5 V 供电，与 MCU 共地 |
+| TB6612 + 直流减速电机 | 实验五 | VM 用独立电机电源         |
+| 杜邦线             | 实验六 | PA0 自环到 PA6        |
+| 增量编码器           | 实验七 | A/B 接 PA8/PA9，共地   |
 
 七个实验各建一个工程：
 
@@ -24,13 +24,13 @@
 | 二：外部时钟计数 | `02_ExternalClock` | TIM2 ETR |
 | 三：LED 呼吸灯 | `03_PWM_LED` | TIM3 CH1 PWM |
 | 四：舵机 | `04_PWM_Servo` | TIM4 CH3，50 Hz |
-| 五：TB6612 电机 | `05_Motor` | TIM3 CH1 PWM + 方向 GPIO |
+| 五：TB6612 电机 | `05_Motor` | TIM2_CH1 PWM + PB12/PB13 方向 |
 | 六：测频测占空比 | `06_PWMI` | TIM2 输出 + TIM3 捕获 |
 | 七：编码器 | `07_Encoder` | TIM1 编码器模式 |
 
 F103C8T6 可用 `TIM1`（挂 APB2）和 `TIM2~TIM4`（挂 APB1）。同一引脚不能同时承担两个复用功能，`PA6/TIM3_CH1` 在这些实验里只能单独用作 PWM 或捕获。`htimx` 是 CubeMX 生成的定时器句柄，后续 HAL 调用都通过它操作外设。
 
-## 1. 定时器计数与时基
+## 1 定时器计数与时基
 
 ### 1.1 定时器就是一个计数器
 
@@ -44,7 +44,7 @@ F103C8T6 可用 `TIM1`（挂 APB2）和 `TIM2~TIM4`（挂 APB1）。同一引脚
 
 ![定时器内部结构](image/timer-block-diagram.png)
 
-图中左侧四类时钟源经选择后进入时基单元，`PSC` 先把节拍分频，`CNT` 再计数，`ARR` 决定数到哪里回零。后面七个实验换的都是入口（内部时钟、外部时钟、捕获通道）或出口（比较输出、中断），中间这条计数链不变。
+图中左侧四类时钟源经选择后进入时基单元，`PSC` 先把节拍分频，`CNT` 再计数，`ARR` 决定数到哪里回零。后面七个实验换的都是入口（内部时钟、外部时钟、捕获通道）或出口（比较输出、中断）。
 
 ### 1.2 PSC、CNT、ARR
 
@@ -79,7 +79,7 @@ $$
 T_{\max}=\frac{65536\times65536}{72\times10^6}\approx59.65\,\mathrm{s}
 $$
 
-需要更长周期时，让定时器按较短周期反复中断，再在软件里累计。
+需要更长周期时，可以通过更新中断中的静态变量进行再分频。
 
 ### 1.3 预装载与启动
 
@@ -106,7 +106,7 @@ HAL_TIM_Base_Start_IT(&htim4);
 
 目标是让 TIM4 每秒产生一次更新中断，回调里只让 `g_tick` 加一。
 
-CubeMX 中打开 `TIM4`，`Clock Source` 选 `Internal Clock`，`Prescaler=7199`、`Counter Period=9999`、`Counter Mode=Up`、`auto-reload preload=Disable`；在 `NVIC Settings` 勾选 `TIM4 update interrupt`，抢占优先级按第 04 章的表填 `2`。
+CubeMX 中打开 `TIM4`，`Clock Source` 选 `Internal Clock`，`Prescaler=7199`、`Counter Period=9999`、`Counter Mode=Up`、`auto-reload preload=Disable`；在 `NVIC Settings` 勾选 `TIM4 update interrupt`，抢占优先级填 `2`。
 
 ```c
 volatile uint32_t g_tick;
@@ -137,13 +137,11 @@ int main(void)
 
 `g_tick` 同时被中断和主程序访问，必须加 `volatile`。回调里判断 `Instance`，是为了以后增加第二个定时器时两条中断不会串台。下载后 `g_tick` 应每秒加一，启动时没有多余跳变。
 
-驱动库的 `Timer_Init()` 内部只有一句 `HAL_TIM_Base_Start_IT(&TIMER_HANDLE)`，只负责启动中断；时基由 CubeMX 配好，默认对应 `TIM1`，`PSC=71`、`ARR=999`，即 1 ms 节拍。项目里通常保留 1 ms，在回调中每 1000 次再递增秒计数，这样一个定时器可以同时喂给按键扫描和 PID 采样。
-
 ### 1.5 实验二：外部时钟计数
 
-外部时钟模式 2 让 `ETR` 引脚上的每个有效边沿替代一次计数时钟。F103 的 `TIM2_ETR` 映射到 `PA0`，CubeMX 中 `Clock Source` 选 `ETR2`，`PSC=0`、`Counter Period=65535`，ETR 分频和滤波保持默认。
+外部时钟模式 2 让 `ETR` 引脚上的每个有效边沿替代一次计数时钟。F103 的 `TIM2_ETR` 映射到 `PA0`，CubeMX 中 `Clock Source` 选 `ETR2`，`PSC=0`、`Counter Period=65535`，ETR 分频和滤波保持默认。选完后确认 `PA0` 的复用功能确实是 `TIM2_ETR`。
 
-接线：传感器 `DO → PA0`，与 MCU 共地，开漏输出上拉到 3.3 V。
+接线：传感器 `DO → PA0`，与 MCU 共地。
 
 ```c
 static uint16_t last_count = 0U;
@@ -171,7 +169,7 @@ int main(void)
 
 `HAL_Delay(100)` 只决定多久看一次，不影响计数本身。`CNT` 由硬件递增，CPU 睡着也不丢脉冲。传感器静止时计数应基本不变；若抖动，先查电平、共地和滤波。
 
-## 2. 输出比较与 PWM
+## 2 输出比较与 PWM
 
 ### 2.1 PWM 的原理
 
@@ -238,7 +236,7 @@ int main(void)
 
 LED 约每 3.6 s 完成一次亮暗循环。亮度与 `CCR` 不是线性关系，限流电阻不能省。
 
-驱动库把启动和写比较值封装成 `PWM_Init()` 与 `PWM_SetCompare1()`，默认句柄是 `htim2`，本实验把 `PWM_HANDLE` 改成 `htim3` 即可。
+驱动库把启动和写比较值封装成 `PWM_Init()` 与 `PWM_SetCompare1()`，句柄写死为 `htim2`。
 
 ### 2.3 实验四：PWM 控制舵机
 
@@ -324,26 +322,23 @@ TB6612 的控制引脚：
 | 0 | 1 | 有效 | 反方向转动 |
 | 0 | 0 | 任意 | 滑行，电机自然减速 |
 | 1 | 1 | 任意 | 短路刹车，快速停转 |
-| 方向相反 | | 低 | 短路刹车 |
 
-信号链是 `PA0/PA1（方向）+ PA6（调速）→ AIN1/AIN2/PWMA → OUT1/OUT2 → 电机`。
+信号链是 `PB12/PB13（方向）+ PA0（调速）→ AIN1/AIN2/PWMA → OUT1/OUT2 → 电机`。
 
 ### 2.5 实验五：TB6612 驱动电机
 
-接线：`PWMA → PA6/TIM3_CH1`，`AIN1 → PA0`，`AIN2 → PA1`，`STBY → 3.3 V`（常使能），`VM` 接独立电机电源，全板共地。
+接线：`PWMA → PA0/TIM2_CH1`，`AIN1 → PB12`，`AIN2 → PB13`，`STBY → 3.3 V`（常使能），`VM` 接独立电机电源，全板共地。
 
-CubeMX 中 `PA0`、`PA1` 设为 `GPIO_Output`，`PA6` 设为 `TIM3_CH1`，`TIM3` 选 `PWM Generation CH1`，`PSC=0`、`Counter Period=3599`、`Pulse=0`。
+CubeMX 中 `PA0` 设为 `TIM2_CH1`，`TIM2` 的 `Channel1` 选 `PWM Generation CH1`，`PSC=0`、`Counter Period=3599`、`Pulse=0`；`PB12`、`PB13` 设为 `GPIO_Output`，初始低。
 
-把 `MOTOR`、`PWM` 驱动放进 `User/Drivers/` 并登记到 `CMakeLists.txt`，再改驱动顶部的宏适配本实验：
+把 `MOTOR`、`PWM` 驱动复制到 `User/Drivers/` 并登记到 `CMakeLists.txt`。
 
-| 宏 | 默认值 | 改成 |
-| --- | --- | --- |
-| `MOTOR_IN1_PORT/PIN` | `GPIOB` / `GPIO_PIN_12` | `GPIOA` / `GPIO_PIN_0` |
-| `MOTOR_IN2_PORT/PIN` | `GPIOB` / `GPIO_PIN_13` | `GPIOA` / `GPIO_PIN_1` |
-| `PWM_HANDLE` | `htim2` | `htim3` |
-| `PWM_PERIOD_COUNTS` | `100` | `3600`（仅标注） |
+- `motor.c`：1 号电机固定用 `PB12/PB13` 作 `AIN1/AIN2`，2 号电机用 `PB14/PB15`；
+- `pwm.c`：固定用 `htim2` 的 CH1/CH2。
 
-`Motor_SetPWM()` 直接写 `CCR`，不做百分比换算，也不限幅；主程序按 `ARR+1`（本例 3600）限制带符号指令。`PWM_HANDLE` 也要改，因为 `Motor_Init()` 内部调用的是 `PWM_Init()`，它读的是 `pwm.h` 的宏。
+本实验的接线与库的默认资源完全一致。`PWM_Init()` 会同时启动 CH2；单电机时 CH2 没接引脚也不影响 CH1。
+
+有一处参数要留意：驱动只负责启动通道和写 `CCR`，不关心 `ARR` 是多少，所以同一个 `motor.c`、`pwm.c` 在不同工程里配的 `ARR` 可以不同。本章为了让呼吸灯式的占空比调节更细，取 `ARR=3599`，`CCR` 的合法范围是 0~3600；倒立摆和平衡车系列取 `PSC=35`、`ARR=99`，合法范围只有 0~100，好处是 PID 输出直接当百分比用，不用换算。**换工程时先确认 `ARR`，再决定 `CCR` 写多大**，拿 `ARR=99` 的定时器去写 1440 会一路饱和到 100% 占空比。下面例子按本章的 3600 写。
 
 ```c
 #include "motor.h"
@@ -353,41 +348,54 @@ int main(void)
     HAL_Init();
     SystemClock_Config();
     MX_GPIO_Init();
-    MX_TIM3_Init();
+    MX_TIM2_Init();
 
     Motor_Init();
 
     while (1)
     {
-        Motor_SetPWM(1440);  /* 正转 40%：1440 / 3600 */
+        Motor_SetPWM(1, 1440);  /* 1 号电机正转 40%：1440 / 3600 */
         HAL_Delay(1000U);
 
-        Motor_SetPWM(0);     /* 短路刹车 */
+        Motor_SetPWM(1, 0);     /* 短路刹车 */
         HAL_Delay(200U);
 
-        Motor_SetPWM(-1440); /* 反转 40% */
+        Motor_SetPWM(1, -1440); /* 反转 40% */
         HAL_Delay(1000U);
 
-        Motor_SetPWM(0);
+        Motor_SetPWM(1, 0);
         HAL_Delay(500U);
     }
 }
 ```
 
-`Motor_SetPWM()` 接受带符号 `CCR`，正负表示方向，绝对值直接写入比较寄存器；驱动不换算、不限幅。上例的 1440 已在 ±3600 内；若指令来自按键、PID 或其他计算，主程序先按 `ARR+1`（本例 3600）限幅再调用：
+`Motor_SetPWM(n, PWM)` 的第一个参数选电机：`1` 走 `PB12/PB13 + CH1`，`2` 走 `PB14/PB15 + CH2`；第二个参数是带符号 `CCR`，正负表示方向，绝对值直接写入比较寄存器。驱动不换算、不限幅。上例的 1440 已在 ±3600 内；若指令来自按键、PID 或其他计算，主程序先按 `ARR+1`（本例 3600）限幅再调用：
 
 ```c
 int16_t duty = 5000;              /* 示例值；实际来自按键、PID 或其他计算 */
 if (duty >  3600) duty =  3600;   /* 限幅到 100% */
 if (duty < -3600) duty = -3600;
-Motor_SetPWM(duty);
+Motor_SetPWM(1, duty);
 ```
 
-实际转向还取决于电机线序，接反了就交换 `OUT1`/`OUT2`。`Motor_SetPWM(0)` 是短路刹车；要滑行，应让 `IN1=IN2=0`（PWM 电平不影响这个状态）。
+驱动头文件的注释把这个上限写成 `PWM_PERIOD_COUNTS`，那只是一个占位说法，库里并没有定义这个宏，直接照抄注释会编译不过。真正决定范围的是工程里 TIM2 的 `ARR`：本章 3600，倒立摆与平衡车 100。想让这个上限在代码里显式出现，就在 `pwm.h` 里按本工程的 `ARR` 补一行常量：
+
+```c
+#define PWM_PERIOD_COUNTS  3600U    /* = ARR + 1，换工程时跟 CubeMX 里的 Counter Period 一起改 */
+```
+
+限幅写成 `if (duty > (int16_t)PWM_PERIOD_COUNTS) duty = (int16_t)PWM_PERIOD_COUNTS;`。写成裸数字而不是从 `htim2.Init.Period` 读取，是因为头文件里引用 `htim2` 需要先包含 `tim.h`，会让驱动依赖具体工程的外设声明。
+
+实际转向还取决于电机线序，接反了就交换 `OUT1`/`OUT2`。`Motor_SetPWM(1, 0)` 是短路刹车；要滑行，把两个方向脚都拉低：
+
+```c
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12, GPIO_PIN_RESET);
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_13, GPIO_PIN_RESET);
+```
 
 现象是正转 1 s、短刹 0.2 s、反转 1 s、短刹 0.5 s，循环往复。
 
-## 3. 输入捕获与从模式
+## 3 输入捕获与从模式
 
 ### 3.1 捕获的原理
 
@@ -527,7 +535,7 @@ int main(void)
 
 现象：`CCR1` 约 1000、`CCR2` 约 500，频率约 1000 Hz，占空比约 50%。把 `TEST_PWM_DUTY` 改成 20，频率不变、占空比接近 20%。
 
-## 4. 编码器接口
+## 4 编码器接口
 
 ### 4.1 硬件判向
 
@@ -591,6 +599,25 @@ void Encoder_Init(void);
 int16_t Encoder_Get(void);   /* 返回上次调用以来的增量，并清零 CNT */
 ```
 
-主循环只剩 `int16_t delta = Encoder_Get();`。`Encoder_Init()` 要放在 `MX_TIM1_Init()` 之后调用。这个函数只能有一个调用者，读和清不是原子操作，窗口内的边沿可能丢失；高速连续测速时仍用上面的自由计数加模差方案。驱动默认绑定 `TIM3`（`PA6/PA7`），换到本章的 `TIM1` 只需改 `encoder.h` 的 `ENCODER_HANDLE`。
+主循环只剩 `int16_t delta = Encoder_Get();`。`Encoder_Init()` 要放在 `MX_TIM1_Init()` 之后调用。这个函数只能有一个调用者，读和清不是原子操作，窗口内的边沿可能丢失；高速连续测速时仍用上面的自由计数加模差方案。
 
-倒立摆把定时器固定成 TIM1 1 ms 按键节拍、TIM2 20 kHz 电机 PWM、TIM3 编码器接口；本章的七个实验是为了逐项看清用法，综合时按 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#1.3 引脚与时钟]] 恢复固定引脚，不能把各实验的 `.ioc` 直接拼接。
+驱动源码直接操作 `htim3`（`encoder.c` 第 13、25、26 行）：
+
+```c
+void Encoder_Init(void)
+{
+    HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
+}
+
+int16_t Encoder_Get(void)
+{
+    int16_t Temp;
+    Temp = (int16_t)__HAL_TIM_GET_COUNTER(&htim3);
+    __HAL_TIM_SET_COUNTER(&htim3, 0);
+    return Temp;
+}
+```
+
+本实验用 TIM1，复制后把这三行的 `htim3` 改成 `htim1`；综合到倒立摆时改回 `htim3`（`PA6/PA7`）。
+
+倒立摆把定时器固定成 TIM1 1 ms 按键节拍、TIM2 20 kHz 电机 PWM、TIM3 编码器接口；本章的七个实验是为了逐项看清用法，综合时按 [[STM32倒立摆/03 基础驱动：CubeMX与HAL库实现#1.3 引脚与时钟]] 恢复固定引脚，不能把各实验的 `.ioc` 直接拼接。实验五已经与倒立摆的 TIM2/PA0 + PB12/PB13 一致；实验七的 TIM1 是教学用，综合时改回 TIM3。

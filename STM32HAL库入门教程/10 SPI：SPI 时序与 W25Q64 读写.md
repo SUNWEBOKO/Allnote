@@ -4,7 +4,7 @@
 
 第 09 章用两根线解决了多从机寻址：地址字节点名、每字节等应答，代价是每字节 9 个时钟。SPI 用四根线换回速度：`SCK` 提供时钟，`MOSI`/`MISO` 同时收发，`CS` 拉低点名。这一章拿一颗 8 MB 的 NOR Flash——W25Q64——练手，页编程、扇区擦除、写使能、忙状态一应俱全，正好把时序、片选和事务边界全逼出来。顺序按软件 SPI → 硬件外设 → 库驱动推进。
 
-## 1. SPI 四线、片选与模式
+## 1 SPI 四线、片选与模式
 
 SPI 是主机提供时钟的同步全双工总线。I2C 靠地址字节点名，SPI 靠一根片选线点名。
 
@@ -88,7 +88,7 @@ W25Q64 的命令、地址和数据必须处在同一次 `CS = 0` 事务中。在
 
 反过来读：数据只能在 `SCK` 落到低电平之后改变，绝不能在 `SCK` 为高的窗口里动 `MOSI`，否则从机在上升沿可能采到跳变中的电平。
 
-## 2. 接线与 W25Q64 结构
+## 2 接线与 W25Q64 结构
 
 ### 2.1 接线
 
@@ -134,7 +134,7 @@ MySPI_SwapByte((uint8_t)(address >> 8));
 MySPI_SwapByte((uint8_t)address);
 ```
 
-地址顺序是初学者最高频的错误之一，第 6 节的事务表把它固定成“高/中/低”。
+地址顺序是初学者最高频的错误之一，第 06 节的事务表把它固定成“高/中/低”。
 
 三条边界约束后面会反复用到：
 
@@ -144,7 +144,7 @@ MySPI_SwapByte((uint8_t)address);
 
 `/WP` 参与写保护，效果取决于状态寄存器；`/HOLD` 用于暂停通信。常见模块已把它们上拉，本实验保持高电平。
 
-## 3. Flash 规则与命令
+## 3 Flash 规则与命令
 
 三条绕不开的规则：
 
@@ -198,7 +198,7 @@ CS↓ 0x06 CS↑  ->  CS↓ 0x05 读回 WEL=1 CS↑
 
 擦除比写入慢，两个驱动都用“轮询 `BUSY` 加超时”，不用 `HAL_Delay()` 死等：模块没焊好或 `CS` 被打断时 `BUSY` 可能永不归零，死等的 `while` 会把主循环锁死。教学版超时 10 s（`W25Q64_BUSY_TIMEOUT_MS`），正常几百毫秒就返回。
 
-## 4. 软件 SPI
+## 4 软件 SPI
 
 不启用 SPI 外设，只把四个引脚配成普通 GPIO，用 CPU 翻电平实现 1.3 节那五步。
 
@@ -217,7 +217,7 @@ CS↓ 0x06 CS↑  ->  CS↓ 0x05 读回 WEL=1 CS↑
 
 顺序不能颠倒：先 `MX_GPIO_Init()`，再 `W25Q64_Init()`。
 
-`PA4` 初始为 `Low` 时，芯片一上电就被选中，总线毛刺可能被当成命令；`PA5` 初始为 `High` 只影响上电到 `MySPI_Init()` 之间的短暂窗口，`MySPI_Init()` 会把它拉低。正式测试前真正要保证的是先调用 `MySPI_Init()`，读 ID 失败不要归因于这个初值。
+`PA4` 初始为 `High`，上电后芯片默认不被选中；`PA5` 初始为 `Low`，`SCK` 空闲为低，正好符合模式 0。若把 `PA4` 配成 `Low`，上电瞬间就会选中芯片，总线毛刺可能被当成命令；若把 `PA5` 配成 `High`，只影响 `MySPI_Init()` 之前的短暂窗口，初始化会把它拉低。正式测试前真正要保证的是先调用 `MySPI_Init()`，读 ID 失败不要归因于这个初值。
 
 ### 4.2 MySPI 实现
 
@@ -332,7 +332,7 @@ void MySPI_ClearStatus(void)
 
 硬件版必须与这套时序一致：`SCK` 空闲为低对应 `SPI_POLARITY_LOW`，上升沿采样对应 `SPI_PHASE_1EDGE`，MSB 先发对应 `SPI_FIRSTBIT_MSB`。这三项填对，`W25Q64.c` 才能原样搬过去。
 
-## 5. W25Q64 驱动
+## 5 W25Q64 驱动
 
 驱动由五件事组成：读 ID 确认型号、读数据回读、页写落盘、扇区擦清空、写使能开闸，外加一个只负责唤醒的 `W25Q64_Init()`。返回值统一：`0` 表示完成，非 `0` 表示参数错误、SPI 错误、超时或操作失败。
 
@@ -560,7 +560,7 @@ uint8_t W25Q64_ReadData(uint32_t address, uint8_t *data, uint32_t count)
 
 页编程不会自动擦除，跨页要调用者自己拆。驱动拒绝跨页是有意的：它把“一页 256 B”这条硬件约束显式暴露出来。
 
-## 6. 必须保持的事务时序
+## 6 必须保持的事务时序
 
 | 操作 | 命令事务 | 后续处理 |
 | --- | --- | --- |
@@ -572,7 +572,7 @@ uint8_t W25Q64_ReadData(uint32_t address, uint8_t *data, uint32_t count)
 
 命令、地址、数据必须待在同一次 `CS = 0` 里，`CS` 抬起就是句号。后续字节的含义由命令决定，并非一律是地址。
 
-## 7. 硬件 SPI1
+## 7 硬件 SPI1
 
 接口不变、实现换掉：`MySPI.h` 的六个函数一个不动，`W25Q64.c` 也不动，只替换 `MySPI.c`。`CS` 始终由软件控制 `PA4`。
 
@@ -742,7 +742,7 @@ while (remain > 0U)
 
 `03` 工程的登记与调用：在 `CMakeLists.txt` 里登记 `w25q64.c`、`OLED.c`、`OLED_Data.c`、`app_w25q64_library_test.c`；`main.c` 的 `USER CODE BEGIN Includes` 放 `#include "spi.h"`，`USER CODE BEGIN PV` 声明 `void W25Q64_Library_Test(void);`，`USER CODE BEGIN 2` 在 `MX_SPI1_Init()` 之后调用 `W25Q64_Library_Test()`。库版初始化内部要读 ID，型号不对时直接停在 `INIT ERR`，走不到后面的 `ID CHECK`。
 
-## 8. 最小完整实验
+## 8 最小完整实验
 
 ### 8.1 目标与接线
 
@@ -751,7 +751,7 @@ while (remain > 0U)
 > [!warning]
 > 本实验会擦除 `0x000000~0x000FFF`。确认该区域没有有效数据后再运行。
 
-按 2.1 节接 `PA4~PA7` 与 OLED 的 `PB8/PB9`，确认 `CS` 确实落在 `PA4`。测试程序放在 `User/Src/app_w25q64_test.c`，`01`、`02` 共用。驱动和测试文件按第 00 章第 5 节登记：`W25Q64.c`、`MySPI.c`、`app_w25q64_test.c`，OLED 的 `OLED.c`、`OLED_Data.c` 沿用第 02 章。
+按 2.1 节接 `PA4~PA7` 与 OLED 的 `PB8/PB9`，确认 `CS` 确实落在 `PA4`。测试程序放在 `User/Src/app_w25q64_test.c`，`01`、`02` 共用。驱动和测试文件按第 00 章第 05 节登记：`W25Q64.c`、`MySPI.c`、`app_w25q64_test.c`，OLED 的 `OLED.c`、`OLED_Data.c` 沿用第 02 章。
 
 `main.c` 的 `USER CODE BEGIN 2` 只写一行 `W25Q64_Test();`：软件版放在 `MX_GPIO_Init()` 之后，硬件版放在 `MX_SPI1_Init()` 之后。`USER CODE BEGIN PV` 里补一行 `void W25Q64_Test(void);` 作为声明。测试程序内部先 `OLED_Init()` 再 `W25Q64_Init()`，出问题时屏幕还能显示信息。
 

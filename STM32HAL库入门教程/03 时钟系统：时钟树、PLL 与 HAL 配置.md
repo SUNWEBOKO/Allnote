@@ -2,9 +2,9 @@
 
 上一篇：[[02 OLED 调试：I2C 显示数据流]] ｜ 下一篇：[[04 中断系统：EXTI 与 NVIC 优先级]]
 
-8 MHz 的晶振怎么变成 72 MHz？配置写进工程后，又怎么确认它真的跑在 72 MHz？这一章沿时钟树走一遍，最后用 LED 的闪烁速度做对照。
+8 MHz 的晶振怎么变成 72 MHz？配置写进工程后，软件和硬件各自能确认到什么程度？这一章沿时钟树走一遍，先用 LED 做定性对照，再用 MCO 把 PLL 输出引到引脚上实测。
 
-## 1. 时钟与时钟树
+## 1 时钟与时钟树
 
 CPU、存储器和外设按同一个节拍工作，这个节拍就是时钟。节拍快，同一段代码跑得就快；串口波特率、定时器步长、ADC 采样率也都由它分出来，所以时钟错了，所有跟时间有关的数字都会跟着错。
 
@@ -37,7 +37,7 @@ __HAL_RCC_TIM2_CLK_ENABLE();   /* TIM2 在 APB1 */
 __HAL_RCC_DMA1_CLK_ENABLE();   /* DMA1 在 AHB */
 ```
 
-## 2. PLL 与主频计算
+## 2 PLL 与主频计算
 
 ### 2.1 从 8 MHz 到 72 MHz
 
@@ -56,6 +56,8 @@ f_{\mathrm{SYSCLK}} = 8 \times 9 = 72\,\mathrm{MHz}
 $$
 
 72 MHz 是 F103 的设计上限，再高不能保证正常工作。`8 × 9` 也没有取整余量，所以板载晶振必须确实是 8 MHz。
+
+软件这一侧也有对应的前提：`stm32f1xx_hal_conf.h` 里的 `HSE_VALUE` 默认是 `8000000U`，HAL 靠这个宏反推主频，它并不知道板上晶振实际有多快。板子换成 12 MHz 晶振却忘了改宏，PLL 实际输出 `12 × 9 = 108 MHz`，而 `HAL_RCC_ClockConfig()` 仍按 `8 × 9` 把 `SystemCoreClock` 记成 72 MHz，于是芯片已经超频、软件还以为自己在 72 MHz，串口波特率和 `HAL_Delay()` 一起偏掉。改成 12 MHz 之后 HAL 会算出 108 MHz，但它不校验上限，照样返回成功，所以宏和 `PLL Mul` 必须一起改：`HSE_VALUE` 填 `12000000U`，`PLL Mul` 换成 `x6`，主频仍是 72 MHz。
 
 ### 2.2 AHB 与 APB 分频
 
@@ -100,18 +102,18 @@ f_{\mathrm{PCLK}x}, & N_{\mathrm{APB}x} = 1 \\
 \end{cases}
 $$
 
-所以本章 `PCLK1 = 36 MHz`，但 TIM2/3/4 的时钟是 72 MHz。第 5 章算 PWM 频率时若拿 36 MHz 去算，实测周期会正好差一倍。
+所以本章 `PCLK1 = 36 MHz`，但 TIM2/3/4 的时钟是 72 MHz。第 05 章算 PWM 频率时若拿 36 MHz 去算，实测周期会正好差一倍。
 
 其余几路时钟：
 
-- SysTick 由 HCLK 驱动，`HAL_Init()` 按 `SystemCoreClock` 配出 1 ms 中断，`HAL_Delay()` 靠它计时；
-- ADC 时钟由 PCLK2 再分频，72 MHz 下 `/6` 得 12 MHz、`/8` 得 9 MHz，`/2`、`/4` 会超过常见的 14 MHz 上限；
-- USB 需要精确的 48 MHz，由 PLL 经 1.5 分频得到；
+- SysTick 由 HCLK 驱动。`HAL_Init()` 先按当时的 `SystemCoreClock`（复位默认 8 MHz）配一次 1 ms 中断，切到 72 MHz 后由 `HAL_RCC_ClockConfig()` 重新调用 `HAL_InitTick()` 再配一次，所以 `HAL_Delay()` 的计时不受切频影响；
+- ADC 时钟由 PCLK2 再分频，72 MHz 下 `/6` 得 12 MHz、`/8` 得 9 MHz，都在 F103 的 14 MHz 上限内；`/2` 的 36 MHz 和 `/4` 的 18 MHz 都超限，CubeMX 会直接标红；
+- USB 需要精确的 48 MHz，由 PLL 输出再经 1.5 分频得到，所以走 USB 时 PLL 必须锁在 72 MHz；
 - RTC 可选 LSE、LSI 或 HSE/128，32.768 kHz 经 32768 分频得到 1 Hz；
 - 独立看门狗只能由 LSI 驱动；
 - Flash 频率越高，读取越跟不上 CPU，必须插入等待周期，本章 72 MHz 用 `FLASH_LATENCY_2`。
 
-## 3. CubeMX 与 HAL 配置
+## 3 CubeMX 与 HAL 配置
 
 ### 3.1 CubeMX 设置
 
@@ -131,11 +133,45 @@ Reset_Handler → SystemInit() → C 运行库 → main()
 main() → HAL_Init() → SystemClock_Config() → MX_xxx_Init() → 主循环
 ```
 
-`SystemInit()` 只做最基础的系统初始化，此时芯片还跑在复位默认的 HSI 8 MHz 上。`HAL_Init()` 设置 NVIC 分组并把 SysTick 配成 1 ms。真正把主频推到 72 MHz 的是 `SystemClock_Config()`：
+`SystemInit()` 在 F1 上只做最基础的系统初始化，不配置时钟，此时芯片还跑在复位默认的 HSI 8 MHz 上。`HAL_Init()` 设置 NVIC 分组并把 SysTick 配成 1 ms。真正把主频推到 72 MHz 的是 `SystemClock_Config()`：
+
+```c
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+  RCC_OscInitStruct.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL9;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+                              | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+```
+
+这段代码分两步，对应前面两节：`HAL_RCC_OscConfig()` 把 HSE 和 PLL 的 ×9 打开，`HAL_RCC_ClockConfig()` 再切换 SYSCLK 来源并设置三条总线分频。切主频的同时必须给出 Flash 等待周期，72 MHz 对应 `FLASH_LATENCY_2`；两个 `Error_Handler()` 是 HAL 的回读校验，任一条件不满足（晶振没起振、PLL 没锁定）都会停在这里，而不是带着错误主频继续跑。
 
 时钟必须先于外设初始化。先初始化串口再改主频，波特率就会按错误的时钟算出来。
 
-## 4. 实验：比较 8 MHz 与 72 MHz
+## 4 实验：比较 8 MHz 与 72 MHz
 
 接线只需要最小系统板和 ST-LINK，`PC13` 配成 GPIO 输出，保留 `Serial Wire`。对照组不启用 HSE 和 PLL，SYSCLK 停在 HSI 8 MHz；实验组用上一节的 72 MHz 配置。
 
@@ -161,3 +197,23 @@ int main(void)
 ```
 
 `volatile` 防止编译器把空循环优化掉。循环时间还受优化等级和 Flash 等待周期影响，所以这个实验只做定性比较：同样一百万次计数，72 MHz 下 LED 闪烁应明显快于 8 MHz，理想比值约 9 倍，快一个量级就算对。
+
+对照组的做法是把 `SystemClock_Config()` 里的 PLL 关掉、`SYSCLKSource` 改成 `RCC_SYSCLKSOURCE_HSI`，其余不动。两个版本必须用同一优化等级编译，否则编译器对空循环的处理不同，比值就没有可比性；本项目 Release 用 `-Os`、Debug 用 `-O0`，比较时别混用。
+
+### 4.1 用 MCO 把 PLL 输出引出来
+
+定性对照只能看出“快了一个量级”。要确认 PLL 真的按 8 MHz × 9 工作，把 `PA8` 配成 MCO 输出，用示波器测频率。F1 的 `RCC_MCO1SOURCE_PLLCLK` 在头文件里注明是 **PLL/2**，即硬件固定再二分频，所以 72 MHz 会输出 36 MHz。这个二分频恰好也把结果压进了引脚的输出能力：`HAL_RCC_MCOConfig()` 把 `PA8` 配成 50 MHz 输出模式（`GPIO_SPEED_FREQ_HIGH`），该模式的 I/O 最大翻转频率就是 50 MHz，36 MHz 有余量，而未分频的 72 MHz 会超规。
+
+```c
+/* USER CODE BEGIN 2 */
+HAL_RCC_MCOConfig(RCC_MCO1, RCC_MCO1SOURCE_HSE, RCC_MCODIV_1);      /* PA8 = 8 MHz */
+/* USER CODE END 2 */
+```
+
+先测 HSE：读到 8.000 MHz，说明晶振起振。再把源换成 PLL：
+
+```c
+HAL_RCC_MCOConfig(RCC_MCO1, RCC_MCO1SOURCE_PLLCLK, RCC_MCODIV_1);   /* PA8 = 36 MHz */
+```
+
+读到 36 MHz，说明 8 MHz × 9 = 72 MHz 成立；读到 18 MHz，说明 PLL 源用了 HSI/2（4 MHz × 9 ÷ 2），HSE 没起振或 PLL 源选错。`HAL_RCC_MCOConfig()` 内部会配置 `PA8` 为复用推挽并开时钟，不需要额外写 GPIO 初始化。

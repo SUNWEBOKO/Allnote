@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="11 0 565 300" width="565" height="300" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">球面坐标的几何意义</title>
+  <desc id="fig-desc">左图侧视：向径 ρ 与正 z 轴的夹角是 φ，投影长 ρsinφ，高度 ρcosφ。右图俯视：投影与 x 轴的夹角是 θ。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="11" y="0" width="565" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+    <marker id="arrow-ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#167c80"/>
+    </marker>
+  </defs>
+
+  <text x="282" y="32" text-anchor="middle" font-size="16" fill="#183047">球面坐标：先定 φ 再定 θ，ρ 是到原点的距离</text>
+
+  <text x="140" y="72" text-anchor="middle" font-size="13" fill="#183047">侧视：φ 是向径与正 z 轴的夹角</text>
+
+  <path d="M60,250 L60,92" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <path d="M52,250 L240,250" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <path d="M60,250 L200,130" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M200,130 L200,250" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <path d="M60,202 C72.86,204.6 84.39,211.41 92.83,221.19" fill="none" stroke="#d62728" stroke-width="1.2"/>
+
+  <circle cx="200" cy="130" r="2.5" fill="#243746"/>
+
+  <g data-role="labels" font-size="12">
+    <text x="44" y="88" font-style="italic" fill="#183047">z</text>
+    <text x="248" y="254" font-style="italic" fill="#183047">x</text>
+    <text x="122" y="186" font-style="italic" fill="#176b9c">ρ</text>
+    <text x="212" y="126" font-style="italic" fill="#183047">P</text>
+    <text x="36" y="202" fill="#d62728">φ</text>
+    <text x="208" y="196" fill="#167c80">ρcosφ</text>
+    <text x="120" y="272" fill="#167c80">ρsinφ</text>
+  </g>
+
+  <text x="427" y="72" text-anchor="middle" font-size="13" fill="#183047">俯视：θ 是投影与 x 轴的夹角</text>
+
+  <path d="M340,250 L340,92" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <path d="M332,250 L536,250" fill="none" stroke="#243746" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <path d="M340,250 L460,142" fill="none" stroke="#167c80" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <path d="M388,250 C388,238.94 383.27,228.41 374.71,220.71" fill="none" stroke="#d62728" stroke-width="1.2"/>
+
+  <g data-role="labels" font-size="12">
+    <text x="324" y="88" font-style="italic" fill="#183047">y</text>
+    <text x="544" y="254" font-style="italic" fill="#183047">x</text>
+    <text x="424" y="164" fill="#167c80">ρsinφ</text>
+    <text x="398" y="242" fill="#d62728">θ</text>
+  </g>
+</svg>

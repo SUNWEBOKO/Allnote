@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="-254 -134 490 347" width="490" height="347" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">第二类曲面积分的侧：换一侧，有向面积元变号</title>
+  <desc id="fig-desc">同一张曲面 z=z(x,y) 取上侧时法向量朝上，有向面积元为 (−z_x,−z_y,1) dx dy；取下侧时法向量朝下，有向面积元整体变号，所以积分变号。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="-254" y="-134" width="490" height="347" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#d17518"/>
+    </marker>
+  </defs>
+  <text x="0" y="-100" font-size="15" fill="#183047" text-anchor="middle">第二类曲面积分的侧：换一侧，有向面积元变号</text>
+  <path d="M-232,40 C-192,62 -102,62 -62,40 L-18,-12 C-60,10 -150,10 -190,-12 Z" fill="#176b9c" stroke="#243746" stroke-width="1.5" fill-opacity="0.10"/>
+  <path d="M-126,26 L-142,-40" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <text x="-142" y="-48" font-size="12" fill="#d17518" text-anchor="middle">n</text>
+  <text x="-126" y="140" font-size="11" fill="#183047" text-anchor="middle">Σ: z = z(x, y)</text>
+  <text x="-126" y="164" font-size="11" fill="#183047" text-anchor="middle">n dS = (−z<tspan baseline-shift="sub" font-size="8">x</tspan>, −z<tspan baseline-shift="sub" font-size="8">y</tspan>, 1) dx dy</text>
+  <text x="-126" y="188" font-size="11" fill="#64748b" text-anchor="middle">(a) 上侧</text>
+  <path d="M0,40 C40,62 130,62 170,40 L214,-12 C172,10 82,10 42,-12 Z" fill="#176b9c" stroke="#243746" stroke-width="1.5" fill-opacity="0.10"/>
+  <path d="M106,26 L122,92" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <text x="124" y="108" font-size="12" fill="#d17518" text-anchor="middle">n</text>
+  <text x="106" y="140" font-size="11" fill="#183047" text-anchor="middle">Σ: z = z(x, y)</text>
+  <text x="106" y="164" font-size="11" fill="#183047" text-anchor="middle">n dS = (z<tspan baseline-shift="sub" font-size="8">x</tspan>, z<tspan baseline-shift="sub" font-size="8">y</tspan>, −1) dx dy</text>
+  <text x="106" y="188" font-size="11" fill="#64748b" text-anchor="middle">(b) 下侧</text>
+</svg>

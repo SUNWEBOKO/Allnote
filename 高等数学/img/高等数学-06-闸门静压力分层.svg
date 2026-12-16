@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="0 0 620 400" width="620" height="400" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">竖直矩形闸门：压强随深度线性增大</title>
+  <desc id="fig-desc">宽 b、高 H 的竖直矩形闸门，上沿与液面齐平。深度 y 处的水平条厚 dy、面积 b·dy；左侧箭头表示该深度的压强 ρgy，条带越深箭头越长。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="620" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+    <marker id="arrow-ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+    <marker id="arrow-ink-start" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M8,0 L0,4 L8,8 L6,4 z" fill="#243746"/>
+    </marker>
+  </defs>
+
+  <text x="310" y="34" text-anchor="middle" font-size="14" fill="#183047">竖直矩形闸门：压强 ρgy 随深度线性增大</text>
+
+  <g data-role="auxiliary" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M48,72 L560,72"/>
+  </g>
+
+  <g data-role="liquid" fill="#e9f1f6" stroke="none">
+    <rect x="256" y="72" width="176" height="304"/>
+  </g>
+  <g data-role="gate" fill="none" stroke="#176b9c" stroke-width="1.5">
+    <path d="M256,72 L256,376 L432,376 L432,72"/>
+  </g>
+  <g data-role="strip" fill="#fbf1e6" stroke="#d17518" stroke-width="1.5">
+    <rect x="256" y="192" width="176" height="16"/>
+  </g>
+
+  <g data-role="pressure" fill="none" stroke="#176b9c" stroke-width="1.5">
+    <path d="M220,104 L248,104" marker-end="url(#arrow-blue)"/>
+    <path d="M192,136 L248,136" marker-end="url(#arrow-blue)"/>
+    <path d="M164,168 L248,168" marker-end="url(#arrow-blue)"/>
+    <path d="M136,200 L248,200" marker-end="url(#arrow-blue)"/>
+    <path d="M108,232 L248,232" marker-end="url(#arrow-blue)"/>
+    <path d="M80,264 L248,264" marker-end="url(#arrow-blue)"/>
+    <path d="M52,296 L248,296" marker-end="url(#arrow-blue)"/>
+    <path d="M24,328 L248,328" marker-end="url(#arrow-blue)"/>
+  </g>
+
+  <g data-role="dimension" fill="none" stroke="#243746" stroke-width="1">
+    <path d="M456,72 L456,192" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
+    <path d="M596,72 L596,376" marker-start="url(#arrow-ink-start)" marker-end="url(#arrow-ink)"/>
+  </g>
+
+  <g data-role="labels" fill="#183047" font-size="11">
+    <text x="244" y="64" text-anchor="end">液面</text>
+    <text x="344" y="64" text-anchor="middle">宽 b</text>
+    <text x="464" y="136">深度 y</text>
+    <text x="588" y="232" text-anchor="end">H</text>
+    <text x="444" y="212">水平条：面积 b·dy</text>
+    <text x="444" y="228">厚 dy，压强 ρgy</text>
+  </g>
+</svg>

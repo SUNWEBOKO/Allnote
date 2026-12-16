@@ -41,7 +41,7 @@ CubeMX 界面的任务栈单位是“字”，Cortex-M3 为 4 字节，所以 12
 
 - `Config parameters → TOTAL_HEAP_SIZE = 10240`，单位字节。
 - `Advanced settings → USE_NEWLIB_REENTRANT = Enabled`，让多个任务调用 `snprintf`、`printf` 时各有重入结构。
-- 保留 `configTICK_RATE_HZ = 1000`、`configUSE_PREEMPTION = 1`、`configUSE_TIME_SLICING = 1`。
+- 保留 `configTICK_RATE_HZ = 1000`、`configUSE_PREEMPTION = 1`；时间片轮转由 `configUSE_TIME_SLICING` 控制，生成的 `FreeRTOSConfig.h` 不显式写出，`FreeRTOS.h` 默认取 1。
 - 调试阶段设置 `configCHECK_FOR_STACK_OVERFLOW = 2`。
 
 生成的 `FreeRTOSConfig.h` 中重点核对：
@@ -50,7 +50,7 @@ CubeMX 界面的任务栈单位是“字”，Cortex-M3 为 4 字节，所以 12
 | --- | --- | --- |
 | `configTICK_RATE_HZ` | 1000 | 1 ms 一个系统节拍 |
 | `configUSE_PREEMPTION` | 1 | 允许高优先级抢占 |
-| `configUSE_TIME_SLICING` | 1 | 同优先级任务时间片轮转 |
+| `configUSE_TIME_SLICING` | 1（`FreeRTOS.h` 默认，生成文件未显式定义） | 同优先级任务时间片轮转 |
 | `configMAX_PRIORITIES` | 56 | 匹配 CMSIS-RTOS V2 的优先级范围 |
 | `configTOTAL_HEAP_SIZE` | 10240 | FreeRTOS 堆的字节数 |
 | `configCHECK_FOR_STACK_OVERFLOW` | 2 | 切换时检查任务栈 |

@@ -2,9 +2,9 @@
 
 下一篇：[[01 GPIO：引脚、八种模式与 HAL 读写]]
 
-目标只有一个：让板载 LED 闪起来，并且这条链路可以重复——CubeMX 生成代码，VS Code 编译，ST-LINK 下载。后面每一章都往这个工程底座上加外设。
+目标只有一个：让板载 LED 闪起来，并且这条链路可以重复——CubeMX 生成代码，VS Code 编译，ST-LINK 下载。后面每一章都在独立工程里重复这条链路；同一章有多个实验就按实验拆工程。
 
-## 0. 实验准备
+## 0 实验准备
 
 | 物品 | 说明 |
 | --- | --- |
@@ -19,9 +19,9 @@
 
 图中 `H2` 是 ST-LINK 的接入点，`PA13`/`PA14` 旁标注的 `SWDIO`/`SWCLK` 是下载调试线。
 
-软件方面需要 STM32CubeMX（基线 6.17.0）、VS Code 加 STM32 官方扩展、F1 系列 HAL 固件包（V1.8.7），以及扩展自动管理的 CMake、Ninja 和 arm-none-eabi-gcc。版本前后相差不大一般都能照做，安装 CubeMX 时记得勾选 F1 固件包。如果编译时报“找不到 Ninja”“找不到 arm-none-eabi-gcc”或“CMake 版本过低”，先更新插件，再单独安装 GCC 工具链和较新的 CMake。
+软件方面需要 STM32CubeMX（基线 6.18.1）、VS Code 加 STM32 官方扩展、F1 系列 HAL 固件包（V1.8.7），以及扩展自动管理的 CMake、Ninja 和 arm-none-eabi-gcc。版本前后相差不大一般都能照做，安装 CubeMX 时记得勾选 F1 固件包。如果编译时报“找不到 Ninja”“找不到 arm-none-eabi-gcc”或“CMake 版本过低”，先更新插件，再单独安装 GCC 工具链和较新的 CMake。本教程三个系列的工程都由 6.18.1 生成，`.ioc` 里的 `MxCube.Version` 记录了这个号，倒立摆和平衡车后续章节沿用同一版本，不需要另装。
 
-## 1. 三个工具怎么分工
+## 1 三个工具怎么分工
 
 整条工作流只有三步：
 
@@ -36,13 +36,27 @@ CubeMX 按 `.ioc` 里的引脚和外设配置生成初始化代码；VS Code 的
 
 出问题时按“生成 → 编译 → 下载”三段分别定位，一次只改一段，才能知道是哪一步坏的。
 
-## 2. 工程怎么放
+## 2 工程怎么放
 
 每个实验单独建工程，一章有多个实验就在章目录下开子目录。不同章节的外设配置不要混进同一个工程：一个配置出错会污染所有实验，排查时分不清是谁引入的。
 
+各章反复用到的引脚如下，查接线冲突时先看这张表：
+
+| 引脚 | 出现章节 | 用途 | 注意 |
+| --- | --- | --- | --- |
+| `PA0` | 05 | 实验二 ETR / 实验四 PWM 输出 / 实验五电机 PWM | 不同工程，不能同时配 |
+| `PA2/PA3` | 07 / 08 | ADC IN2/IN3 / USART2 | 不同工程 |
+| `PA6` | 05 | 实验三 LED / 实验四捕获 / 实验六自环 | 每次只配一种复用 |
+| `PA8/PA9` | 05 | 实验七编码器 A/B | 与拓展板编码器座一致 |
+| `PA9` | 01 / 倒立摆 | 外接 LED / USART1_TX | 不同工程 |
+| `PB8/PB9` | 02 / 05 | 软件 I2C OLED / 舵机 PB8 | 不同工程 |
+| `PB10/PB11` | 02 / 09 | 硬件 I2C2 OLED / MPU6050 软件 I2C | 同章需迁 OLED |
+| `PB12/PB13` | 05 / 08 / 倒立摆 | 电机方向 / 串口实验 LED | 不同工程 |
+| `PB14` | 08 / 倒立摆 | 串口实验 LED / 2 号电机方向 | 不同工程 |
+
 需要保留某个实验的现场时，可以复制整个工程，但不要复制 `build/` 和 CMake 缓存，它们记录的是旧工程名的绝对路径。已经复制了又编译报错，直接删掉 `build/`，重新用 VS Code 打开工程根目录，插件会自动重新 Configure。
 
-## 3. 新建工程
+## 3 新建工程
 
 第一次建议亲手走一遍“选芯片 → 配引脚 → 配时钟 → 生成代码”，这是后面每章都要重复的基本功。
 
@@ -56,7 +70,7 @@ CubeMX 按 `.ioc` 里的引脚和外设配置生成初始化代码；VS Code 的
 5. 切到 `Project Manager`：工程名填 `00_HAL_Template`，选好保存位置，`Toolchain/IDE` 选 `CMake`。`Code Generator` 页保持默认。
 6. 点右上角 `GENERATE CODE`。生成成功后目录里会出现 `.ioc`、`Core/`、`Drivers/`、根 `CMakeLists.txt`、`cmake/`、启动文件和链接脚本。
 
-## 4. CubeMX 和用户代码的边界
+## 4 CubeMX 和用户代码的边界
 
 CubeMX 重新生成时会重写的地方，不能长期写自己的代码；它不碰的地方，才归你。这条边界决定了后面每个工程把代码放在哪里。
 
@@ -98,9 +112,10 @@ User/Drivers/
 | `USER CODE BEGIN PV` | `main()` 之前 | 全局变量 |
 | `USER CODE BEGIN Includes` | `main()` 之前 | 自己的 `#include` |
 | `USER CODE BEGIN 2` | 各 `MX_*_Init()` 之后 | 外设初始化、校准等 |
-| `USER CODE BEGIN WHILE` | `while (1)` 内 | 主循环代码 |
+| `USER CODE BEGIN WHILE` | `while (1)` 之前 | 只执行一次的前置代码 |
+| `USER CODE BEGIN 3` | `while (1)` 内 | 主循环代码 |
 
-`PV` 区只能放常量初始化，因为全局变量的初值必须在链接前算出来，写 `uint32_t t0 = HAL_GetTick();` 会直接报错。要取运行后的时间戳，就在 `USER CODE BEGIN 2` 里赋值。`WHILE` 区的代码要写在 `END WHILE` 标记之前，否则不会被 `while (1)` 包住。
+`PV` 区只能放常量初始化，因为全局变量的初值必须在链接前算出来，写 `uint32_t t0 = HAL_GetTick();` 会直接报错。要取运行后的时间戳，就在 `USER CODE BEGIN 2` 里赋值。`BEGIN WHILE` 在循环之前，写在这里的代码只执行一次；循环体用 `BEGIN 3`。两个标记都要写在对应的 `END` 之前。
 
 写错位置的后果很直接：
 
@@ -116,7 +131,7 @@ HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);  /* 危险，下次生成
 
 改完配置后再次 `GENERATE CODE` 即可，`User/` 和 `USER CODE` 区域的内容不受影响。
 
-## 5. 在 CMakeLists 中登记源文件
+## 5 在 CMakeLists 中登记源文件
 
 放进 `User/` 的 `.c` 文件不会自动参与编译，必须在根 `CMakeLists.txt` 里登记：
 
@@ -146,7 +161,7 @@ collect2.exe: error: ld returned 1 exit status
 
 看到这个报错，先回根 `CMakeLists.txt` 查对应文件有没有登记。若报 `multiple definition of ...`，则是两个不同的 `.c` 定义了同一个函数或全局变量。
 
-## 6. 编译、下载与接线
+## 6 编译、下载与接线
 
 ### 6.1 编译下载流程
 
@@ -184,7 +199,7 @@ GND       →   GND
 
 ST-LINK 的 3.3 V 输出电流很小，只够最小系统板加一两个 LED。后面接电机、舵机时不要靠它供电，改用 USB 或独立电源，并把 `3.3V` 线拔掉。
 
-## 7. 实验：LED 闪烁
+## 7 实验：LED 闪烁
 
 ### 7.1 配置
 

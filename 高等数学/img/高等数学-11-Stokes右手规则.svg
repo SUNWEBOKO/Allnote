@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="-242 -282 505 388" width="505" height="388" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Stokes 公式：边界方向与法向量满足右手规则</title>
+  <desc id="fig-desc">有向曲面 Σ 的边界 Γ 上有八个连贯的方向箭头，法向量 n 从曲面内部垂直伸出；四指沿 Γ 弯曲时拇指指向 n。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="-242" y="-282" width="505" height="388" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#d17518"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#167c80"/>
+    </marker>
+  </defs>
+  <text x="0" y="-248" font-size="15" fill="#183047" text-anchor="middle">Stokes 公式：边界方向与法向量满足右手规则</text>
+  <path d="M220,0 C220,-46.4 121.5,-84 0,-84 C-121.5,-84 -220,-46.4 -220,-0 C-220,46.4 -121.5,84 -0,84 C121.5,84 220,46.4 220,0 Z" fill="#176b9c" fill-opacity="0.10"/>
+  <path d="M220,0 C220,-22.3 196.8,-43.6 155.6,-59.4" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M155.6,-59.4 C114.3,-75.2 58.3,-84 0,-84" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M0,-84 C-58.3,-84 -114.3,-75.2 -155.6,-59.4" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M-155.6,-59.4 C-196.8,-43.6 -220,-22.3 -220,-0" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M-220,-0 C-220,22.3 -196.8,43.6 -155.6,59.4" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M-155.6,59.4 C-114.3,75.2 -58.3,84 -0,84" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M-0,84 C58.3,84 114.3,75.2 155.6,59.4" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M155.6,59.4 C196.8,43.6 220,22.3 220,0" fill="none" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M0,0 L0,-162" fill="none" stroke="#d17518" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <text x="16" y="-154" font-size="12" fill="#d17518" text-anchor="start">n（拇指）</text>
+  <path d="M-48.9,-109.8 C-37.8,-99.3 -2,-94.8 26,-100.4" fill="none" stroke="#167c80" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <path d="M26,-100.4 C54,-106 60.6,-119 39.8,-127.6" fill="none" stroke="#167c80" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <path d="M39.8,-127.6 C19.1,-136.1 -19.1,-136.1 -39.8,-127.6" fill="none" stroke="#167c80" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="66" y="-110" font-size="11" fill="#167c80" text-anchor="start">四指</text>
+  <text x="-150" y="18" font-size="12" fill="#183047" text-anchor="start">Σ</text>
+  <text x="234" y="6" font-size="12" fill="#176b9c" text-anchor="start">Γ</text>
+</svg>

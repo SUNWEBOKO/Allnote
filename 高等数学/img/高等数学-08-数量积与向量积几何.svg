@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" data-profile="freeform" viewBox="6 0 614 390" width="614" height="390" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">数量积取投影，向量积取面积与法向</title>
+  <desc id="fig-desc">左图：向量 a 投影到 b 上，投影长度乘 |b| 就是数量积，垂足处标直角。右图：a 与 b 张成平行四边形，a×b 从该平面内部垂直伸出，脚下对两条边各标一个直角，其模等于平行四边形面积。</desc>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <rect x="6" y="0" width="614" height="390" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#176b9c"/>
+    </marker>
+    <marker id="arrow-ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#243746"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#167c80"/>
+    </marker>
+  </defs>
+
+  <text x="318" y="32" text-anchor="middle" font-size="14" fill="#183047">数量积取投影，向量积取面积与法向</text>
+
+  <text x="150" y="68" text-anchor="middle" font-size="11" fill="#183047">a·b = |b| · |a| cos θ</text>
+  <text x="490" y="68" text-anchor="middle" font-size="11" fill="#183047">|a×b| = |a||b| sin θ</text>
+
+  <g data-role="panel-left" fill="none">
+    <path d="M42,320 L230,320" stroke="#243746" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+    <path d="M42,320 L160,212" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M160,212 L160,320" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M42,320 L160,320" stroke="#d17518" stroke-width="2.4"/>
+    <path d="M160,308 L148,308 L148,320" stroke="#243746" stroke-width="1.2"/>
+  </g>
+
+  <g data-role="panel-right" fill="none">
+    <path d="M398,300 L518,336 L598,294 L478,258 Z" fill="#e9f1f6" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M398,300 L478,258" stroke="#176b9c" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <path d="M398,300 L518,336" stroke="#243746" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+    <path d="M498,297 L498,168" stroke="#167c80" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+    <path d="M498,297 L498,287 L506.85,282.35 L506.85,292.35 L498,297" stroke="#243746" stroke-width="1.2"/>
+    <path d="M498,297 L498,287 L507.58,289.87 L507.58,299.87 L498,297" stroke="#243746" stroke-width="1.2"/>
+  </g>
+
+  <g data-role="labels" fill="#183047" font-size="11">
+    <text x="238" y="324" font-style="italic">b</text>
+    <text x="168" y="208" fill="#176b9c" font-style="italic">a</text>
+    <text x="100" y="338" fill="#d17518" text-anchor="middle">投影长度 |a| cos θ</text>
+    <text x="168" y="268" fill="#64748b">垂足</text>
+    <text x="34" y="336" text-anchor="end">O</text>
+
+    <text x="526" y="342" font-style="italic">b</text>
+    <text x="486" y="254" fill="#176b9c" font-style="italic">a</text>
+    <text x="506" y="162" fill="#167c80">a×b</text>
+    <text x="390" y="318" text-anchor="end">O</text>
+    <text x="488" y="364" fill="#64748b" text-anchor="middle">平行四边形面积 = |a×b|</text>
+  </g>
+</svg>
